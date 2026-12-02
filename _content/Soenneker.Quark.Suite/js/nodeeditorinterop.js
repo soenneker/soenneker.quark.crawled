@@ -149,11 +149,6 @@ export function refresh(id, optionsJson, selectedNodeId, selectedNodeIds, select
         return;
     }
 
-    if (state.root.dataset.connectionPending === "true") {
-        state.validationSequence++;
-        state.root.dataset.connectionPending = "false";
-    }
-
     state.options = normalizeOptions(JSON.parse(optionsJson));
     state.selectedNodeId = selectedNodeId;
     state.selectedNodeIds.clear();
@@ -170,8 +165,7 @@ export function refresh(id, optionsJson, selectedNodeId, selectedNodeIds, select
     focusEdgeLabelEditor(state);
 
     state.nodeElements.forEach(node => {
-        node.dataset.selected = state.selectedNodeIds.has(node.dataset.nodeId) ? "true" : "false";
-        node.setAttribute("aria-selected", node.dataset.selected);
+        setNodeSelection(node, state.selectedNodeIds.has(node.dataset.nodeId));
     });
 
     state.resizeObserver?.disconnect();
@@ -295,11 +289,44 @@ export function destroy(id) {
     editors.delete(id);
 }
 
+function setNodeSelection(node, selected) {
+    node.dataset.selected = selected ? "true" : "false";
+    const description = node.dataset.nodeDescription;
+    if (selected || description) {
+        node.setAttribute("aria-description", selected ? (description ? "Selected. " + description : "Selected") : description);
+    } else {
+        node.removeAttribute("aria-description");
+    }
+}
+
 function closeContextMenu(state, restoreFocus = false) {
     if (!state.contextMenu) return;
     state.contextMenu.remove();
     state.contextMenu = null;
     if (restoreFocus) state.root.focus({ preventScroll: true });
+}
+
+function copySelection(state) {
+    if (state.root.dataset.clipboardEnabled === "true") {
+        state.pendingCopy = state.dotNetRef.invokeMethodAsync("InvokeCopyRequested", [...state.selectedNodeIds]);
+        state.pendingCopy.catch(console.error);
+    } else {
+        state.copiedNodeId = state.selectedNodeId;
+    }
+}
+
+function canPaste(state) {
+    return state.root.dataset.clipboardEnabled === "true" ? !!state.pendingCopy : !!state.copiedNodeId;
+}
+
+function pasteSelection(state, point = null) {
+    if (state.root.dataset.clipboardEnabled === "true") {
+        state.pendingCopy.then(() => state.dotNetRef.invokeMethodAsync("InvokePasteRequested", point)).catch(console.error);
+    } else if (point) {
+        state.dotNetRef.invokeMethodAsync("InvokeDuplicateAt", state.copiedNodeId, point).catch(console.error);
+    } else {
+        state.dotNetRef.invokeMethodAsync("InvokeDuplicateRequested", state.copiedNodeId).catch(console.error);
+    }
 }
 
 function handleContextMenu(state, event) {
@@ -334,6 +361,12 @@ function handleContextMenu(state, event) {
         menu.append(button);
     };
     const invoke = (...args) => state.dotNetRef.invokeMethodAsync(...args).catch(console.error);
+    if (node && state.options.commandShortcutsEnabled)
+        add("Copy", () => copySelection(state));
+    if (state.options.commandShortcutsEnabled && canPaste(state)) {
+        const point = clientToGraph(state, event.clientX, event.clientY);
+        add("Paste", () => pasteSelection(state, point));
+    }
     if (node && state.options.commandShortcutsEnabled) {
         add("Duplicate", () => invoke("InvokeDuplicateRequested", node.dataset.nodeId));
     }
@@ -710,7 +743,7 @@ function handleClick(state, event) {
     }
 
     const port = event.target.closest("[data-slot='node-editor-port']");
-    if (!port || !state.options.connectionsEnabled || event.detail !== 0) {
+    if (!port || !state.options.connectionsEnabled || state.root.dataset.connectionPending === "true" || event.detail !== 0) {
         return;
     }
 
@@ -777,13 +810,13 @@ function handleKeyDown(state, event) {
 
         if (key === "c" && state.selectedNodeId) {
             event.preventDefault();
-            state.copiedNodeId = state.selectedNodeId;
+            copySelection(state);
             return;
         }
 
-        if (key === "v" && state.copiedNodeId) {
+        if (key === "v" && canPaste(state)) {
             event.preventDefault();
-            state.dotNetRef.invokeMethodAsync("InvokeDuplicateRequested", state.copiedNodeId).catch(console.error);
+            pasteSelection(state);
             return;
         }
     }
@@ -939,8 +972,31 @@ function beginReconnect(state, endpoint, event) {
 
 function finishConnection(state, event) {
     const expectedType = state.connection?.movingEndpoint === "source" ? "source" : "target";
-    const port = document.elementFromPoint(event.clientX, event.clientY)?.closest(`[data-slot='node-editor-port'][data-port-type='${expectedType}']`);
-    if (port && state.root.contains(port)) {
+    const hit = document.elementFromPoint(event.clientX, event.clientY);
+    if (!hit || !state.root.contains(hit)) {
+        cancelConnection(state);
+        return;
+    }
+
+    let port = hit.closest("[data-slot='node-editor-port']");
+    if (!port) {
+        const node = hit.closest("[data-slot='node-editor-node']");
+        // Include the visible target ring, even when the graph is zoomed out.
+        let closestDistance = 6;
+        for (const target of state.ports.values()) {
+            if (target.dataset.connectionTarget !== "true" || (node && !node.contains(target))) continue;
+            const rect = target.getBoundingClientRect();
+            if (!rect.width || !rect.height) continue;
+            const dx = Math.max(rect.left - event.clientX, 0, event.clientX - rect.right);
+            const dy = Math.max(rect.top - event.clientY, 0, event.clientY - rect.bottom);
+            const distance = Math.hypot(dx, dy);
+            if (distance <= closestDistance) {
+                closestDistance = distance;
+                port = target;
+            }
+        }
+    }
+    if (port?.dataset.portType === expectedType) {
         completeConnection(state, port);
     } else {
         cancelConnection(state);
@@ -989,11 +1045,21 @@ async function completeConnection(state, port) {
         }
 
         const allowed = validation?.allowed ?? validation?.Allowed ?? true;
-        if (!allowed) {
+        const currentSource = findPort(state, candidate.sourceNodeId, candidate.sourcePortId);
+        const currentTarget = findPort(state, candidate.targetNodeId, candidate.targetPortId);
+        if (!allowed || !state.options.connectionsEnabled ||
+            currentSource?.dataset.portType !== "source" || currentTarget?.dataset.portType !== "target" ||
+            !portAvailable(state, currentSource, candidate.edgeId) || !portAvailable(state, currentTarget, candidate.edgeId)) {
             return;
         }
 
         if (candidate.edgeId) {
+            const edge = state.edgeElementsById.get(candidate.edgeId)?.dataset;
+            if (!edge || edge.disabled === "true" || edge.sourceNode !== connection.sourceNodeId ||
+                edge.sourcePort !== connection.sourcePortId || edge.targetNode !== connection.targetNodeId ||
+                edge.targetPort !== connection.targetPortId) {
+                return;
+            }
             await state.dotNetRef.invokeMethodAsync("InvokeConnectionChangeRequested", candidate);
         } else {
             await state.dotNetRef.invokeMethodAsync("InvokeConnectionRequested", candidate);
@@ -1149,8 +1215,7 @@ function setSelectedNodes(state, nodeIds) {
     }
     state.selectedEdgeId = null;
     state.nodeElements.forEach(node => {
-        node.dataset.selected = state.selectedNodeIds.has(node.dataset.nodeId) ? "true" : "false";
-        node.setAttribute("aria-selected", node.dataset.selected);
+        setNodeSelection(node, state.selectedNodeIds.has(node.dataset.nodeId));
     });
     applyEdgeSelectionAppearance(state);
 }
@@ -1164,8 +1229,7 @@ function selectEdge(state, edgeId) {
     state.selectedNodeIds.clear();
     state.selectedEdgeId = edgeId;
     state.nodeElements.forEach(node => {
-        node.dataset.selected = "false";
-        node.setAttribute("aria-selected", "false");
+        setNodeSelection(node, false);
     });
     applyEdgeSelectionAppearance(state);
     state.dotNetRef.invokeMethodAsync("InvokeEdgeSelected", edgeId).catch(console.error);
@@ -1791,4 +1855,27 @@ function round(value) {
 
 function clamp(value, minimum, maximum) {
     return Math.max(minimum, Math.min(maximum, value));
+}
+
+export function loadLayout(key) {
+    try {
+        const positions = JSON.parse(localStorage.getItem(key));
+        if (!positions || typeof positions !== "object" || Array.isArray(positions)) return {};
+        return Object.fromEntries(Object.entries(positions).filter(([, point]) =>
+            Array.isArray(point) && point.length === 2 && point.every(Number.isFinite)));
+    } catch {
+        return {};
+    }
+}
+
+export function saveLayout(key, changes) {
+    const positions = Object.assign(Object.create(null), loadLayout(key));
+    for (const { nodeId, x, y } of changes) {
+        if (Number.isFinite(x) && Number.isFinite(y)) positions[nodeId] = [x, y];
+    }
+    try {
+        localStorage.setItem(key, JSON.stringify(positions));
+    } catch {
+        // The component keeps the current layout when browser storage is unavailable.
+    }
 }
