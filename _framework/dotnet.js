@@ -4,7 +4,7 @@
 const e=()=>(async()=>{try{return new WebAssembly.Module(Uint8Array.from(atob("AGFzbQEAAAABBAFgAAADAgEAChABDgACaR9AAQMAAAsACxoL"),e=>e.codePointAt(0))),!0}catch(e){return!1}})(),o=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,15,1,13,0,65,1,253,15,65,2,253,15,253,128,2,11])),t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11])),n=Symbol.for("wasm promise_control");function r(e,o){let t=null;const r=new Promise(function(n,r){t={isDone:!1,promise:null,resolve:o=>{t.isDone||(t.isDone=!0,n(o),e&&e())},reject:e=>{t.isDone||(t.isDone=!0,r(e),o&&o())}}});t.promise=r;const s=r;return s[n]=t,{promise:s,promise_control:t}}function s(e){return e[n]}function i(e){e&&function(e){return void 0!==e[n]}(e)||We(!1,"Promise is not controllable")}const a="__mono_message__",l=["debug","log","trace","warn","info","error"],c="MONO_WASM: ";let d,u,f,m,g,p;function h(e){m=e}function b(e){if(ke.diagnosticTracing){const o="function"==typeof e?e():e;console.debug(c+o)}}function w(e,...o){console.info(c+e,...o)}function y(e,...o){console.info(e,...o)}function v(e,...o){console.warn(c+e,...o)}function _(e,...o){if(o&&o.length>0&&o[0]&&"object"==typeof o[0]){if(o[0].silent)return;if(o[0].toString)return void console.error(c+e,o[0].toString())}console.error(c+e,...o)}function A(e,o,t){return function(...n){try{let r=n[0];if(void 0===r)r="undefined";else if(null===r)r="null";else if("function"==typeof r)r=r.toString();else if("string"!=typeof r)try{r=JSON.stringify(r)}catch(e){r=r.toString()}o(t?JSON.stringify({method:e,payload:r,arguments:n.slice(1)}):[e+r,...n.slice(1)])}catch(e){f.error(`proxyConsole failed: ${e}`)}}}function x(e,o,t){u=o,m=e,f={...o};const n=`${t}/console`.replace("https://","wss://").replace("http://","ws://");d=new WebSocket(n),d.addEventListener("error",E),d.addEventListener("close",j),function(){for(const e of l)u[e]=A(`console.${e}`,R,!0)}()}function T(e){let o=30;const t=()=>{d?0==d.bufferedAmount||0==o?(e&&y(e),function(){for(const e of l)u[e]=A(`console.${e}`,f.log,!1)}(),d.removeEventListener("error",E),d.removeEventListener("close",j),d.close(1e3,e),d=void 0):(o--,globalThis.setTimeout(t,100)):e&&f&&f.log(e)};t()}function R(e){d&&d.readyState===WebSocket.OPEN?d.send(e):f.log(e)}function E(e){f.error(`[${m}] proxy console websocket error: ${e}`,e)}function j(e){f.debug(`[${m}] proxy console websocket closed: ${e}`,e)}function D(){ke.preferredIcuAsset=C(ke.config);let e="invariant"==ke.config.globalizationMode;if(!e)if(ke.preferredIcuAsset)ke.diagnosticTracing&&b("ICU data archive(s) available, disabling invariant mode");else{if("custom"===ke.config.globalizationMode||"all"===ke.config.globalizationMode||"sharded"===ke.config.globalizationMode){const e="invariant globalization mode is inactive and no ICU data archives are available";throw _(`ERROR: ${e}`),new Error(e)}ke.diagnosticTracing&&b("ICU data archive(s) not available, using invariant globalization mode"),e=!0,ke.preferredIcuAsset=null}const o="DOTNET_SYSTEM_GLOBALIZATION_INVARIANT",t=ke.config.environmentVariables;if(void 0===t[o]&&e&&(t[o]="1"),void 0===t.TZ)try{const e=Intl.DateTimeFormat().resolvedOptions().timeZone||null;e&&(t.TZ=e)}catch(e){w("failed to detect timezone, will fallback to UTC")}}function C(e){var o;if((null===(o=e.resources)||void 0===o?void 0:o.icu)&&"invariant"!=e.globalizationMode){const o=e.applicationCulture||(Me?globalThis.navigator&&globalThis.navigator.languages&&globalThis.navigator.languages[0]:Intl.DateTimeFormat().resolvedOptions().locale);e.applicationCulture||(e.applicationCulture=o);const t=e.resources.icu;let n=null;if("custom"===e.globalizationMode){if(t.length>=1)return t[0].name}else o&&"all"!==e.globalizationMode?"sharded"===e.globalizationMode&&(n=function(e){const o=e.split("-")[0];return"en"===o||["fr","fr-FR","it","it-IT","de","de-DE","es","es-ES"].includes(e)?"icudt_EFIGS.dat":["zh","ko","ja"].includes(o)?"icudt_CJK.dat":"icudt_no_CJK.dat"}(o)):n="icudt.dat";if(n)for(let e=0;e<t.length;e++){const o=t[e];if(o.virtualPath===n)return o.name}}return e.globalizationMode="invariant",null}(new Date).valueOf();const M=class{constructor(e){this.url=e}toString(){return this.url}};async function S(e){if(Se&&"function"!=typeof globalThis.atob){const e="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";globalThis.atob=o=>{const t=String(o).replace(/=+$/,"");let n="";for(let o=0,r=0,s=0;s<t.length;s++){const i=e.indexOf(t.charAt(s));-1!==i&&(r=o%4?64*r+i:i,o++%4&&(n+=String.fromCharCode(255&r>>(-2*o&6))))}return n}}if(Ee){const e=await import(/*! webpackIgnore: true */"process"),o=14;if(e.versions.node.split(".")[0]<o)throw new Error(`NodeJS at '${e.execPath}' has too low version '${e.versions.node}', please use at least ${o}.`)}const o=/*! webpackIgnore: true */import.meta.url,t=o.indexOf("?");var n;if(t>0&&(ke.modulesUniqueQuery=o.substring(t)),ke.scriptUrl=o.replace(/\\/g,"/").replace(/[?#].*/,""),ke.scriptDirectory=(n=ke.scriptUrl).slice(0,n.lastIndexOf("/"))+"/",ke.locateFile=e=>"URL"in globalThis&&globalThis.URL!==M?new URL(e,ke.scriptDirectory).toString():I(e)?e:ke.scriptDirectory+e,ke.fetch_like=U,ke.out=console.log,ke.err=console.error,ke.onDownloadResourceProgress=e.onDownloadResourceProgress,Me&&globalThis.navigator){const e=globalThis.navigator,o=e.userAgentData&&e.userAgentData.brands;o&&o.length>0?ke.isChromium=o.some(e=>"Google Chrome"===e.brand||"Microsoft Edge"===e.brand||"Chromium"===e.brand):e.userAgent&&(ke.isChromium=e.userAgent.includes("Chrome"),ke.isFirefox=e.userAgent.includes("Firefox"))}void 0===globalThis.URL&&(globalThis.URL=M)}async function U(e,o){try{const t="function"==typeof globalThis.fetch;if(Ee){const n=e.startsWith("file://");if(!n&&t)return globalThis.fetch(e,o||{credentials:"same-origin"});g||(p=await import(/*! webpackIgnore: true */"url"),g=await import(/*! webpackIgnore: true */"fs")),n&&(e=p.fileURLToPath(e));const r=await g.promises.readFile(e);return{ok:!0,headers:{length:0,get:()=>null},url:e,arrayBuffer:()=>r,json:()=>JSON.parse(r),text:()=>{throw new Error("NotImplementedException")}}}if(t)return globalThis.fetch(e,o||{credentials:"same-origin"});if("function"==typeof read)return{ok:!0,url:e,headers:{length:0,get:()=>null},arrayBuffer:()=>new Uint8Array(read(e,"binary")),json:()=>JSON.parse(read(e,"utf8")),text:()=>read(e,"utf8")}}catch(o){return{ok:!1,url:e,status:500,headers:{length:0,get:()=>null},statusText:"ERR28: "+o,arrayBuffer:()=>{throw o},json:()=>{throw o},text:()=>{throw o}}}throw new Error("No fetch implementation available")}const P=/^[a-zA-Z][a-zA-Z\d+\-.]*?:\/\//,k=/[a-zA-Z]:[\\/]/;function I(e){return Ee||Se?e.startsWith("/")||e.startsWith("\\")||-1!==e.indexOf("///")||k.test(e):P.test(e)}let O,$=0;const L=[],N=[],z=new Map,F={"js-module-runtime":!0,"js-module-dotnet":!0,"js-module-native":!0,"js-module-diagnostics":!0},W={...F,"js-module-library-initializer":!0},V={...F,dotnetwasm:!0,heap:!0,manifest:!0},B={...W,manifest:!0},J={...W,dotnetwasm:!0},H={dotnetwasm:!0,symbols:!0},Q={...W,dotnetwasm:!0,symbols:!0},q={symbols:!0};function G(e){return!("icu"==e.behavior&&e.name!=ke.preferredIcuAsset)}function Z(e,o,t){null!=o||(o=[]),We(1==o.length,`Expect to have one ${t} asset in resources`);const n=o[0];return n.behavior=t,K(n),e.push(n),n}function K(e){V[e.behavior]&&z.set(e.behavior,e)}function X(e){We(V[e],`Unknown single asset behavior ${e}`);const o=z.get(e);if(o&&!o.resolvedUrl)if(o.resolvedUrl=ke.locateFile(o.name),F[o.behavior]){const e=me(o);e?("string"!=typeof e&&We(!1,"loadBootResource response for 'dotnetjs' type should be a URL string"),o.resolvedUrl=e):o.resolvedUrl=le(o.resolvedUrl,o.behavior)}else if("dotnetwasm"!==o.behavior)throw new Error(`Unknown single asset behavior ${e}`);return o}function Y(e){const o=X(e);return We(o,`Single asset for ${e} not found`),o}let ee=!1;async function oe(){if(!ee){ee=!0,ke.diagnosticTracing&&b("mono_download_assets");try{const e=[],o=[],t=(e,o)=>{!Q[e.behavior]&&G(e)&&ke.expected_instantiated_assets_count++,!J[e.behavior]&&G(e)&&(ke.expected_downloaded_assets_count++,o.push(se(e)))};for(const o of L)t(o,e);for(const e of N)t(e,o);ke.allDownloadsQueued.promise_control.resolve(),Promise.all([...e,...o]).then(()=>{ke.allDownloadsFinished.promise_control.resolve()}).catch(e=>{throw ke.err("Error in mono_download_assets: "+e),Xe(1,e),e}),await ke.runtimeModuleLoaded.promise;const n=async e=>{const o=await e;if(H[o.behavior])return"symbols"===o.behavior&&(await Pe.instantiate_symbols_asset(o),ge(o)),void++ke.actual_downloaded_assets_count;if(o.buffer){if(!Q[o.behavior]){o.buffer&&"object"==typeof o.buffer||We(!1,"asset buffer must be array-like or buffer-like or promise of these"),"string"!=typeof o.resolvedUrl&&We(!1,"resolvedUrl must be string");const e=o.resolvedUrl,t=await o.buffer,n=new Uint8Array(t);ge(o),await Pe.beforeOnRuntimeInitialized.promise,await Pe.afterInstantiateWasm.promise,Pe.instantiate_asset(o,e,n)}}else o.isOptional||We(!1,"Expected asset to have the downloaded buffer"),!J[o.behavior]&&G(o)&&ke.expected_downloaded_assets_count--,!Q[o.behavior]&&G(o)&&ke.expected_instantiated_assets_count--},r=[],s=[];for(const o of e)r.push(n(o));for(const e of o)s.push(n(e));Promise.all(r).then(()=>{Ce||Pe.coreAssetsInMemory.promise_control.resolve()}).catch(e=>{throw ke.err("Error in mono_download_assets: "+e),Xe(1,e),e}),Promise.all(s).then(async()=>{Ce||(await Pe.coreAssetsInMemory.promise,Pe.allAssetsInMemory.promise_control.resolve())}).catch(e=>{throw ke.err("Error in mono_download_assets: "+e),Xe(1,e),e})}catch(e){throw ke.err("Error in mono_download_assets: "+e),e}}}let te=!1;function ne(){if(te)return;te=!0;const e=ke.config,o=[];if(e.assets)for(const o of e.assets)"object"!=typeof o&&We(!1,`asset must be object, it was ${typeof o} : ${o}`),"string"!=typeof o.behavior&&We(!1,"asset behavior must be known string"),"string"!=typeof o.name&&We(!1,"asset name must be string"),o.resolvedUrl&&"string"!=typeof o.resolvedUrl&&We(!1,"asset resolvedUrl could be string"),o.hash&&"string"!=typeof o.hash&&We(!1,"asset resolvedUrl could be string"),o.pendingDownload&&"object"!=typeof o.pendingDownload&&We(!1,"asset pendingDownload could be object"),o.isCore?L.push(o):N.push(o),K(o);else if(e.resources){const t=e.resources;t.wasmNative||We(!1,"resources.wasmNative must be defined"),t.jsModuleNative||We(!1,"resources.jsModuleNative must be defined"),t.jsModuleRuntime||We(!1,"resources.jsModuleRuntime must be defined"),Z(N,t.wasmNative,"dotnetwasm"),Z(o,t.jsModuleNative,"js-module-native"),Z(o,t.jsModuleRuntime,"js-module-runtime"),t.jsModuleDiagnostics&&Z(o,t.jsModuleDiagnostics,"js-module-diagnostics");const n=(e,o,t)=>{const n=e;n.behavior=o,t?(n.isCore=!0,L.push(n)):N.push(n)};if(t.coreAssembly)for(let e=0;e<t.coreAssembly.length;e++)n(t.coreAssembly[e],"assembly",!0);if(t.assembly)for(let e=0;e<t.assembly.length;e++)n(t.assembly[e],"assembly",!t.coreAssembly);if(0!=e.debugLevel&&ke.isDebuggingSupported()){if(t.corePdb)for(let e=0;e<t.corePdb.length;e++)n(t.corePdb[e],"pdb",!0);if(t.pdb)for(let e=0;e<t.pdb.length;e++)n(t.pdb[e],"pdb",!t.corePdb)}if(e.loadAllSatelliteResources&&t.satelliteResources)for(const e in t.satelliteResources)for(let o=0;o<t.satelliteResources[e].length;o++){const r=t.satelliteResources[e][o];r.culture=e,n(r,"resource",!t.coreAssembly)}if(t.coreVfs)for(let e=0;e<t.coreVfs.length;e++)n(t.coreVfs[e],"vfs",!0);if(t.vfs)for(let e=0;e<t.vfs.length;e++)n(t.vfs[e],"vfs",!t.coreVfs);const r=C(e);if(r&&t.icu)for(let e=0;e<t.icu.length;e++){const o=t.icu[e];o.name===r&&n(o,"icu",!1)}if(t.wasmSymbols)for(let e=0;e<t.wasmSymbols.length;e++)n(t.wasmSymbols[e],"symbols",!1)}if(e.appsettings)for(let o=0;o<e.appsettings.length;o++){const t=e.appsettings[o],n=pe(t);"appsettings.json"!==n&&n!==`appsettings.${e.applicationEnvironment}.json`||N.push({name:t,behavior:"vfs",cache:"no-cache",useCredentials:!0})}e.assets=[...L,...N,...o]}async function re(e){const o=await se(e);return await o.pendingDownloadInternal.response,o.buffer}async function se(e){try{return await ie(e)}catch(o){if(!ke.enableDownloadRetry)throw o;if(Se||Ee)throw o;if(e.pendingDownload&&e.pendingDownloadInternal==e.pendingDownload)throw o;if(e.resolvedUrl&&-1!=e.resolvedUrl.indexOf("file://"))throw o;if(o&&404==o.status)throw o;e.pendingDownloadInternal=void 0,await ke.allDownloadsQueued.promise;try{return ke.diagnosticTracing&&b(`Retrying download '${e.name}'`),await ie(e)}catch(o){return e.pendingDownloadInternal=void 0,await new Promise(e=>globalThis.setTimeout(e,100)),ke.diagnosticTracing&&b(`Retrying download (2) '${e.name}' after delay`),await ie(e)}}}async function ie(e){for(;O;)await O.promise;try{++$,$==ke.maxParallelDownloads&&(ke.diagnosticTracing&&b("Throttling further parallel downloads"),O=r());const o=await async function(e){if(e.pendingDownload&&(e.pendingDownloadInternal=e.pendingDownload),e.pendingDownloadInternal&&e.pendingDownloadInternal.response)return e.pendingDownloadInternal.response;if(e.buffer){const o=await e.buffer;return e.resolvedUrl||(e.resolvedUrl="undefined://"+e.name),e.pendingDownloadInternal={url:e.resolvedUrl,name:e.name,response:Promise.resolve({ok:!0,arrayBuffer:()=>o,json:()=>JSON.parse(new TextDecoder("utf-8").decode(o)),text:()=>new TextDecoder("utf-8").decode(o),headers:{get:()=>{}}})},e.pendingDownloadInternal.response}const o=e.loadRemote&&ke.config.remoteSources?ke.config.remoteSources:[""];let t;for(let n of o){n=n.trim(),"./"===n&&(n="");const o=ae(e,n);e.name===o?ke.diagnosticTracing&&b(`Attempting to download '${o}'`):ke.diagnosticTracing&&b(`Attempting to download '${o}' for ${e.name}`);try{e.resolvedUrl=o;const n=ue(e);if(e.pendingDownloadInternal=n,t=await n.response,!t||!t.ok)continue;return t}catch(e){t||(t={ok:!1,url:o,status:0,statusText:""+e});continue}}const n=e.isOptional||e.name.match(/\.pdb$/)&&ke.config.ignorePdbLoadErrors;if(t||We(!1,`Response undefined ${e.name}`),!n){const o=new Error(`download '${t.url}' for ${e.name} failed ${t.status} ${t.statusText}`);throw o.status=t.status,o}w(`optional download '${t.url}' for ${e.name} failed ${t.status} ${t.statusText}`)}(e);return o?(H[e.behavior]||(e.buffer=await o.arrayBuffer(),++ke.actual_downloaded_assets_count),e):e}finally{if(--$,O&&$==ke.maxParallelDownloads-1){ke.diagnosticTracing&&b("Resuming more parallel downloads");const e=O;O=void 0,e.promise_control.resolve()}}}function ae(e,o){let t;return null==o&&We(!1,`sourcePrefix must be provided for ${e.name}`),e.resolvedUrl?t=e.resolvedUrl:(t=""===o?"assembly"===e.behavior||"pdb"===e.behavior?e.name:"resource"===e.behavior&&e.culture&&""!==e.culture?`${e.culture}/${e.name}`:e.name:o+e.name,t=le(ke.locateFile(t),e.behavior)),t&&"string"==typeof t||We(!1,"attemptUrl need to be path or url string"),t}function le(e,o){return ke.modulesUniqueQuery&&B[o]&&(e+=ke.modulesUniqueQuery),e}let ce=0;const de=new Set;function ue(e){try{e.resolvedUrl||We(!1,"Request's resolvedUrl must be set");const o=function(e){let o=e.resolvedUrl;if(ke.loadBootResource){const t=me(e);if(t instanceof Promise)return t;"string"==typeof t&&(o=t)}const t={};return e.cache?t.cache=e.cache:ke.config.disableNoCacheFetch||(t.cache="no-cache"),e.useCredentials?t.credentials="include":!ke.config.disableIntegrityCheck&&e.hash&&(t.integrity=e.hash),ke.fetch_like(o,t)}(e),t={name:e.name,url:e.resolvedUrl,response:o};return de.add(e.name),t.response.then(()=>{"assembly"==e.behavior&&ke.loadedAssemblies.push(e.name),ce++,ke.onDownloadResourceProgress&&ke.onDownloadResourceProgress(ce,de.size)}),t}catch(o){const t={ok:!1,url:e.resolvedUrl,status:500,statusText:"ERR29: "+o,arrayBuffer:()=>{throw o},json:()=>{throw o}};return{name:e.name,url:e.resolvedUrl,response:Promise.resolve(t)}}}const fe={resource:"assembly",assembly:"assembly",pdb:"pdb",icu:"globalization",vfs:"configuration",manifest:"manifest",dotnetwasm:"dotnetwasm","js-module-dotnet":"dotnetjs","js-module-native":"dotnetjs","js-module-runtime":"dotnetjs"};function me(e){var o;if(ke.loadBootResource){const t=null!==(o=e.hash)&&void 0!==o?o:"",n=e.resolvedUrl,r=fe[e.behavior];if(r){const o=ke.loadBootResource(r,e.name,n,t,e.behavior);return"string"==typeof o?function(e){return"string"!=typeof e&&We(!1,"url must be a string"),!I(e)&&0!==e.indexOf("./")&&0!==e.indexOf("../")&&globalThis.URL&&globalThis.document&&globalThis.document.baseURI&&(e=new URL(e,globalThis.document.baseURI).toString()),e}(o):o}}}function ge(e){e.pendingDownloadInternal=null,e.pendingDownload=null,e.buffer=null,e.moduleExports=null}function pe(e){let o=e.lastIndexOf("/");return o>=0&&o++,e.substring(o)}async function he(e){e&&await Promise.all((null!=e?e:[]).map(e=>async function(e){try{const o=e.name;if(!e.moduleExports){const t=le(ke.locateFile(o),"js-module-library-initializer");ke.diagnosticTracing&&b(`Attempting to import '${t}' for ${e}`),e.moduleExports=await import(/*! webpackIgnore: true */t)}ke.libraryInitializers.push({scriptName:o,exports:e.moduleExports})}catch(o){v(`Failed to import library initializer '${e}': ${o}`)}}(e)))}async function be(e,o){if(!ke.libraryInitializers)return;const t=[];for(let n=0;n<ke.libraryInitializers.length;n++){const r=ke.libraryInitializers[n];r.exports[e]&&t.push(we(r.scriptName,e,()=>r.exports[e](...o)))}await Promise.all(t)}async function we(e,o,t){try{await t()}catch(t){throw v(`Failed to invoke '${o}' on library initializer '${e}': ${t}`),Xe(1,t),t}}function ye(e,o){if(e===o)return e;const t={...o};return void 0!==t.assets&&t.assets!==e.assets&&(t.assets=[...e.assets||[],...t.assets||[]]),void 0!==t.resources&&(t.resources=_e(e.resources||{assembly:[],jsModuleNative:[],jsModuleRuntime:[],wasmNative:[]},t.resources)),void 0!==t.environmentVariables&&(t.environmentVariables={...e.environmentVariables||{},...t.environmentVariables||{}}),void 0!==t.runtimeOptions&&t.runtimeOptions!==e.runtimeOptions&&(t.runtimeOptions=[...e.runtimeOptions||[],...t.runtimeOptions||[]]),Object.assign(e,t)}function ve(e,o){if(e===o)return e;const t={...o};return t.config&&(e.config||(e.config={}),t.config=ye(e.config,t.config)),Object.assign(e,t)}function _e(e,o){if(e===o)return e;const t={...o};return void 0!==t.coreAssembly&&(t.coreAssembly=[...e.coreAssembly||[],...t.coreAssembly||[]]),void 0!==t.assembly&&(t.assembly=[...e.assembly||[],...t.assembly||[]]),void 0!==t.lazyAssembly&&(t.lazyAssembly=[...e.lazyAssembly||[],...t.lazyAssembly||[]]),void 0!==t.corePdb&&(t.corePdb=[...e.corePdb||[],...t.corePdb||[]]),void 0!==t.pdb&&(t.pdb=[...e.pdb||[],...t.pdb||[]]),void 0!==t.jsModuleNative&&(t.jsModuleNative=[...e.jsModuleNative||[],...t.jsModuleNative||[]]),void 0!==t.jsModuleDiagnostics&&(t.jsModuleDiagnostics=[...e.jsModuleDiagnostics||[],...t.jsModuleDiagnostics||[]]),void 0!==t.jsModuleRuntime&&(t.jsModuleRuntime=[...e.jsModuleRuntime||[],...t.jsModuleRuntime||[]]),void 0!==t.wasmSymbols&&(t.wasmSymbols=[...e.wasmSymbols||[],...t.wasmSymbols||[]]),void 0!==t.wasmNative&&(t.wasmNative=[...e.wasmNative||[],...t.wasmNative||[]]),void 0!==t.icu&&(t.icu=[...e.icu||[],...t.icu||[]]),void 0!==t.satelliteResources&&(t.satelliteResources=function(e,o){if(e===o)return e;for(const t in o)e[t]=[...e[t]||[],...o[t]||[]];return e}(e.satelliteResources||{},t.satelliteResources||{})),void 0!==t.modulesAfterConfigLoaded&&(t.modulesAfterConfigLoaded=[...e.modulesAfterConfigLoaded||[],...t.modulesAfterConfigLoaded||[]]),void 0!==t.modulesAfterRuntimeReady&&(t.modulesAfterRuntimeReady=[...e.modulesAfterRuntimeReady||[],...t.modulesAfterRuntimeReady||[]]),void 0!==t.extensions&&(t.extensions={...e.extensions||{},...t.extensions||{}}),void 0!==t.vfs&&(t.vfs=[...e.vfs||[],...t.vfs||[]]),Object.assign(e,t)}function Ae(){const e=ke.config;if(e.environmentVariables=e.environmentVariables||{},e.runtimeOptions=e.runtimeOptions||[],e.resources=e.resources||{assembly:[],jsModuleNative:[],jsModuleRuntime:[],wasmNative:[],vfs:[],satelliteResources:{}},e.assets){ke.diagnosticTracing&&b("config.assets is deprecated, use config.resources instead");for(const o of e.assets){const t={};switch(o.behavior){case"assembly":t.assembly=[o];break;case"pdb":t.pdb=[o];break;case"resource":t.satelliteResources={},t.satelliteResources[o.culture]=[o];break;case"icu":t.icu=[o];break;case"symbols":t.wasmSymbols=[o];break;case"vfs":t.vfs=[o];break;case"dotnetwasm":t.wasmNative=[o];break;case"js-module-runtime":t.jsModuleRuntime=[o];break;case"js-module-native":t.jsModuleNative=[o];break;case"js-module-diagnostics":t.jsModuleDiagnostics=[o];break;case"js-module-dotnet":break;default:throw new Error(`Unexpected behavior ${o.behavior} of asset ${o.name}`)}_e(e.resources,t)}}e.debugLevel,void 0===e.virtualWorkingDirectory&&(e.virtualWorkingDirectory=Ue),e.applicationEnvironment||(e.applicationEnvironment="Production"),e.applicationCulture&&(e.environmentVariables.LANG=`${e.applicationCulture}.UTF-8`),Pe.diagnosticTracing=ke.diagnosticTracing=!!e.diagnosticTracing,Pe.waitForDebugger=e.waitForDebugger,ke.maxParallelDownloads=e.maxParallelDownloads||ke.maxParallelDownloads,ke.enableDownloadRetry=void 0!==e.enableDownloadRetry?e.enableDownloadRetry:ke.enableDownloadRetry}let xe=!1;async function Te(e){var o;if(xe)await ke.afterConfigLoaded.promise;else try{if(xe=!0,Ae(),await he(null===(o=ke.config.resources)||void 0===o?void 0:o.modulesAfterConfigLoaded),await be("onRuntimeConfigLoaded",[ke.config]),e.onConfigLoaded)try{await e.onConfigLoaded(ke.config,Oe),Ae()}catch(e){throw _("onConfigLoaded() failed",e),e}Ae(),ke.afterConfigLoaded.promise_control.resolve(ke.config)}catch(o){const t=`Failed to initialize config ${o} ${null==o?void 0:o.stack}`;throw ke.config=e.config=Object.assign(ke.config,{message:t,error:o,isError:!0}),Xe(1,new Error(t)),o}}function Re(){return!!globalThis.navigator&&(ke.isChromium||ke.isFirefox)}"function"==typeof importScripts&&(globalThis.dotnetSidecar=!0);const Ee="object"==typeof process&&"object"==typeof process.versions&&"string"==typeof process.versions.node,je="function"==typeof importScripts,De=je&&"undefined"!=typeof dotnetSidecar,Ce=je&&!De,Me="object"==typeof window||je&&!Ee,Se=!Me&&!Ee,Ue="/";let Pe={},ke={},Ie={},Oe={},$e={},Le=!1;const Ne={},ze={config:Ne},Fe={mono:{},binding:{},internal:$e,module:ze,loaderHelpers:ke,runtimeHelpers:Pe,diagnosticHelpers:Ie,api:Oe};function We(e,o){if(e)return;const t="Assert failed: "+("function"==typeof o?o():o),n=new Error(t);_(t,n),Pe.nativeAbort(n)}function Ve(){return void 0!==ke.exitCode}function Be(){return Pe.runtimeReady&&!Ve()}function Je(){Ve()&&We(!1,`.NET runtime already exited with ${ke.exitCode} ${ke.exitReason}. You can use dotnet.runMain() which doesn't exit the runtime.`),Pe.runtimeReady||We(!1,".NET runtime didn't start yet. Please call dotnet.create() first.")}function He(){Me&&(globalThis.addEventListener("unhandledrejection",eo),globalThis.addEventListener("error",oo))}let Qe,qe;function Ge(){Qe=ze.onAbort,qe=ze.onExit,ze.onAbort=Ke,ze.onExit=Ze}function Ze(e){qe&&qe(e),Xe(e,ke.exitReason)}function Ke(e){Qe&&Qe(e||ke.exitReason),Xe(1,e||ke.exitReason)}function Xe(e,o){var t;const n=o&&"object"==typeof o;e=n&&"number"==typeof o.status?o.status:void 0===e?-1:e;const r=n&&"string"==typeof o.message?o.message:""+o;(o=n?o:Pe.ExitStatus?function(e,o){const t=new Pe.ExitStatus(e);return t.message=o,t.toString=()=>o,t}(e,r):new Error("Exit with code "+e+" "+r)).status=e,o.message||(o.message=r);const s=""+(o.stack||(new Error).stack);try{Object.defineProperty(o,"stack",{get:()=>s})}catch(e){}const i=!!o.silent;if(o.silent=!0,Ve())ke.diagnosticTracing&&b("mono_exit called after exit");else{try{ze.onAbort==Ke&&(ze.onAbort=Qe),ze.onExit==Ze&&(ze.onExit=qe),Me&&(globalThis.removeEventListener("unhandledrejection",eo),globalThis.removeEventListener("error",oo)),Pe.runtimeReady?(Pe.jiterpreter_dump_stats&&Pe.jiterpreter_dump_stats(!1),0===e&&(null===(t=ke.config)||void 0===t?void 0:t.interopCleanupOnExit)&&Pe.forceDisposeProxies(!0,!0)):(ke.diagnosticTracing&&b(`abort_startup, reason: ${o}`),function(e){ke.allDownloadsQueued.promise_control.reject(e),ke.allDownloadsFinished.promise_control.reject(e),ke.afterConfigLoaded.promise_control.reject(e),ke.wasmCompilePromise.promise_control.reject(e),ke.runtimeModuleLoaded.promise_control.reject(e),Pe.dotnetReady&&(Pe.dotnetReady.promise_control.reject(e),Pe.afterInstantiateWasm.promise_control.reject(e),Pe.afterPreRun.promise_control.reject(e),Pe.beforeOnRuntimeInitialized.promise_control.reject(e),Pe.afterOnRuntimeInitialized.promise_control.reject(e),Pe.afterPostRun.promise_control.reject(e))}(o))}catch(e){v("mono_exit A failed",e)}try{i||(function(e,o){if(0!==e&&o){const e=Pe.ExitStatus&&o instanceof Pe.ExitStatus?b:_;"string"==typeof o?e(o):(void 0===o.stack&&(o.stack=(new Error).stack+""),o.message?e(Pe.stringify_as_error_with_stack?Pe.stringify_as_error_with_stack(o.message+"\n"+o.stack):o.message+"\n"+o.stack):e(JSON.stringify(o)))}!Ce&&ke.config&&(ke.config.logExitCode?ke.config.forwardConsole?T("WASM EXIT "+e):y("WASM EXIT "+e):ke.config.forwardConsole&&T())}(e,o),function(e){if(Me&&!Ce&&ke.config&&ke.config.appendElementOnExit&&document){const o=document.createElement("label");o.id="tests_done",0!==e&&(o.style.background="red"),o.innerHTML=""+e,document.body.appendChild(o)}}(e))}catch(e){v("mono_exit B failed",e)}ke.exitCode=e,ke.exitReason||(ke.exitReason=o),!Ce&&Pe.runtimeReady&&ze.runtimeKeepalivePop()}if(ke.config&&ke.config.asyncFlushOnExit&&0===e)throw(async()=>{try{await async function(){if(Ee)try{const e=await import(/*! webpackIgnore: true */"process"),o=e=>new Promise((o,t)=>{e.on("error",t),e.end("","utf8",o)}),t=o(e.stderr),n=o(e.stdout);let r;const s=new Promise(e=>{r=setTimeout(()=>e("timeout"),1e3)});await Promise.race([Promise.all([n,t]),s]),clearTimeout(r)}catch(e){_(`flushing std* streams failed: ${e}`)}}()}finally{Ye(e,o)}})(),o;Ye(e,o)}function Ye(e,o){if(Pe.runtimeReady&&Pe.nativeExit)try{Pe.nativeExit(e)}catch(e){!Pe.ExitStatus||e instanceof Pe.ExitStatus||v("set_exit_code_and_quit_now failed: "+e.toString())}if(0!==e||!Me)throw Ee?process.exit(e):Pe.quit&&Pe.quit(e,o),o}function eo(e){to(e,e.reason,"rejection")}function oo(e){to(e,e.error,"error")}function to(e,o,t){e.preventDefault();try{o||(o=new Error("Unhandled "+t)),void 0===o.stack&&(o.stack=(new Error).stack),o.stack=o.stack+"",o.silent||(_("Unhandled error:",o),Xe(1,o))}catch(e){}}!function(n){if(Le)throw new Error("Loader module already loaded");Le=!0,Pe=n.runtimeHelpers,ke=n.loaderHelpers,Ie=n.diagnosticHelpers,Oe=n.api,$e=n.internal,Object.assign(Oe,{INTERNAL:$e,invokeLibraryInitializers:be}),Object.assign(n.module,{config:ye(Ne,{environmentVariables:{}})});const a={mono_wasm_bindings_is_ready:!1,config:n.module.config,diagnosticTracing:!1,nativeAbort:e=>{throw e||new Error("abort")},nativeExit:e=>{throw new Error("exit:"+e)}},l={gitHash:"297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f",config:n.module.config,diagnosticTracing:!1,maxParallelDownloads:16,enableDownloadRetry:!0,_loaded_files:[],loadedFiles:[],loadedAssemblies:[],libraryInitializers:[],workerNextNumber:1,actual_downloaded_assets_count:0,actual_instantiated_assets_count:0,expected_downloaded_assets_count:0,expected_instantiated_assets_count:0,afterConfigLoaded:r(),allDownloadsQueued:r(),allDownloadsFinished:r(),wasmCompilePromise:r(),runtimeModuleLoaded:r(),loadingWorkers:r(),is_exited:Ve,is_runtime_running:Be,assert_runtime_running:Je,mono_exit:Xe,createPromiseController:r,getPromiseController:s,assertIsControllablePromise:i,mono_download_assets:oe,resolve_single_asset_path:Y,setup_proxy_console:x,set_thread_prefix:h,installUnhandledErrorHandler:He,retrieve_asset_download:re,invokeLibraryInitializers:be,isDebuggingSupported:Re,exceptionsFinal:e,simd:t,relaxedSimd:o};Object.assign(Pe,a),Object.assign(ke,l)}(Fe);let no,ro,so,io=!1,ao=!1;async function lo(e){if(!ao){if(ao=!0,Me&&ke.config.forwardConsole&&void 0!==globalThis.WebSocket&&x("main",globalThis.console,globalThis.location.origin),ze||We(!1,"Null moduleConfig"),ke.config||We(!1,"Null moduleConfig.config"),"function"==typeof e){const o=e(Fe.api);if(o.ready)throw new Error("Module.ready couldn't be redefined.");Object.assign(ze,o),ve(ze,o)}else{if("object"!=typeof e)throw new Error("Can't use moduleFactory callback of createDotnetRuntime function.");ve(ze,e)}await S(ze)}}async function co(e){return await lo(e),ke.config.exitOnUnhandledError&&He(),Ge(),async function(){var e;await Te(ze),ne();const o=uo();(async function(){try{const e=Y("dotnetwasm");await se(e),e&&e.pendingDownloadInternal&&e.pendingDownloadInternal.response||We(!1,"Can't load dotnet.native.wasm");const o=await e.pendingDownloadInternal.response,t=o.headers&&o.headers.get?o.headers.get("Content-Type"):void 0;let n;if("function"==typeof WebAssembly.compileStreaming&&"application/wasm"===t)n=await WebAssembly.compileStreaming(o);else{Me&&"application/wasm"!==t&&v('WebAssembly resource does not have the expected content type "application/wasm", so falling back to slower ArrayBuffer instantiation.');const e=await o.arrayBuffer();ke.diagnosticTracing&&b("instantiate_wasm_module buffered"),n=Se?await Promise.resolve(new WebAssembly.Module(e)):await WebAssembly.compile(e)}e.pendingDownloadInternal=null,e.pendingDownload=null,e.buffer=null,e.moduleExports=null,ke.wasmCompilePromise.promise_control.resolve(n)}catch(e){ke.wasmCompilePromise.promise_control.reject(e)}})(),setTimeout(async()=>{try{D(),await oe()}catch(e){Xe(1,e)}},0);const t=await Promise.all(o);return await fo(t),await Pe.dotnetReady.promise,await he(null===(e=ke.config.resources)||void 0===e?void 0:e.modulesAfterRuntimeReady),await be("onRuntimeReady",[Fe.api]),Oe}()}function uo(){const e=Y("js-module-runtime"),o=Y("js-module-native");if(no&&ro)return[no,ro,so];"object"==typeof e.moduleExports?no=e.moduleExports:(ke.diagnosticTracing&&b(`Attempting to import '${e.resolvedUrl}' for ${e.name}`),no=import(/*! webpackIgnore: true */e.resolvedUrl)),"object"==typeof o.moduleExports?ro=o.moduleExports:(ke.diagnosticTracing&&b(`Attempting to import '${o.resolvedUrl}' for ${o.name}`),ro=import(/*! webpackIgnore: true */o.resolvedUrl));const t=X("js-module-diagnostics");return t&&("object"==typeof t.moduleExports?so=t.moduleExports:(ke.diagnosticTracing&&b(`Attempting to import '${t.resolvedUrl}' for ${t.name}`),so=import(/*! webpackIgnore: true */t.resolvedUrl))),[no,ro,so]}async function fo(e){const{initializeExports:o,initializeReplacements:t,configureRuntimeStartup:n,configureEmscriptenStartup:r,configureWorkerStartup:s,setRuntimeGlobals:i,passEmscriptenInternals:a}=e[0],{default:l}=e[1],c=e[2];i(Fe),o(Fe),c&&c.setRuntimeGlobals(Fe),await n(ze),ke.runtimeModuleLoaded.promise_control.resolve(),l(()=>(Object.assign(ze,{__dotnet_runtime:{initializeReplacements:t,configureEmscriptenStartup:r,configureWorkerStartup:s,passEmscriptenInternals:a}}),ze)).catch(e=>{if(e.message&&e.message.toLowerCase().includes("out of memory"))throw new Error(".NET runtime has failed to start, because too much memory was requested. Please decrease the memory by adjusting EmccMaximumHeapSize.");throw e})}Ce&&async function(){(function(){const e=new MessageChannel,o=e.port1,t=e.port2;o.addEventListener("message",e=>{!function(e){const o=JSON.parse(e.config),t=JSON.parse(e.monoThreadInfo);ze.config=o,ze.wasmModule=e.wasmModule,ze.wasmMemory=e.wasmMemory,ze.handlers=e.handlers,io?ke.diagnosticTracing&&b("mono config already received"):(ye(ke.config,o),Pe.monoThreadInfo=t,Ae(),ke.diagnosticTracing&&b("mono config received"),io=!0,ke.afterConfigLoaded.promise_control.resolve(ke.config),Me&&o.forwardConsole&&void 0!==globalThis.WebSocket&&ke.setup_proxy_console("worker-idle",console,globalThis.location.origin))}(e.data),o.close(),t.close()},{once:!0}),o.start(),self.postMessage({[a]:{monoCmd:"preload",port:t}},[t])})(),await ke.afterConfigLoaded.promise,function(){const e=ke.config;e.assets||We(!1,"config.assets must be defined");for(const o of e.assets)K(o),q[o.behavior]&&N.push(o)}();const e=uo(),o=await Promise.all(e);return globalThis.name="em-pthread",await fo(o),ke.config.exitOnUnhandledError&&He(),Ge(),Me&&ke.config.forwardConsole&&void 0!==globalThis.WebSocket&&x("main",globalThis.console,globalThis.location.origin),await S(ze),await oe(),self.dispatchEvent(new MessageEvent("message",{data:{cmd:1,handlers:ze.handlers,wasmMemory:ze.wasmMemory,wasmModule:ze.wasmModule}})),ze}().catch(e=>Xe(1,e));const mo=new class{withModuleConfig(e){try{return ve(ze,e),this}catch(e){throw Xe(1,e),e}}withInterpreterPgo(e,o){try{return ye(Ne,{interpreterPgo:e,interpreterPgoSaveDelay:o}),Ne.runtimeOptions?Ne.runtimeOptions.push("--interp-pgo-recording"):Ne.runtimeOptions=["--interp-pgo-recording"],this}catch(e){throw Xe(1,e),e}}withConfig(e){try{return ye(Ne,e),this}catch(e){throw Xe(1,e),e}}withConfigSrc(e){return this}withVirtualWorkingDirectory(e){try{return e&&"string"==typeof e||We(!1,"must be directory path"),ye(Ne,{virtualWorkingDirectory:e}),this}catch(e){throw Xe(1,e),e}}withEnvironmentVariable(e,o){try{const t={};return t[e]=o,ye(Ne,{environmentVariables:t}),this}catch(e){throw Xe(1,e),e}}withEnvironmentVariables(e){try{return e&&"object"==typeof e||We(!1,"must be dictionary object"),ye(Ne,{environmentVariables:e}),this}catch(e){throw Xe(1,e),e}}withDiagnosticTracing(e){try{return"boolean"!=typeof e&&We(!1,"must be boolean"),ye(Ne,{diagnosticTracing:e}),this}catch(e){throw Xe(1,e),e}}withDebugging(e){try{return null!=e&&"number"==typeof e||We(!1,"must be number"),ye(Ne,{debugLevel:e}),this}catch(e){throw Xe(1,e),e}}withApplicationArguments(...e){try{return e&&Array.isArray(e)||We(!1,"must be array of strings"),ye(Ne,{applicationArguments:e}),this}catch(e){throw Xe(1,e),e}}withRuntimeOptions(e){try{return e&&Array.isArray(e)||We(!1,"must be array of strings"),Ne.runtimeOptions?Ne.runtimeOptions.push(...e):Ne.runtimeOptions=e,this}catch(e){throw Xe(1,e),e}}withMainAssembly(e){try{return ye(Ne,{mainAssemblyName:e}),this}catch(e){throw Xe(1,e),e}}withApplicationArgumentsFromQuery(){try{if(!globalThis.window)throw new Error("Missing window to the query parameters from");if(void 0===globalThis.URLSearchParams)throw new Error("URLSearchParams is supported");const e=new URLSearchParams(globalThis.window.location.search).getAll("arg");return this.withApplicationArguments(...e)}catch(e){throw Xe(1,e),e}}withApplicationEnvironment(e){try{return ye(Ne,{applicationEnvironment:e}),this}catch(e){throw Xe(1,e),e}}withApplicationCulture(e){try{return ye(Ne,{applicationCulture:e}),this}catch(e){throw Xe(1,e),e}}withResourceLoader(e){try{return ke.loadBootResource=e,this}catch(e){throw Xe(1,e),e}}async download(){try{await async function(){lo(ze),await Te(ze),ne(),D(),oe(),await ke.allDownloadsFinished.promise}()}catch(e){throw Xe(1,e),e}}async create(){try{return this.instance||(this.instance=await async function(){return await co(ze),Fe.api}()),this.instance}catch(e){throw Xe(1,e),e}}run(){return this.runMainAndExit()}async runMainAndExit(){try{return ze.config||We(!1,"Null moduleConfig.config"),this.instance||await this.create(),this.instance.runMainAndExit()}catch(e){throw Xe(1,e),e}}async runMain(){try{return ze.config||We(!1,"Null moduleConfig.config"),this.instance||await this.create(),this.instance.runMain()}catch(e){throw Xe(1,e),e}}},go=Xe,po=co;Se||"function"==typeof globalThis.URL||We(!1,"This browser/engine doesn't support URL API. Please use a modern version."),"function"!=typeof globalThis.BigInt64Array&&We(!1,"This browser/engine doesn't support BigInt64Array API. Please use a modern version. See also https://learn.microsoft.com/aspnet/core/blazor/supported-platforms"),globalThis.performance&&"function"==typeof globalThis.performance.now||We(!1,"This browser/engine doesn't support performance.now. Please use a modern version."),Se||globalThis.crypto&&"object"==typeof globalThis.crypto.subtle||We(!1,"This engine doesn't support crypto.subtle. Please use a modern version."),Se||globalThis.crypto&&"function"==typeof globalThis.crypto.getRandomValues||We(!1,"This engine doesn't support crypto.getRandomValues. Please use a modern version."),Ee&&"function"!=typeof process.exit&&We(!1,"This engine doesn't support process.exit. Please use a modern version."),mo.withConfig(/*json-start*/{
   "mainAssemblyName": "Soenneker.Quark.Suite.Demo",
   "resources": {
-    "hash": "sha256-u+sLQt5q/Uo+XCZnre3M0QSEjEwT6TArhPmsLWD6h7o=",
+    "hash": "sha256-uUDmH/3b4jcQ0ruK3DXxNwvMLi4Xdx5n4yQ9fY7MJ9E=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.26k62u5ri9.js"
@@ -17,8 +17,8 @@ const e=()=>(async()=>{try{return new WebAssembly.Module(Uint8Array.from(atob("A
     ],
     "wasmNative": [
       {
-        "name": "dotnet.native.bpjam8pmho.wasm",
-        "hash": "sha256-wXfse4Ac+Dn9AXwEJO2362gsAF1j1FG1COKI7WO6iqI=",
+        "name": "dotnet.native.57i415mnfy.wasm",
+        "hash": "sha256-39VTsERdxfO/PI2IYCBBhsxb96L8i5jebJSKgdGvfYs=",
         "cache": "force-cache"
       }
     ],
@@ -51,10 +51,10 @@ const e=()=>(async()=>{try{return new WebAssembly.Module(Uint8Array.from(atob("A
         "cache": "force-cache"
       },
       {
-        "payloadSize": 2593360,
+        "payloadSize": 2594384,
         "virtualPath": "System.Private.CoreLib.wasm",
-        "name": "System.Private.CoreLib.usn7myw86j.wasm",
-        "hash": "sha256-wu0mz/oitlm04cnzHpTg5xUsHenWg56c5efbXACSPEk=",
+        "name": "System.Private.CoreLib.3rcj1c16hs.wasm",
+        "hash": "sha256-sVcTNcnZqOiwUMCeBWYf5mzO8mjwC4h5Ee+TjJPfzkE=",
         "cache": "force-cache"
       }
     ],
@@ -188,204 +188,204 @@ const e=()=>(async()=>{try{return new WebAssembly.Module(Uint8Array.from(atob("A
       {
         "payloadSize": 11344,
         "virtualPath": "Soenneker.Asyncs.Initializers.wasm",
-        "name": "Soenneker.Asyncs.Initializers.go4hdegodd.wasm",
-        "hash": "sha256-8FY2DDHbGHB+BF/eTNYHYP1mDWvblIXEyYuMfrrJIM4=",
+        "name": "Soenneker.Asyncs.Initializers.n89h54f3qm.wasm",
+        "hash": "sha256-B64l2DkdzvB9iXSI2h2vyYe4grwlTA4bcpN/pcNqMdg=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 11856,
         "virtualPath": "Soenneker.Asyncs.Locks.wasm",
-        "name": "Soenneker.Asyncs.Locks.vu6jenvu81.wasm",
-        "hash": "sha256-iVyM/JFosGa7asNnV1hamiihIxM6KZMNcGI32arxWdo=",
+        "name": "Soenneker.Asyncs.Locks.kzqcsycd7x.wasm",
+        "hash": "sha256-oHeZp0rDbDdj3GS4uS0tXGdfZJqcCDjiriurxsCUzmU=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 4688,
         "virtualPath": "Soenneker.Atomics.Longs.wasm",
-        "name": "Soenneker.Atomics.Longs.kp7xqpvggg.wasm",
-        "hash": "sha256-SPNSFHItFfRA7AjDI1nlWsW8ZMuLuVmqtYiiQTMWU4c=",
+        "name": "Soenneker.Atomics.Longs.5xth5ci76a.wasm",
+        "hash": "sha256-uWadEJPQykto/eQzmJ0RdNr4W5B/0l1wJhxC1fA+N0A=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 5200,
         "virtualPath": "Soenneker.Atomics.ValueBools.wasm",
-        "name": "Soenneker.Atomics.ValueBools.aj87rpxfd7.wasm",
-        "hash": "sha256-CgptmoBZwpK06RefIlsRX0MNw4f/7Fpc4Ic3Gvk9ats=",
+        "name": "Soenneker.Atomics.ValueBools.gn55n2b6kl.wasm",
+        "hash": "sha256-3Jqp8P7DCF0kp/1xkmvqay1WbIH01NkWgJOUDTuCxS4=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 4688,
         "virtualPath": "Soenneker.Atomics.ValueInts.wasm",
-        "name": "Soenneker.Atomics.ValueInts.n62jsff7mc.wasm",
-        "hash": "sha256-MYZJq7k/pgrwWdFrD4mPtti6w+62/cKrYTtubg2+oTw=",
+        "name": "Soenneker.Atomics.ValueInts.g5aq64cn35.wasm",
+        "hash": "sha256-HHRlILYDeu+Ath/WVmOqIsTLy7nLOXqBUTNRsUtyUNU=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 5712,
         "virtualPath": "Soenneker.Atomics.ValueLazys.wasm",
-        "name": "Soenneker.Atomics.ValueLazys.l2f47yydgb.wasm",
-        "hash": "sha256-s0uK746b8Gr7FBSwmEi6afI+nGn9QOFmDLDSvZ8j9Mw=",
+        "name": "Soenneker.Atomics.ValueLazys.wgxddn1v1t.wasm",
+        "hash": "sha256-sKMpXuAxAikoGuku9mUaTm7oYvQxsIaJfDAxkfoYHJc=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 4688,
         "virtualPath": "Soenneker.Atomics.ValueLocks.wasm",
-        "name": "Soenneker.Atomics.ValueLocks.x7hr77xhpx.wasm",
-        "hash": "sha256-7cIRbDrCZ91lHvN+K2Z3ZD6sbrjMvFYhEqxKRfwx2fA=",
+        "name": "Soenneker.Atomics.ValueLocks.c0gfnivdom.wasm",
+        "hash": "sha256-zC10rE+7oz4xnR0KznVjAHGOwZ8hZ33YyA4PBLakmEc=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 5712,
         "virtualPath": "Soenneker.Atomics.ValueNullableLazys.wasm",
-        "name": "Soenneker.Atomics.ValueNullableLazys.ojd1alc9hy.wasm",
-        "hash": "sha256-1Li+nboc3305SGzLrqPG9Md3ehNFMGguYZ0CfPaXYJU=",
+        "name": "Soenneker.Atomics.ValueNullableLazys.gtq1cq81xe.wasm",
+        "hash": "sha256-BDKp4rjhQY4HA3dkVE7hB4xzGwhRCpnUjT54Mbu2N8E=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 8272,
         "virtualPath": "Soenneker.Atomics.ValueResources.wasm",
-        "name": "Soenneker.Atomics.ValueResources.61f3o126bq.wasm",
-        "hash": "sha256-JjX1OFMYPHGOWdmetfz+tvOlEJuwFbWCei9gKimCsAM=",
+        "name": "Soenneker.Atomics.ValueResources.eeab45mvzl.wasm",
+        "hash": "sha256-mh6QxYKqLeOc6UWkckEVUxsPCIUZH/qL4XHWTSPaQP8=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 4688,
         "virtualPath": "Soenneker.Attributes.MapTo.wasm",
-        "name": "Soenneker.Attributes.MapTo.6y6uyus0o4.wasm",
-        "hash": "sha256-rtg5nIlNiq1XRhdc3fW2CLMeQG/Sx+RZ0Z40TF44ILc=",
+        "name": "Soenneker.Attributes.MapTo.1rscfg0efu.wasm",
+        "hash": "sha256-c7TNsJs46i2II1i2veYfcSwHiVL930qkZwXXXvKdm8I=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 4176,
         "virtualPath": "Soenneker.Attributes.PublicOpenApiObject.wasm",
-        "name": "Soenneker.Attributes.PublicOpenApiObject.b3i89sclwh.wasm",
-        "hash": "sha256-aVlV2/5Hgzz4olnIUXxLDZ7YLzLwXZRjHnJsbf8GC2c=",
+        "name": "Soenneker.Attributes.PublicOpenApiObject.cf9yf1aaki.wasm",
+        "hash": "sha256-OJf0IBpzDVp9O/pGB8hdpTPLIUXg8P8j1dRfUHPgmqk=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 45648,
         "virtualPath": "Soenneker.Blazor.C15t.wasm",
-        "name": "Soenneker.Blazor.C15t.d2uyfovd3n.wasm",
-        "hash": "sha256-tcvjSztQULpHHsxFBQiNPb7aZ8KgNXuNogMkVqBaQzE=",
+        "name": "Soenneker.Blazor.C15t.0biiagq74t.wasm",
+        "hash": "sha256-LBcr5tL8IPJhAtpvFGpmcXkqPF/buWf/d5MQ6iAAVbs=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 31312,
         "virtualPath": "Soenneker.Blazor.Cloudflare.AiSearch.wasm",
-        "name": "Soenneker.Blazor.Cloudflare.AiSearch.0q0cb7mewh.wasm",
-        "hash": "sha256-qNWD1txv52oWkM+8LAXLFLYNfbaUB2y3BljUZ5ZOz5o=",
+        "name": "Soenneker.Blazor.Cloudflare.AiSearch.vtc1139vph.wasm",
+        "hash": "sha256-zSvHQyM0FXnf3oDpr7gyesQBErqo0aRfMMJB5hUI4B4=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 55888,
         "virtualPath": "Soenneker.Blazor.CreditCards.wasm",
-        "name": "Soenneker.Blazor.CreditCards.vjiox60ucc.wasm",
-        "hash": "sha256-FXNJQRrz/EmGRmpjumfyR/3E036TOAbgqYaYMqE8ekY=",
+        "name": "Soenneker.Blazor.CreditCards.01ynhb4tf7.wasm",
+        "hash": "sha256-/LYx8H+TNuKGPQDK16R4V2oayqDJJqooXM+afyPRk0w=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 4688,
         "virtualPath": "Soenneker.Blazor.Extensions.EventCallback.wasm",
-        "name": "Soenneker.Blazor.Extensions.EventCallback.qsa4qq15oi.wasm",
-        "hash": "sha256-Vp5nf9Y3XZiyhL+M4hdUNEDUCKEs2vI0mIjhiLf4Auw=",
+        "name": "Soenneker.Blazor.Extensions.EventCallback.xu2pzlqho6.wasm",
+        "hash": "sha256-uTFc5ApjxuIC9FFvYLnNbJWiPV4KUD63kWWLOkVcp/A=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 10832,
         "virtualPath": "Soenneker.Blazor.Extensions.IJSObjectReferences.wasm",
-        "name": "Soenneker.Blazor.Extensions.IJSObjectReferences.kd8itjowqc.wasm",
-        "hash": "sha256-6OOZEE9eUjpphpmUYZj6W6B4ynYIH9D59HcNJtp8tik=",
+        "name": "Soenneker.Blazor.Extensions.IJSObjectReferences.81k5n4jq28.wasm",
+        "hash": "sha256-VFTxWI7GKjb+34MgPJb9Z/TV3TJvJw8PQvERR8iU5c4=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 11344,
         "virtualPath": "Soenneker.Blazor.Interops.Floating.wasm",
-        "name": "Soenneker.Blazor.Interops.Floating.jd8m3rq9w9.wasm",
-        "hash": "sha256-5+KnhCGIixU1GyB0+rMCEyFw/i+qo8LBs7XiCGshuow=",
+        "name": "Soenneker.Blazor.Interops.Floating.nc76j3gytt.wasm",
+        "hash": "sha256-STY+I+cRyFzbJqKI8/YcF+Tsz+OKaBsfiV9eP2++M3s=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 41552,
         "virtualPath": "Soenneker.Blazor.Rrweb.Replay.wasm",
-        "name": "Soenneker.Blazor.Rrweb.Replay.zkgph21a51.wasm",
-        "hash": "sha256-M6kB+eFMPS5Co1V6MvKJWG6gnixHz3eele9+xw22pNs=",
+        "name": "Soenneker.Blazor.Rrweb.Replay.cpyodjvvpe.wasm",
+        "hash": "sha256-sM4mA6IUTu54e3F1LKki/4l+35Ebi6EN+4rWqflAotE=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 83024,
         "virtualPath": "Soenneker.Blazor.SignaturePads.wasm",
-        "name": "Soenneker.Blazor.SignaturePads.zcayjbwont.wasm",
-        "hash": "sha256-DZg49a07GLue+hZnh6OL5Kh4HXZz0f8gUAUljFn5PDA=",
+        "name": "Soenneker.Blazor.SignaturePads.p9zoyzpyt9.wasm",
+        "hash": "sha256-jaaLcxAuUalGXjI7UMTNlJv6iOs8mvkgtIc9+gyZxuE=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 9808,
         "virtualPath": "Soenneker.Blazor.Utils.Clipboard.wasm",
-        "name": "Soenneker.Blazor.Utils.Clipboard.nsrk2l54lt.wasm",
-        "hash": "sha256-t89eJU+df4kuTYdLn4cXv+iSrjjeeneiHPchxhACe4A=",
+        "name": "Soenneker.Blazor.Utils.Clipboard.n5lzdwp48e.wasm",
+        "hash": "sha256-25LclabRsTJGC7g8qUpHAykx9KF/MVUAnbh1SoaVAeY=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 6224,
         "virtualPath": "Soenneker.Blazor.Utils.Ids.wasm",
-        "name": "Soenneker.Blazor.Utils.Ids.0jrby222fx.wasm",
-        "hash": "sha256-HKoy4G2JN3MDn8tfAj48tQbaekm+nnwIq4jeno2R8ow=",
+        "name": "Soenneker.Blazor.Utils.Ids.cfl2yqiykl.wasm",
+        "hash": "sha256-+IIZvaeK9O5nFoCac+00slspbUa2OKNv3D+LQlCDPq4=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 14928,
         "virtualPath": "Soenneker.Blazor.Utils.JsVariable.wasm",
-        "name": "Soenneker.Blazor.Utils.JsVariable.7z2h3lzq9r.wasm",
-        "hash": "sha256-UzA/Q01z00NNvyLgmBCdy/WiALYlnoQu/aCan6+SMWs=",
+        "name": "Soenneker.Blazor.Utils.JsVariable.plw2ufmwrd.wasm",
+        "hash": "sha256-jesEpCqaI/k51nfdp6++EtyK+pzZTw/6K1extkHaC8E=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 20048,
         "virtualPath": "Soenneker.Blazor.Utils.ModuleImport.wasm",
-        "name": "Soenneker.Blazor.Utils.ModuleImport.a6tkunun2y.wasm",
-        "hash": "sha256-sgraKkSHiF9VXhubl2E+N+/Fn69nS4Zxwq9WTJvAqEg=",
+        "name": "Soenneker.Blazor.Utils.ModuleImport.2nrky29d4n.wasm",
+        "hash": "sha256-Er2jWVJnaDDib2gmHCSfebcj1WIHKVAohyEAybwobbM=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 29264,
         "virtualPath": "Soenneker.Blazor.Utils.ResourceLoader.wasm",
-        "name": "Soenneker.Blazor.Utils.ResourceLoader.uipq1zpukb.wasm",
-        "hash": "sha256-tiAVujBHNExJvVJsODQFyE0Ui8UonCa/6ndqbnYmFr8=",
+        "name": "Soenneker.Blazor.Utils.ResourceLoader.jxii5tvgwi.wasm",
+        "hash": "sha256-qSa/QTc8lvayotVudf8b25t0VpHzu91CLqjX4NJpH4o=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 1516624,
         "virtualPath": "Soenneker.Bradix.Suite.wasm",
-        "name": "Soenneker.Bradix.Suite.w1ly1897p5.wasm",
-        "hash": "sha256-FLCfo5iqItlU3hivhgIISeoBoy+m8KbuhmTp+41lXis=",
+        "name": "Soenneker.Bradix.Suite.5mn8fmnr6u.wasm",
+        "hash": "sha256-cx/Wk2aW2nGsQun3TQo8sG4CaNLJvhQxxTcHxYj2VW8=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 4688,
         "virtualPath": "Soenneker.DataTables.Attributes.Orderable.wasm",
-        "name": "Soenneker.DataTables.Attributes.Orderable.lzitudjfu2.wasm",
-        "hash": "sha256-YSc6w7I4SkQVK/8Nuwhz67RBf2+UfAPqvcaBV5GE7os=",
+        "name": "Soenneker.DataTables.Attributes.Orderable.4wq6v946v2.wasm",
+        "hash": "sha256-pNDHwsAmRhVhOr4zcm08+7sOETdrsalYgSglJS7kUUs=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 4688,
         "virtualPath": "Soenneker.DataTables.Attributes.Searchable.wasm",
-        "name": "Soenneker.DataTables.Attributes.Searchable.joqxbvti8f.wasm",
-        "hash": "sha256-reOq0zyo5YH35MOUISfszvg6YNIkoUDAMHEXDxAdPeA=",
+        "name": "Soenneker.DataTables.Attributes.Searchable.4hwpkfm0gr.wasm",
+        "hash": "sha256-WP/1wMQT4IrsyCxrU4S5WdPib62RzHeNxKXDuim2Qg8=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 8784,
         "virtualPath": "Soenneker.DataTables.Dtos.Column.wasm",
-        "name": "Soenneker.DataTables.Dtos.Column.jv34jaf3bt.wasm",
-        "hash": "sha256-n/cPL1CqXRdquUK07lYZCZpBvqCRprt5hDSgYuPf4p8=",
+        "name": "Soenneker.DataTables.Dtos.Column.41z2otgiva.wasm",
+        "hash": "sha256-2EkGrCZ86e92NP9S99zTI12fLHO+hX2UteNFkkCRoQI=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 6736,
         "virtualPath": "Soenneker.DataTables.Dtos.ServerResponse.wasm",
-        "name": "Soenneker.DataTables.Dtos.ServerResponse.szfyeod7zp.wasm",
-        "hash": "sha256-eENNMC0xDB0Q4zQ8jJMmJw6BYqu+R3vh5jRR80FOgWs=",
+        "name": "Soenneker.DataTables.Dtos.ServerResponse.spvwmm9lxs.wasm",
+        "hash": "sha256-kCYZfEdxJUFuWW0QIavfbDTc1vzKuaBOuwG4gcULGiQ=",
         "cache": "force-cache"
       },
       {
@@ -398,57 +398,57 @@ const e=()=>(async()=>{try{return new WebAssembly.Module(Uint8Array.from(atob("A
       {
         "payloadSize": 8784,
         "virtualPath": "Soenneker.DataTables.Extensions.ServerSideRequest.wasm",
-        "name": "Soenneker.DataTables.Extensions.ServerSideRequest.exp433c62s.wasm",
-        "hash": "sha256-Qmuc3PjzpcUlfT8u/BmNuXNCqt+6jLdjwELQH1fS3os=",
+        "name": "Soenneker.DataTables.Extensions.ServerSideRequest.a0ufjn9jqb.wasm",
+        "hash": "sha256-qkTz9KtHtUMKsIGFG6eHQgHWHALzHtnV7osTtAB1kEc=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 5200,
         "virtualPath": "Soenneker.Dtos.Filters.Base.wasm",
-        "name": "Soenneker.Dtos.Filters.Base.0n2m6jf75h.wasm",
-        "hash": "sha256-3Fhy7ihA1kwavquWnbmW35XfSvIzNxt675MzAD1SGn4=",
+        "name": "Soenneker.Dtos.Filters.Base.smrmvuh41h.wasm",
+        "hash": "sha256-ZPwXeHXsL11FI+/rU3MUKK+1mgg42nubVflyu6MRa2k=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 4688,
         "virtualPath": "Soenneker.Dtos.Filters.ExactMatch.wasm",
-        "name": "Soenneker.Dtos.Filters.ExactMatch.tnymtl0qe3.wasm",
-        "hash": "sha256-B3Y8cirh9naD1oTtHiHr2pYY3WOP5P2L95SVO0cdL3s=",
+        "name": "Soenneker.Dtos.Filters.ExactMatch.6gyzn4ixo0.wasm",
+        "hash": "sha256-2v8QOg3Ng+v06AshvaByIDC0gymAsZ6RmEpZI6EjdbU=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 6736,
         "virtualPath": "Soenneker.Dtos.IdValuePair.wasm",
-        "name": "Soenneker.Dtos.IdValuePair.28tlh6dzmj.wasm",
-        "hash": "sha256-zl9UBXreyxzhT/vWTUC/xk5KX6CeEdAbnOFvDxmZ/Jo=",
+        "name": "Soenneker.Dtos.IdValuePair.i11yuq6mz9.wasm",
+        "hash": "sha256-xp+IkKkAifxQetEzTHlruA5PhNtVqz7r9ZZQuUR4o78=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 5200,
         "virtualPath": "Soenneker.Dtos.Options.OrderBy.wasm",
-        "name": "Soenneker.Dtos.Options.OrderBy.ss92n1q1uq.wasm",
-        "hash": "sha256-5GaqKiQQ+GzWe3+8O0/YXYqrNOgduIK+uj7cu0NeUgs=",
+        "name": "Soenneker.Dtos.Options.OrderBy.4lsankb43e.wasm",
+        "hash": "sha256-yFksR8w/EHqUdXOTEbGIBlslueJKY5U/Ip3FJELG+Is=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 6224,
         "virtualPath": "Soenneker.Dtos.RequestDataOptions.wasm",
-        "name": "Soenneker.Dtos.RequestDataOptions.di6tu9dexo.wasm",
-        "hash": "sha256-NbgxJil3CYoV2mXCqsf27QKy4qg5Y2bF09w3rUAX0EQ=",
+        "name": "Soenneker.Dtos.RequestDataOptions.1fg1927vj2.wasm",
+        "hash": "sha256-XSr7ywILpI0tzBvpmNa/AJWYiwGENhjMmvojEH6aULY=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 5200,
         "virtualPath": "Soenneker.Dtos.Results.Paged.wasm",
-        "name": "Soenneker.Dtos.Results.Paged.t6zr4oqog5.wasm",
-        "hash": "sha256-5W47zFU9dWkHwdSfS66iOYKsJLMGAD3I5vrPZ4dw4M4=",
+        "name": "Soenneker.Dtos.Results.Paged.jgrbrwu5va.wasm",
+        "hash": "sha256-w/oSPp5bUMlroBCX+26eCJaXYOHS9AxwuuHoZ40fWnY=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 9296,
         "virtualPath": "Soenneker.Enums.SortDirections.wasm",
-        "name": "Soenneker.Enums.SortDirections.pbmndc1q0z.wasm",
-        "hash": "sha256-xT0rSeAOCaJ//ByrmjZT9HWUWp3p8wAtwzyXurKTRu8=",
+        "name": "Soenneker.Enums.SortDirections.bd8cy438gp.wasm",
+        "hash": "sha256-X9cNEloS+Vp4EMuMLEm97InQEB2DfIPQYEYJC7u9kW0=",
         "cache": "force-cache"
       },
       {
@@ -461,64 +461,64 @@ const e=()=>(async()=>{try{return new WebAssembly.Module(Uint8Array.from(atob("A
       {
         "payloadSize": 4688,
         "virtualPath": "Soenneker.Extensions.Char.wasm",
-        "name": "Soenneker.Extensions.Char.1xl215e8wr.wasm",
-        "hash": "sha256-i29umCWwO3qN3Cvw2p501xAnlzDh31WdRhZv/lwAZzI=",
+        "name": "Soenneker.Extensions.Char.gumz3c2qhj.wasm",
+        "hash": "sha256-aJFDnv5VEm5ikvHSa32nVwtw9iYovqHXkERjMPJkQiI=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 16464,
         "virtualPath": "Soenneker.Extensions.Configuration.wasm",
-        "name": "Soenneker.Extensions.Configuration.cgr3m5kj8v.wasm",
-        "hash": "sha256-REhkUl7ky6jGzqgFwcFlNrQyd2Tw6Obi30SBGOLSHR4=",
+        "name": "Soenneker.Extensions.Configuration.2ijfjri9x8.wasm",
+        "hash": "sha256-eq8RfulY39hNML0p0u47UNX9m2Vq1ZCv7eHsM5nA2CM=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 5200,
         "virtualPath": "Soenneker.Extensions.Configuration.Logging.wasm",
-        "name": "Soenneker.Extensions.Configuration.Logging.p3tqjh1p3y.wasm",
-        "hash": "sha256-1TxNGEZzlrtugdhH2VufCrkI46dyUvNXOfxPN6Vz0sk=",
+        "name": "Soenneker.Extensions.Configuration.Logging.vynl5j5i5b.wasm",
+        "hash": "sha256-aXIJl8q+z56Rm6Fk2fN0eiqfHn1QCgbEDUcj0E0Cvm8=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 4176,
         "virtualPath": "Soenneker.Extensions.FieldInfo.wasm",
-        "name": "Soenneker.Extensions.FieldInfo.3ry7fkugyv.wasm",
-        "hash": "sha256-r8oQwmRxl14RnuaolD+0xXDYOpQUPf7B/4UoYN9JHFg=",
+        "name": "Soenneker.Extensions.FieldInfo.rbpzgrao3f.wasm",
+        "hash": "sha256-CZmRoFGC1lj1g6rKHrNpAGFV13TNPgzOl8X0TiyTeNs=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 4688,
         "virtualPath": "Soenneker.Extensions.Long.wasm",
-        "name": "Soenneker.Extensions.Long.3th9l2btw4.wasm",
-        "hash": "sha256-Zy8JpNUwRs49Xa7gsQ/VpUvalY26VE+aV29p60iFVao=",
+        "name": "Soenneker.Extensions.Long.brmkm1r6mz.wasm",
+        "hash": "sha256-yaUkl7th0Rz7YhbYFIaB4NsoaR+6Q5jyn7BidE0dEag=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 4688,
         "virtualPath": "Soenneker.Extensions.MemberInfo.wasm",
-        "name": "Soenneker.Extensions.MemberInfo.tb00dpmkjx.wasm",
-        "hash": "sha256-V235bX8Y/lrMY31rR5icxH46fh/K2gtXnNqx+wbMUjY=",
+        "name": "Soenneker.Extensions.MemberInfo.fyjsuxjrpl.wasm",
+        "hash": "sha256-+bk/UhZn8EfbdBVNQZYAwM24aAwU0EI8jOlCHrDgN+I=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 5200,
         "virtualPath": "Soenneker.Extensions.MethodInfo.wasm",
-        "name": "Soenneker.Extensions.MethodInfo.o5utggk0lx.wasm",
-        "hash": "sha256-FDIQAExYruuSrB8DN8pV4TOJA0KrnXEhNtizs9Vq+lY=",
+        "name": "Soenneker.Extensions.MethodInfo.f5t650dgz8.wasm",
+        "hash": "sha256-E85P4k3VfKUH9iqS9lnXzlpTgqAiKc4mP3X1wXCV1jw=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 4688,
         "virtualPath": "Soenneker.Extensions.Serilog.LogEventLevels.wasm",
-        "name": "Soenneker.Extensions.Serilog.LogEventLevels.xxucm9dcmq.wasm",
-        "hash": "sha256-pZH5Ssy4FbE1pX2IkJBvaUz5odvRKoqzapc0kf9Op8w=",
+        "name": "Soenneker.Extensions.Serilog.LogEventLevels.zbb5lj1vei.wasm",
+        "hash": "sha256-YQb5+7O8PmyS72pN0hgEDuoZHZ9Lou2IEcwag7i11fw=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 4176,
         "virtualPath": "Soenneker.Extensions.Spans.Chars.wasm",
-        "name": "Soenneker.Extensions.Spans.Chars.iqsxt073de.wasm",
-        "hash": "sha256-unxouZaA+KpzGL6GKcYK+VbEkIVq+M7LfVUXIoWYLHM=",
+        "name": "Soenneker.Extensions.Spans.Chars.mhr7hs50gy.wasm",
+        "hash": "sha256-FogpS6HNGaTUtk+oZJgtbjvt9w4/IjPOueEQhHeiANU=",
         "cache": "force-cache"
       },
       {
@@ -531,113 +531,120 @@ const e=()=>(async()=>{try{return new WebAssembly.Module(Uint8Array.from(atob("A
       {
         "payloadSize": 4688,
         "virtualPath": "Soenneker.Extensions.Spans.Readonly.Types.wasm",
-        "name": "Soenneker.Extensions.Spans.Readonly.Types.m3p3el45ae.wasm",
-        "hash": "sha256-LpxRC9q08OHoaFZx+uiSRiEVPjr+2rMNSxhZxwdw4Ag=",
+        "name": "Soenneker.Extensions.Spans.Readonly.Types.ohuipdxxsr.wasm",
+        "hash": "sha256-3MfXDs0X998ZwJ2TcbaR9GT3U/RN5OfxxD+z6L9k5SU=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 7760,
         "virtualPath": "Soenneker.Extensions.String.wasm",
-        "name": "Soenneker.Extensions.String.kqbwafsaho.wasm",
-        "hash": "sha256-bCl8A2cXejg65dJKmiZeo9ME2A5dOa4xcT97YB0ZHE0=",
+        "name": "Soenneker.Extensions.String.y5o2x0pqio.wasm",
+        "hash": "sha256-1rfcfDKT2QoPYOaqDF31y4kbof1MWxnU8qPMEWSEsmc=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 4688,
         "virtualPath": "Soenneker.Extensions.Task.wasm",
-        "name": "Soenneker.Extensions.Task.3qgflhzn7z.wasm",
-        "hash": "sha256-awtE1DP7NK9XiAi68WRsLeiLN80g+hDAXKIOEaQDQHQ=",
+        "name": "Soenneker.Extensions.Task.7iwi4yoa2r.wasm",
+        "hash": "sha256-8T5sfPY0Plz5/4fSHfNfsVGOLirG7e34RIX8Z9AqqWE=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 4688,
         "virtualPath": "Soenneker.Extensions.ValueTask.wasm",
-        "name": "Soenneker.Extensions.ValueTask.x1i13yovek.wasm",
-        "hash": "sha256-pfz4xcxRpZAmdKRsl+jdSG+uv/a4dAJUFjFOSXZ5/lo=",
+        "name": "Soenneker.Extensions.ValueTask.0vyjjdioia.wasm",
+        "hash": "sha256-PJ5ejRIcoSQ8U6rlwSacADuzD6s/Qf+pghESMwYOZsQ=",
+        "cache": "force-cache"
+      },
+      {
+        "payloadSize": 50256,
+        "virtualPath": "Soenneker.Gen.Reflection.Runtime.wasm",
+        "name": "Soenneker.Gen.Reflection.Runtime.fic10mpdl0.wasm",
+        "hash": "sha256-aSIeI2NHenrNW7kBKnoPygf2Ck4sZs64uzyLyUpy7iY=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 25168,
         "virtualPath": "Soenneker.Lepton.Suite.wasm",
-        "name": "Soenneker.Lepton.Suite.u92mtrcmqz.wasm",
-        "hash": "sha256-An7a3a1BjIlVAR67DomdIZCn11WIvKKyNUsboBEAzQM=",
+        "name": "Soenneker.Lepton.Suite.ygvolu4m1u.wasm",
+        "hash": "sha256-UuLZp1JjYpYphmKaFLeoAuXaZXGVuywSkw1iLAyUutg=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 11344,
         "virtualPath": "Soenneker.Librarian.Abstractions.wasm",
-        "name": "Soenneker.Librarian.Abstractions.oop13fub7n.wasm",
-        "hash": "sha256-uKhOqPhWORPlwnmg7bHvyXu+tkD1E3KqhuLV39drUeQ=",
+        "name": "Soenneker.Librarian.Abstractions.xqbw8u9ahs.wasm",
+        "hash": "sha256-h6zVEKW1A9qGXAyD4vsdzJM1ZDd/XJUNmF/SwR8Q1BQ=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 9296,
         "virtualPath": "Soenneker.Librarian.Browser.wasm",
-        "name": "Soenneker.Librarian.Browser.j40j19fbw2.wasm",
-        "hash": "sha256-Y5x9MDUZBxNaDDdE8B5OfKdn+W8NGvmDLHhmqxVW3mM=",
+        "name": "Soenneker.Librarian.Browser.fwfgvji8g5.wasm",
+        "hash": "sha256-f3/V0nV+VqgO9lqPPKpUCje+5p+8mti/Kme3SAEcUgM=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 36944,
         "virtualPath": "Soenneker.Librarian.Core.wasm",
-        "name": "Soenneker.Librarian.Core.6sy8p7jpo8.wasm",
-        "hash": "sha256-6vgjwZ1NAQaLkLNiGruz9sR8lILh3iIv/xaYyoF57UQ=",
+        "name": "Soenneker.Librarian.Core.0b0qrz2qpa.wasm",
+        "hash": "sha256-9HRTpQMOKszh4gouu2984r8yxTWfzaDbaPgHk4z75HE=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 4688,
         "virtualPath": "Soenneker.Librarian.LocalStorage.wasm",
-        "name": "Soenneker.Librarian.LocalStorage.n3fpf78ayr.wasm",
-        "hash": "sha256-swMianCT+L4SdPu179hoAebT2mYqCSssLCZa5h3k4D4=",
+        "name": "Soenneker.Librarian.LocalStorage.rmgcs79i92.wasm",
+        "hash": "sha256-zfjl62NfrqGvqB/8oeKCpzWGgH85TzQ0hDTlJBmeE+k=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 65616,
         "virtualPath": "Soenneker.Lucide.Enums.Icons.wasm",
-        "name": "Soenneker.Lucide.Enums.Icons.ve7trbpze6.wasm",
-        "hash": "sha256-Od4Qj148GAKlMXqt8RG90VFHNnVv1sVflUul+cAg7GY=",
+        "name": "Soenneker.Lucide.Enums.Icons.jvsagboe1v.wasm",
+        "hash": "sha256-UTOLGfzexLHJI+4BbdFp35qODt1VmTIKmWnHJO9S2Rk=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 4176,
         "virtualPath": "Soenneker.Lucide.Icons.wasm",
-        "name": "Soenneker.Lucide.Icons.zu647n3o3n.wasm",
-        "hash": "sha256-RbGyIr1hy5XNVytxW1V0qbusb2SgQFjcS5p8R2v0wWk=",
+        "name": "Soenneker.Lucide.Icons.w3vyvfeu9g.wasm",
+        "hash": "sha256-/Ew6QjC4ma5BcRLwdqa17FYCgOAgce9wkTvnIP9y2ek=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 507984,
         "virtualPath": "Soenneker.Quark.Builders.wasm",
-        "name": "Soenneker.Quark.Builders.kzdlxm5eay.wasm",
-        "hash": "sha256-EOOb996G8eQmd48rE5JvhPzZOhnSwFpE300bYwCzZ5w=",
+        "name": "Soenneker.Quark.Builders.5vzjdwuxpb.wasm",
+        "hash": "sha256-UQkPE0vokSF9KFf+JXIw3puts/n0Z6xHZyJVZ/oqLxU=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 10320,
         "virtualPath": "Soenneker.Quark.Enums.Breakpoints.wasm",
-        "name": "Soenneker.Quark.Enums.Breakpoints.2ab8g4xwzn.wasm",
-        "hash": "sha256-5mS9pQcC5iHVOm2ecdOhrUUn8BBJ6wX711cQ8V9vFzg=",
+        "name": "Soenneker.Quark.Enums.Breakpoints.loqd2i3sb0.wasm",
+        "hash": "sha256-VcJjIW3tGvFQ4ZQA1QfEgPjS+UdKZFtBQesHoaohmYc=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 20560,
         "virtualPath": "Soenneker.Quark.Enums.DisplayTypes.wasm",
-        "name": "Soenneker.Quark.Enums.DisplayTypes.kh97as2a9n.wasm",
-        "hash": "sha256-yAVhS5H9KhMzbiPQHCUWqQ4c8MyG3TRnIZ3TSDwGNUc=",
+        "name": "Soenneker.Quark.Enums.DisplayTypes.7qne226hg8.wasm",
+        "hash": "sha256-YWawO+Sng8q85fOfcRozl9ffysC4gC0576OTko5fZmY=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 10832,
         "virtualPath": "Soenneker.Quark.Enums.TextAlignments.wasm",
-        "name": "Soenneker.Quark.Enums.TextAlignments.8ruroaqz96.wasm",
-        "hash": "sha256-dLSw39MwU1oAYTiubdYf2TN6vweLFY/NyHB3BYwTGWk=",
+        "name": "Soenneker.Quark.Enums.TextAlignments.lufnaghu1k.wasm",
+        "hash": "sha256-/cnXh4dkp+BSEjUO4Yh1R8OdETGtDE5mFBGC5tcQ0AI=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 9808,
         "virtualPath": "Soenneker.Quark.Enums.TextTransforms.wasm",
-        "name": "Soenneker.Quark.Enums.TextTransforms.gorqgaotgu.wasm",
-        "hash": "sha256-YLlpWjif3w/isSltHjxoj5nA0Pr+tGrDJArzZ82Ord8=",
+        "name": "Soenneker.Quark.Enums.TextTransforms.4swj9xfwrb.wasm",
+        "hash": "sha256-TBZLkyhJ80qBfzdjiJffZSQZzmTf0Z1O2NjLaYOrBGo=",
         "cache": "force-cache"
       },
       {
@@ -650,8 +657,8 @@ const e=()=>(async()=>{try{return new WebAssembly.Module(Uint8Array.from(atob("A
       {
         "payloadSize": 5712,
         "virtualPath": "Soenneker.Quark.Gen.SimpleIcons.Abstractions.wasm",
-        "name": "Soenneker.Quark.Gen.SimpleIcons.Abstractions.0yf8qni1fx.wasm",
-        "hash": "sha256-SIfK4V3jb6vQUOxcUNNoroy3gFSAluOORDyZ0F0bkhg=",
+        "name": "Soenneker.Quark.Gen.SimpleIcons.Abstractions.ycv7qm1gpj.wasm",
+        "hash": "sha256-ghzyntHkaMcgcWKmBI6CYCj1FoPy0oVmksaRGPEmYRg=",
         "cache": "force-cache"
       },
       {
@@ -664,78 +671,78 @@ const e=()=>(async()=>{try{return new WebAssembly.Module(Uint8Array.from(atob("A
       {
         "payloadSize": 6224,
         "virtualPath": "Soenneker.Queues.Intrusive.ValueMpsc.wasm",
-        "name": "Soenneker.Queues.Intrusive.ValueMpsc.7fsuihd5gq.wasm",
-        "hash": "sha256-YzE7WG0t8EAKNu/TX7c7Qh2iVTFrGdiwmSLFwOFBziY=",
+        "name": "Soenneker.Queues.Intrusive.ValueMpsc.o11ls9mt9n.wasm",
+        "hash": "sha256-jPi5zODq3E0fk+v96qjfreBQ82Nym1r4L3XxwdIj5iI=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 95824,
         "virtualPath": "Soenneker.Reflection.Cache.wasm",
-        "name": "Soenneker.Reflection.Cache.u0f9nlm1mx.wasm",
-        "hash": "sha256-ssBo5XNAWZC2Sfiaf8/hMsJJZyoyPcUO943R8emowR8=",
+        "name": "Soenneker.Reflection.Cache.ffw9sutpbd.wasm",
+        "hash": "sha256-a/B7x40xukhf93g5lRLk2xahZS6jnAqtJRJrtUp8eiE=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 15440,
         "virtualPath": "Soenneker.Serilog.Sinks.Browser.Blazor.wasm",
-        "name": "Soenneker.Serilog.Sinks.Browser.Blazor.uybwukcu3c.wasm",
-        "hash": "sha256-lvJfR9gERjw3PmZvz4FYIUMX2FNNr4BF9R6m9Z6645M=",
+        "name": "Soenneker.Serilog.Sinks.Browser.Blazor.nrnj39p8kn.wasm",
+        "hash": "sha256-7ckKJyiiMArO0Q5YEnvR7F2EUiJYEBWGizTU4oGn1sM=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 94800,
         "virtualPath": "Soenneker.SimpleIcons.Enums.Icons.wasm",
-        "name": "Soenneker.SimpleIcons.Enums.Icons.0zvvd4io78.wasm",
-        "hash": "sha256-nJBaWBpYuaQr1MSiILB3J4NDe6fYAsOlfTGoNcLbOWQ=",
+        "name": "Soenneker.SimpleIcons.Enums.Icons.07n50alnv7.wasm",
+        "hash": "sha256-rHxtxUSsBys+5CdE7omnQpD/qFejSC4ZqcVCfa4hHN8=",
         "cache": "force-cache"
       },
       {
-        "payloadSize": 72784,
+        "payloadSize": 97360,
         "virtualPath": "Soenneker.Utils.AutoBogus.wasm",
-        "name": "Soenneker.Utils.AutoBogus.r59nbpjop1.wasm",
-        "hash": "sha256-4VLa2x1O/JHH9ZhEGMQKNhRqJNzbZyO0LassUZKDprE=",
+        "name": "Soenneker.Utils.AutoBogus.hqbnltdf2j.wasm",
+        "hash": "sha256-KfRGgonnLmFi9OdiFZxtEvBC2ZP2+fnV2m2WHa/6rkY=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 7248,
         "virtualPath": "Soenneker.Utils.CancellationScopes.wasm",
-        "name": "Soenneker.Utils.CancellationScopes.vgnj3k7pe6.wasm",
-        "hash": "sha256-cZ/MyzdDC3imI2jBhCNjl50G9VlWzPlK8p2how40o4A=",
+        "name": "Soenneker.Utils.CancellationScopes.e8vx2ourad.wasm",
+        "hash": "sha256-Xl69RcQxaxFagp8xOj+C4DoFpJxR7F7ShF+auSH16tI=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 9296,
         "virtualPath": "Soenneker.Utils.Debounce.wasm",
-        "name": "Soenneker.Utils.Debounce.08rl8ezyw8.wasm",
-        "hash": "sha256-EC11TTgCh6x2FkSDaPh75hWmkx9oXXoKsUgOq0TRd1Y=",
+        "name": "Soenneker.Utils.Debounce.7l94nj390q.wasm",
+        "hash": "sha256-ixzApeYgZysvvjax+kMZqbRW9txSq+ddkfdQA+NF1po=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 7248,
         "virtualPath": "Soenneker.Utils.Delay.wasm",
-        "name": "Soenneker.Utils.Delay.e64tyg5j07.wasm",
-        "hash": "sha256-mpOzz9scOhCzILYVQaLVOECP8CQbrQmqp99KbX71Swk=",
+        "name": "Soenneker.Utils.Delay.3xpzoj17mm.wasm",
+        "hash": "sha256-94FbuUd4qsgU6kNXSI/pc979xO2R+Jt/Psu9YiEepQA=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 4688,
         "virtualPath": "Soenneker.Utils.Json.wasm",
-        "name": "Soenneker.Utils.Json.dw82bvao0w.wasm",
-        "hash": "sha256-c/+N9OQgJDuTc5SDcriMDrrm5wKorpaJEgg9Q/UiAKE=",
+        "name": "Soenneker.Utils.Json.asa9nm5o4c.wasm",
+        "hash": "sha256-2n1TKAHVgOhx0sCAjE710oPFTr0Y534K7lx+JEKLx78=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 4688,
         "virtualPath": "Soenneker.Utils.LazyBools.wasm",
-        "name": "Soenneker.Utils.LazyBools.wqdg66isb3.wasm",
-        "hash": "sha256-mGca3mzBNlEyFyyr9nv3KTLY+CoKeBL3R1wDWcyVNw4=",
+        "name": "Soenneker.Utils.LazyBools.yb3uk3me85.wasm",
+        "hash": "sha256-Xsz0YLfZksVvHlOIDv5F1KDEUjAAE46qBoz/MEpYTb0=",
         "cache": "force-cache"
       },
       {
         "payloadSize": 7760,
         "virtualPath": "Soenneker.Utils.PooledStringBuilders.wasm",
-        "name": "Soenneker.Utils.PooledStringBuilders.h16tmn99od.wasm",
-        "hash": "sha256-K9puJlHfvuTvnBlOg10VAdJzXoxkAv50hwggdg5NMkw=",
+        "name": "Soenneker.Utils.PooledStringBuilders.g6lbc2avwg.wasm",
+        "hash": "sha256-+HNBb/Vz6Sx8gkCG1Jqeu1bOw+dgubTHvThcv06aRn0=",
         "cache": "force-cache"
       },
       {
@@ -1005,10 +1012,10 @@ const e=()=>(async()=>{try{return new WebAssembly.Module(Uint8Array.from(atob("A
         "cache": "force-cache"
       },
       {
-        "payloadSize": 11856,
+        "payloadSize": 12368,
         "virtualPath": "System.Runtime.wasm",
-        "name": "System.Runtime.rktaus7prp.wasm",
-        "hash": "sha256-OzKPGXRHGXY+cxkwwsn37w7bCIJlrY9k6yg35fYWXK0=",
+        "name": "System.Runtime.6kioszva3x.wasm",
+        "hash": "sha256-9uvrwDB/C34rfKY+wSPf3UM/FOgRZlRVxxvESMWmnUE=",
         "cache": "force-cache"
       },
       {
@@ -1082,24 +1089,24 @@ const e=()=>(async()=>{try{return new WebAssembly.Module(Uint8Array.from(atob("A
         "cache": "force-cache"
       },
       {
-        "payloadSize": 5200,
+        "payloadSize": 7248,
         "virtualPath": "netstandard.wasm",
-        "name": "netstandard.m0k8mohnj5.wasm",
-        "hash": "sha256-quJXR7V83qaput42aXJwKeT/6/ryyWHK4eS5HtAsuq4=",
+        "name": "netstandard.ues6vi8rxv.wasm",
+        "hash": "sha256-VhyVnyqDPb0QVkOnsDAv0j2euWbES05PI+PyfuiZtjU=",
         "cache": "force-cache"
       },
       {
-        "payloadSize": 4370000,
+        "payloadSize": 4369488,
         "virtualPath": "Soenneker.Quark.Suite.wasm",
-        "name": "Soenneker.Quark.Suite.9i2vv6qw8h.wasm",
-        "hash": "sha256-cRUs5+EXzi0HiVitsP/c1ZTkNj1Ed13jfZzBNbjOUIw=",
+        "name": "Soenneker.Quark.Suite.tinzw7ft72.wasm",
+        "hash": "sha256-K9J5IQHw5dTXbPAgDssN1AprxrwYKatX1anEV/9df0s=",
         "cache": "force-cache"
       },
       {
-        "payloadSize": 6025808,
+        "payloadSize": 6065744,
         "virtualPath": "Soenneker.Quark.Suite.Demo.wasm",
-        "name": "Soenneker.Quark.Suite.Demo.s4271uwwaj.wasm",
-        "hash": "sha256-jN/9gww2pY0cwDJ2u4z416FF3W8xJn4yDsPcLRHXZK8=",
+        "name": "Soenneker.Quark.Suite.Demo.qb650ivzm6.wasm",
+        "hash": "sha256-uhhJF766MdS1PHCFkvYfI1sh4rSPFvOEMrpQqediEWo=",
         "cache": "force-cache"
       }
     ]
