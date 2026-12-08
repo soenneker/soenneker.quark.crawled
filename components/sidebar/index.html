@@ -1285,12 +1285,6 @@
 .mtks { text-decoration: line-through; }
 .mtks.mtku { text-decoration: underline line-through; text-underline-position: under; }
 .monaco-editor, .monaco-diff-editor, .monaco-component { forced-color-adjust: none; }</style>
-		<style type="text/css" media="screen">
-.monaco-editor .ghost-text-decoration,
-.monaco-editor .ghost-text-decoration-preview,
-.monaco-editor .ghost-text {
-	font-family: default;
-}</style>
 	</head>
 	<body class="monaco-enable-motion underline-links">
 		<div id="app">
@@ -3842,7 +3836,7 @@
 																</div>
 																<div role="presentation" aria-hidden="true" style="width: 624px;"></div>
 																<div data-mprt="4" class="overlayWidgets" style="width: 638px;">
-																	<div class="sticky-widget" widgetid="editor.contrib.stickyScrollWidget" style="display: none; width: 624px; position: absolute; right: 50%; top: 0px;">
+																	<div class="sticky-widget" widgetid="editor.contrib.stickyScrollWidget" style="display: none; width: 624px; position: absolute;">
 																		<div class="sticky-widget-line-numbers" role="none" style="width: 68px;"></div>
 																		<div class="sticky-widget-lines-scrollable" style="--vscode-editorStickyScroll-scrollableWidth: 490px;">
 																			<div class="sticky-widget-lines" role="list" style="left: 0px;"></div>
@@ -4537,7 +4531,7 @@
 																										<!--!-->
 																										<div data-sidebar="menu-skeleton-icon" class="size-4 bg-muted rounded-md animate-pulse" data-slot="skeleton"></div>
 																										<!--!-->
-																										<div data-sidebar="menu-skeleton-text" class="bg-muted rounded-md animate-pulse h-4 max-w-(--skeleton-width) flex-1" style="--skeleton-width: 50%" data-slot="skeleton"></div>
+																										<div data-sidebar="menu-skeleton-text" class="bg-muted rounded-md animate-pulse h-4 max-w-(--skeleton-width) flex-1" style="--skeleton-width: 57%" data-slot="skeleton"></div>
 																									</div>
 																								</li>
 																								<!--!-->                                         
@@ -4548,7 +4542,7 @@
 																										<!--!-->
 																										<div data-sidebar="menu-skeleton-icon" class="size-4 bg-muted rounded-md animate-pulse" data-slot="skeleton"></div>
 																										<!--!-->
-																										<div data-sidebar="menu-skeleton-text" class="bg-muted rounded-md animate-pulse h-4 max-w-(--skeleton-width) flex-1" style="--skeleton-width: 64%" data-slot="skeleton"></div>
+																										<div data-sidebar="menu-skeleton-text" class="bg-muted rounded-md animate-pulse h-4 max-w-(--skeleton-width) flex-1" style="--skeleton-width: 66%" data-slot="skeleton"></div>
 																									</div>
 																								</li>
 																								<!--!-->                                         
@@ -4557,7 +4551,7 @@
 																									<!--!-->
 																									<div class="flex px-2 h-8 gap-2 items-center rounded-md" data-sidebar="menu-skeleton" data-slot="sidebar-menu-skeleton">
 																										<!--!-->
-																										<div data-sidebar="menu-skeleton-text" class="bg-muted rounded-md animate-pulse h-4 max-w-(--skeleton-width) flex-1" style="--skeleton-width: 75%" data-slot="skeleton"></div>
+																										<div data-sidebar="menu-skeleton-text" class="bg-muted rounded-md animate-pulse h-4 max-w-(--skeleton-width) flex-1" style="--skeleton-width: 81%" data-slot="skeleton"></div>
 																									</div>
 																								</li>
 																							</ul>
@@ -5154,13 +5148,13 @@
 												<!--!-->
 												<nav aria-label="On This Page" class="flex text-[0.8rem] flex-col gap-2" data-slot="nav">
 													<!--!-->
-													<a data-scrollspy-anchor="rtl-support" data-scrollspy-offset="96" class="block text-muted-foreground leading-6 transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:!text-foreground" href="components/sidebar#rtl-support" data-slot="anchor">RTL Support</a>
+													<a data-scrollspy-anchor="rtl-support" data-scrollspy-offset="96" class="block text-muted-foreground leading-6 transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:!text-foreground" href="components/sidebar#rtl-support" data-slot="anchor" data-active="true" aria-current="location">RTL Support</a>
 													<!--!-->
 													<a data-scrollspy-anchor="collapsible-group-label" data-scrollspy-offset="96" class="block text-muted-foreground leading-6 transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:!text-foreground" href="components/sidebar#collapsible-group-label" data-slot="anchor">Collapsible Group Label</a>
 													<!--!-->
 													<a data-scrollspy-anchor="skeleton" data-scrollspy-offset="96" class="block text-muted-foreground leading-6 transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:!text-foreground" href="components/sidebar#skeleton" data-slot="anchor">Skeleton</a>
 													<!--!-->
-													<a data-scrollspy-anchor="mobile" data-scrollspy-offset="96" class="block text-muted-foreground leading-6 transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:!text-foreground" href="components/sidebar#mobile" data-slot="anchor" data-active="true" aria-current="location">Mobile</a>
+													<a data-scrollspy-anchor="mobile" data-scrollspy-offset="96" class="block text-muted-foreground leading-6 transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:!text-foreground" href="components/sidebar#mobile" data-slot="anchor">Mobile</a>
 													<!--!-->
 													<a data-scrollspy-anchor="controlled-sidebar" data-scrollspy-offset="96" class="block text-muted-foreground leading-6 transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:!text-foreground" href="components/sidebar#controlled-sidebar" data-slot="anchor">Controlled Sidebar</a>
 												</nav>
@@ -5190,13 +5184,13 @@
 		</div>
 		<script src="_framework/blazor.webassembly.js"></script>
 		<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;b7bb3279d7e34115b0079ebd3001b2f1&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+		<script src="https://quark.soenneker.com/_content/Soenneker.Blazor.Cloudflare.AiSearch/js/aisearchinterop.min.js" crossorigin="anonymous" type="module" data-soenneker-loaded="true"></script>
 		<div style="display:contents;" _bl_274="">
 			<!--!-->
 			<div data-bradix-dismissable-layer-branch="" style="display:contents;" _bl_292="">
 				<!--!-->
 			</div>
 		</div>
-		<script src="https://quark.soenneker.com/_content/Soenneker.Blazor.Cloudflare.AiSearch/js/aisearchinterop.min.js" crossorigin="anonymous" type="module" data-soenneker-loaded="true"></script>
 		<div class="context-view" aria-hidden="true" style="display: none;"></div>
 		<div class="monaco-aria-container">
 			<div class="monaco-alert" role="alert" aria-atomic="true"></div>
