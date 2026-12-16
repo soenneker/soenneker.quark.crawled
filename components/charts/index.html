@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="color-scheme: light; --blazor-load-percentage: 100%; --blazor-load-percentage-text: &quot;100%&quot;;">
+<html lang="en" class="dark" style="color-scheme: dark; --blazor-load-percentage: 100%; --blazor-load-percentage-text: &quot;100%&quot;;">
 	<head>
 		<meta charset="utf-8">
 		<script>
@@ -2149,6 +2149,8 @@
 													<h2 class="text-3xl font-semibold tracking-tight scroll-m-20 border-b pb-2 transition-colors first:mt-0 text-center" data-slot="h2">Backup size by workspace</h2>
 													<!--!-->         
 													<!--!-->
+													<!--!-->
+													<link rel="stylesheet" href="_content/Soenneker.Quark.Suite/css/chartanimation.css">
 													<figure class="m-0" aria-label="Illustrative backup sizes · logarithmic scale (GB)">
 														<figcaption class="font-mono text-xs">Illustrative backup sizes · logarithmic scale (GB)</figcaption>
 														<!--!-->
@@ -2180,12 +2182,12 @@
 																	<div class="relative flex min-w-0 flex-1 justify-center gap-1 px-2">
 																		<strong class="absolute inset-x-0 bottom-[calc(100%+1.4rem)] text-center font-mono text-xs font-bold">95% smaller</strong>
 																		<div class="relative max-w-16 flex-1">
-																			<div class="absolute bottom-0 w-full" style="height:67.031%;background:currentColor" title="Design studio · Full backup: 48 GB">
+																			<div class="absolute bottom-0 w-full" data-chart-motion="log-bar" style="height:67.031%;background:currentColor" title="Design studio · Full backup: 48 GB">
 																				<b class="absolute bottom-full left-1/2 -translate-x-1/2 whitespace-nowrap pb-1 font-mono text-xs font-bold">48 GB</b>
 																			</div>
 																		</div>
 																		<div class="relative max-w-16 flex-1">
-																			<div class="absolute bottom-0 w-full" style="height:34.5053%;background:#3999bd" title="Design studio · Incremental backup: 2.4 GB">
+																			<div class="absolute bottom-0 w-full" data-chart-motion="log-bar" style="height:34.5053%;background:#3999bd" title="Design studio · Incremental backup: 2.4 GB">
 																				<b class="absolute bottom-full left-1/2 -translate-x-1/2 whitespace-nowrap pb-1 font-mono text-xs font-bold">2.4 GB</b>
 																			</div>
 																		</div>
@@ -2195,12 +2197,12 @@
 																	<div class="relative flex min-w-0 flex-1 justify-center gap-1 px-2">
 																		<strong class="absolute inset-x-0 bottom-[calc(100%+1.4rem)] text-center font-mono text-xs font-bold">99% smaller</strong>
 																		<div class="relative max-w-16 flex-1">
-																			<div class="absolute bottom-0 w-full" style="height:62.6287%;background:currentColor" title="Field office · Full backup: 32 GB">
+																			<div class="absolute bottom-0 w-full" data-chart-motion="log-bar" style="height:62.6287%;background:currentColor" title="Field office · Full backup: 32 GB">
 																				<b class="absolute bottom-full left-1/2 -translate-x-1/2 whitespace-nowrap pb-1 font-mono text-xs font-bold">32 GB</b>
 																			</div>
 																		</div>
 																		<div class="relative max-w-16 flex-1">
-																			<div class="absolute bottom-0 w-full" style="height:12.6287%;background:#3999bd" title="Field office · Incremental backup: 0.32 GB">
+																			<div class="absolute bottom-0 w-full" data-chart-motion="log-bar" style="height:12.6287%;background:#3999bd" title="Field office · Incremental backup: 0.32 GB">
 																				<b class="absolute bottom-full left-1/2 -translate-x-1/2 whitespace-nowrap pb-1 font-mono text-xs font-bold">0.32 GB</b>
 																			</div>
 																		</div>
@@ -2210,12 +2212,12 @@
 																	<div class="relative flex min-w-0 flex-1 justify-center gap-1 px-2">
 																		<strong class="absolute inset-x-0 bottom-[calc(100%+1.4rem)] text-center font-mono text-xs font-bold">90% smaller</strong>
 																		<div class="relative max-w-16 flex-1">
-																			<div class="absolute bottom-0 w-full" style="height:95.1545%;background:currentColor" title="Media archive · Full backup: 640 GB">
+																			<div class="absolute bottom-0 w-full" data-chart-motion="log-bar" style="height:95.1545%;background:currentColor" title="Media archive · Full backup: 640 GB">
 																				<b class="absolute bottom-full left-1/2 -translate-x-1/2 whitespace-nowrap pb-1 font-mono text-xs font-bold">640 GB</b>
 																			</div>
 																		</div>
 																		<div class="relative max-w-16 flex-1">
-																			<div class="absolute bottom-0 w-full" style="height:70.1545%;background:#3999bd" title="Media archive · Incremental backup: 64 GB">
+																			<div class="absolute bottom-0 w-full" data-chart-motion="log-bar" style="height:70.1545%;background:#3999bd" title="Media archive · Incremental backup: 64 GB">
 																				<b class="absolute bottom-full left-1/2 -translate-x-1/2 whitespace-nowrap pb-1 font-mono text-xs font-bold">64 GB</b>
 																			</div>
 																		</div>
@@ -2300,17 +2302,19 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:98.4%;--comparison-upper:98.4%;" data-inside="true" data-compact-inside="true">
+																								<div class="comparison-value" style="--comparison-position:98.4%;--comparison-upper:98.4%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
-																									<span class="comparison-number">98.4%</span>
+																									<span class="comparison-label" style="--label-width:5ch;--upper-width:0ch">
+																										<span class="comparison-number">98.4%</span>
+																									</span>
 																								</div>
 																							</td>
 																							<th scope="row" class="comparison-name">
-																								<button type="button" aria-describedby="comparison-9d729b7c3f544885b0578665832bab8e-0" aria-pressed="false">City express<small>Same-day service</small>
+																								<button type="button" aria-describedby="comparison-29cf50ac4117417a93b55242e1c3c4b6-0" aria-pressed="false">City express<small>Same-day service</small>
 																								</button>
 																								<!--!-->
-																								<span class="comparison-tooltip" id="comparison-9d729b7c3f544885b0578665832bab8e-0" role="tooltip">
+																								<span class="comparison-tooltip" id="comparison-29cf50ac4117417a93b55242e1c3c4b6-0" role="tooltip">
 																									<strong>City express</strong>
 																									<span>
 																										<span>On time</span>
@@ -2334,13 +2338,15 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:3.125%;--comparison-upper:5.2083%;" data-inside="false" data-compact-inside="false">
+																								<div class="comparison-value" style="--comparison-position:3.125%;--comparison-upper:5.2083%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
 																									<!--!-->
 																									<span class="comparison-range" aria-hidden="true"></span>
-																									<span class="comparison-number">3 h<span class="comparison-upper">
-																											/ 5 h</span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:6ch">
+																										<span class="comparison-number">3 h<span class="comparison-upper">
+																												/ 5 h</span>
+																										</span>
 																									</span>
 																								</div>
 																							</td>
@@ -2350,11 +2356,13 @@
 																									<i style="--tick:50%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:95%;--comparison-upper:95%;" data-inside="true" data-compact-inside="true">
+																								<div class="comparison-value" style="--comparison-position:95%;--comparison-upper:95%;">
 																									<!--!-->
 																									<span class="comparison-stem" aria-hidden="true"></span>
 																									<span class="comparison-marker" aria-hidden="true"></span>
-																									<span class="comparison-number">4.9</span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:0ch">
+																										<span class="comparison-number">4.9</span>
+																									</span>
 																								</div>
 																							</td>
 																						</tr>
@@ -2367,17 +2375,19 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:96.2%;--comparison-upper:96.2%;" data-inside="true" data-compact-inside="true">
+																								<div class="comparison-value" style="--comparison-position:96.2%;--comparison-upper:96.2%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
-																									<span class="comparison-number">96.2%</span>
+																									<span class="comparison-label" style="--label-width:5ch;--upper-width:0ch">
+																										<span class="comparison-number">96.2%</span>
+																									</span>
 																								</div>
 																							</td>
 																							<th scope="row" class="comparison-name">
-																								<button type="button" aria-describedby="comparison-9d729b7c3f544885b0578665832bab8e-1" aria-pressed="false">Metro loop<small>Urban neighborhoods</small>
+																								<button type="button" aria-describedby="comparison-29cf50ac4117417a93b55242e1c3c4b6-1" aria-pressed="false">Metro loop<small>Urban neighborhoods</small>
 																								</button>
 																								<!--!-->
-																								<span class="comparison-tooltip" id="comparison-9d729b7c3f544885b0578665832bab8e-1" role="tooltip">
+																								<span class="comparison-tooltip" id="comparison-29cf50ac4117417a93b55242e1c3c4b6-1" role="tooltip">
 																									<strong>Metro loop</strong>
 																									<span>
 																										<span>On time</span>
@@ -2401,13 +2411,15 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:8.3333%;--comparison-upper:12.5%;" data-inside="false" data-compact-inside="false">
+																								<div class="comparison-value" style="--comparison-position:8.3333%;--comparison-upper:12.5%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
 																									<!--!-->
 																									<span class="comparison-range" aria-hidden="true"></span>
-																									<span class="comparison-number">8 h<span class="comparison-upper">
-																											/ 12 h</span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:7ch">
+																										<span class="comparison-number">8 h<span class="comparison-upper">
+																												/ 12 h</span>
+																										</span>
 																									</span>
 																								</div>
 																							</td>
@@ -2417,15 +2429,17 @@
 																									<i style="--tick:50%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:85%;--comparison-upper:85%;" data-inside="false" data-compact-inside="true">
+																								<div class="comparison-value" style="--comparison-position:85%;--comparison-upper:85%;">
 																									<!--!-->
 																									<span class="comparison-stem" aria-hidden="true"></span>
 																									<span class="comparison-marker" aria-hidden="true"></span>
-																									<span class="comparison-number">4.7</span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:0ch">
+																										<span class="comparison-number">4.7</span>
+																									</span>
 																								</div>
 																							</td>
 																						</tr>
-																						<tr style="--comparison-order:2" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_418="" data-scroll-reveal-state="visible">
+																						<tr style="--comparison-order:2" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_418="" data-scroll-reveal-state="hidden">
 																							<td class="comparison-cell" data-mirrored="true" data-marker="false" data-label="On time">
 																								<span class="comparison-grid" aria-hidden="true">
 																									<i style="--tick:0%" data-baseline="true"></i>
@@ -2434,17 +2448,19 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:94.8%;--comparison-upper:94.8%;" data-inside="true" data-compact-inside="true">
+																								<div class="comparison-value" style="--comparison-position:94.8%;--comparison-upper:94.8%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
-																									<span class="comparison-number">94.8%</span>
+																									<span class="comparison-label" style="--label-width:5ch;--upper-width:0ch">
+																										<span class="comparison-number">94.8%</span>
+																									</span>
 																								</div>
 																							</td>
 																							<th scope="row" class="comparison-name">
-																								<button type="button" aria-describedby="comparison-9d729b7c3f544885b0578665832bab8e-2" aria-pressed="false">Coastal run<small>Seaside communities</small>
+																								<button type="button" aria-describedby="comparison-29cf50ac4117417a93b55242e1c3c4b6-2" aria-pressed="false">Coastal run<small>Seaside communities</small>
 																								</button>
 																								<!--!-->
-																								<span class="comparison-tooltip" id="comparison-9d729b7c3f544885b0578665832bab8e-2" role="tooltip">
+																								<span class="comparison-tooltip" id="comparison-29cf50ac4117417a93b55242e1c3c4b6-2" role="tooltip">
 																									<strong>Coastal run</strong>
 																									<span>
 																										<span>On time</span>
@@ -2468,13 +2484,15 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:18.75%;--comparison-upper:27.0833%;" data-inside="false" data-compact-inside="false">
+																								<div class="comparison-value" style="--comparison-position:18.75%;--comparison-upper:27.0833%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
 																									<!--!-->
 																									<span class="comparison-range" aria-hidden="true"></span>
-																									<span class="comparison-number">18 h<span class="comparison-upper">
-																											/ 26 h</span>
+																									<span class="comparison-label" style="--label-width:4ch;--upper-width:7ch">
+																										<span class="comparison-number">18 h<span class="comparison-upper">
+																												/ 26 h</span>
+																										</span>
 																									</span>
 																								</div>
 																							</td>
@@ -2484,15 +2502,17 @@
 																									<i style="--tick:50%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:80%;--comparison-upper:80%;" data-inside="false" data-compact-inside="true">
+																								<div class="comparison-value" style="--comparison-position:80%;--comparison-upper:80%;">
 																									<!--!-->
 																									<span class="comparison-stem" aria-hidden="true"></span>
 																									<span class="comparison-marker" aria-hidden="true"></span>
-																									<span class="comparison-number">4.6</span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:0ch">
+																										<span class="comparison-number">4.6</span>
+																									</span>
 																								</div>
 																							</td>
 																						</tr>
-																						<tr style="--comparison-order:3" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_419="" data-scroll-reveal-state="visible">
+																						<tr style="--comparison-order:3" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_419="" data-scroll-reveal-state="hidden">
 																							<td class="comparison-cell" data-mirrored="true" data-marker="false" data-label="On time">
 																								<span class="comparison-grid" aria-hidden="true">
 																									<i style="--tick:0%" data-baseline="true"></i>
@@ -2501,17 +2521,19 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:93.1%;--comparison-upper:93.1%;" data-inside="true" data-compact-inside="true">
+																								<div class="comparison-value" style="--comparison-position:93.1%;--comparison-upper:93.1%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
-																									<span class="comparison-number">93.1%</span>
+																									<span class="comparison-label" style="--label-width:5ch;--upper-width:0ch">
+																										<span class="comparison-number">93.1%</span>
+																									</span>
 																								</div>
 																							</td>
 																							<th scope="row" class="comparison-name">
-																								<button type="button" aria-describedby="comparison-9d729b7c3f544885b0578665832bab8e-3" aria-pressed="false">Valley link<small>Regional next-day</small>
+																								<button type="button" aria-describedby="comparison-29cf50ac4117417a93b55242e1c3c4b6-3" aria-pressed="false">Valley link<small>Regional next-day</small>
 																								</button>
 																								<!--!-->
-																								<span class="comparison-tooltip" id="comparison-9d729b7c3f544885b0578665832bab8e-3" role="tooltip">
+																								<span class="comparison-tooltip" id="comparison-29cf50ac4117417a93b55242e1c3c4b6-3" role="tooltip">
 																									<strong>Valley link</strong>
 																									<span>
 																										<span>On time</span>
@@ -2535,13 +2557,15 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:22.9167%;--comparison-upper:33.3333%;" data-inside="false" data-compact-inside="false">
+																								<div class="comparison-value" style="--comparison-position:22.9167%;--comparison-upper:33.3333%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
 																									<!--!-->
 																									<span class="comparison-range" aria-hidden="true"></span>
-																									<span class="comparison-number">22 h<span class="comparison-upper">
-																											/ 32 h</span>
+																									<span class="comparison-label" style="--label-width:4ch;--upper-width:7ch">
+																										<span class="comparison-number">22 h<span class="comparison-upper">
+																												/ 32 h</span>
+																										</span>
 																									</span>
 																								</div>
 																							</td>
@@ -2551,15 +2575,17 @@
 																									<i style="--tick:50%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:75%;--comparison-upper:75%;" data-inside="false" data-compact-inside="true">
+																								<div class="comparison-value" style="--comparison-position:75%;--comparison-upper:75%;">
 																									<!--!-->
 																									<span class="comparison-stem" aria-hidden="true"></span>
 																									<span class="comparison-marker" aria-hidden="true"></span>
-																									<span class="comparison-number">4.5</span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:0ch">
+																										<span class="comparison-number">4.5</span>
+																									</span>
 																								</div>
 																							</td>
 																						</tr>
-																						<tr style="--comparison-order:4" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_420="" data-scroll-reveal-state="visible">
+																						<tr style="--comparison-order:4" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_420="" data-scroll-reveal-state="hidden">
 																							<td class="comparison-cell" data-mirrored="true" data-marker="false" data-label="On time">
 																								<span class="comparison-grid" aria-hidden="true">
 																									<i style="--tick:0%" data-baseline="true"></i>
@@ -2568,17 +2594,19 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:87.6%;--comparison-upper:87.6%;" data-inside="true" data-compact-inside="true">
+																								<div class="comparison-value" style="--comparison-position:87.6%;--comparison-upper:87.6%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
-																									<span class="comparison-number">87.6%</span>
+																									<span class="comparison-label" style="--label-width:5ch;--upper-width:0ch">
+																										<span class="comparison-number">87.6%</span>
+																									</span>
 																								</div>
 																							</td>
 																							<th scope="row" class="comparison-name">
-																								<button type="button" aria-describedby="comparison-9d729b7c3f544885b0578665832bab8e-4" aria-pressed="false">Mountain pass<small>Remote destinations</small>
+																								<button type="button" aria-describedby="comparison-29cf50ac4117417a93b55242e1c3c4b6-4" aria-pressed="false">Mountain pass<small>Remote destinations</small>
 																								</button>
 																								<!--!-->
-																								<span class="comparison-tooltip" id="comparison-9d729b7c3f544885b0578665832bab8e-4" role="tooltip">
+																								<span class="comparison-tooltip" id="comparison-29cf50ac4117417a93b55242e1c3c4b6-4" role="tooltip">
 																									<strong>Mountain pass</strong>
 																									<span>
 																										<span>On time</span>
@@ -2602,13 +2630,15 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:43.75%;--comparison-upper:66.6667%;" data-inside="false" data-compact-inside="true">
+																								<div class="comparison-value" style="--comparison-position:43.75%;--comparison-upper:66.6667%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
 																									<!--!-->
 																									<span class="comparison-range" aria-hidden="true"></span>
-																									<span class="comparison-number">42 h<span class="comparison-upper">
-																											/ 64 h</span>
+																									<span class="comparison-label" style="--label-width:4ch;--upper-width:7ch">
+																										<span class="comparison-number">42 h<span class="comparison-upper">
+																												/ 64 h</span>
+																										</span>
 																									</span>
 																								</div>
 																							</td>
@@ -2618,15 +2648,17 @@
 																									<i style="--tick:50%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:55%;--comparison-upper:55%;" data-inside="false" data-compact-inside="false">
+																								<div class="comparison-value" style="--comparison-position:55%;--comparison-upper:55%;">
 																									<!--!-->
 																									<span class="comparison-stem" aria-hidden="true"></span>
 																									<span class="comparison-marker" aria-hidden="true"></span>
-																									<span class="comparison-number">4.1</span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:0ch">
+																										<span class="comparison-number">4.1</span>
+																									</span>
 																								</div>
 																							</td>
 																						</tr>
-																						<tr style="--comparison-order:5" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_421="" data-scroll-reveal-state="visible">
+																						<tr style="--comparison-order:5" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_421="" data-scroll-reveal-state="hidden">
 																							<td class="comparison-cell" data-mirrored="true" data-marker="false" data-label="On time">
 																								<span class="comparison-grid" aria-hidden="true">
 																									<i style="--tick:0%" data-baseline="true"></i>
@@ -2635,17 +2667,19 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:97.3%;--comparison-upper:97.3%;" data-inside="true" data-compact-inside="true">
+																								<div class="comparison-value" style="--comparison-position:97.3%;--comparison-upper:97.3%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
-																									<span class="comparison-number">97.3%</span>
+																									<span class="comparison-label" style="--label-width:5ch;--upper-width:0ch">
+																										<span class="comparison-number">97.3%</span>
+																									</span>
 																								</div>
 																							</td>
 																							<th scope="row" class="comparison-name">
-																								<button type="button" aria-describedby="comparison-9d729b7c3f544885b0578665832bab8e-5" aria-pressed="false">Airport shuttle<small>Priority transfers</small>
+																								<button type="button" aria-describedby="comparison-29cf50ac4117417a93b55242e1c3c4b6-5" aria-pressed="false">Airport shuttle<small>Priority transfers</small>
 																								</button>
 																								<!--!-->
-																								<span class="comparison-tooltip" id="comparison-9d729b7c3f544885b0578665832bab8e-5" role="tooltip">
+																								<span class="comparison-tooltip" id="comparison-29cf50ac4117417a93b55242e1c3c4b6-5" role="tooltip">
 																									<strong>Airport shuttle</strong>
 																									<span>
 																										<span>On time</span>
@@ -2669,13 +2703,15 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:6.25%;--comparison-upper:9.375%;" data-inside="false" data-compact-inside="false">
+																								<div class="comparison-value" style="--comparison-position:6.25%;--comparison-upper:9.375%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
 																									<!--!-->
 																									<span class="comparison-range" aria-hidden="true"></span>
-																									<span class="comparison-number">6 h<span class="comparison-upper">
-																											/ 9 h</span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:6ch">
+																										<span class="comparison-number">6 h<span class="comparison-upper">
+																												/ 9 h</span>
+																										</span>
 																									</span>
 																								</div>
 																							</td>
@@ -2685,15 +2721,17 @@
 																									<i style="--tick:50%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:90%;--comparison-upper:90%;" data-inside="true" data-compact-inside="true">
+																								<div class="comparison-value" style="--comparison-position:90%;--comparison-upper:90%;">
 																									<!--!-->
 																									<span class="comparison-stem" aria-hidden="true"></span>
 																									<span class="comparison-marker" aria-hidden="true"></span>
-																									<span class="comparison-number">4.8</span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:0ch">
+																										<span class="comparison-number">4.8</span>
+																									</span>
 																								</div>
 																							</td>
 																						</tr>
-																						<tr style="--comparison-order:6" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_422="" data-scroll-reveal-state="visible">
+																						<tr style="--comparison-order:6" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_422="" data-scroll-reveal-state="hidden">
 																							<td class="comparison-cell" data-mirrored="true" data-marker="false" data-label="On time">
 																								<span class="comparison-grid" aria-hidden="true">
 																									<i style="--tick:0%" data-baseline="true"></i>
@@ -2702,17 +2740,19 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:89.2%;--comparison-upper:89.2%;" data-inside="true" data-compact-inside="true">
+																								<div class="comparison-value" style="--comparison-position:89.2%;--comparison-upper:89.2%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
-																									<span class="comparison-number">89.2%</span>
+																									<span class="comparison-label" style="--label-width:5ch;--upper-width:0ch">
+																										<span class="comparison-number">89.2%</span>
+																									</span>
 																								</div>
 																							</td>
 																							<th scope="row" class="comparison-name">
-																								<button type="button" aria-describedby="comparison-9d729b7c3f544885b0578665832bab8e-6" aria-pressed="false">Island connector<small>Pilot · limited reporting</small>
+																								<button type="button" aria-describedby="comparison-29cf50ac4117417a93b55242e1c3c4b6-6" aria-pressed="false">Island connector<small>Pilot · limited reporting</small>
 																								</button>
 																								<!--!-->
-																								<span class="comparison-tooltip" id="comparison-9d729b7c3f544885b0578665832bab8e-6" role="tooltip">
+																								<span class="comparison-tooltip" id="comparison-29cf50ac4117417a93b55242e1c3c4b6-6" role="tooltip">
 																									<strong>Island connector</strong>
 																									<span>
 																										<span>On time</span>
@@ -2747,7 +2787,7 @@
 																								<span class="comparison-missing">Not scored</span>
 																							</td>
 																						</tr>
-																						<tr style="--comparison-order:7" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_423="" data-scroll-reveal-state="visible">
+																						<tr style="--comparison-order:7" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_423="" data-scroll-reveal-state="hidden">
 																							<td class="comparison-cell" data-mirrored="true" data-marker="false" data-label="On time">
 																								<span class="comparison-grid" aria-hidden="true">
 																									<i style="--tick:0%" data-baseline="true"></i>
@@ -2759,10 +2799,10 @@
 																								<span class="comparison-missing">Not measured</span>
 																							</td>
 																							<th scope="row" class="comparison-name">
-																								<button type="button" aria-describedby="comparison-9d729b7c3f544885b0578665832bab8e-7" aria-pressed="false">North corridor<small>New route</small>
+																								<button type="button" aria-describedby="comparison-29cf50ac4117417a93b55242e1c3c4b6-7" aria-pressed="false">North corridor<small>New route</small>
 																								</button>
 																								<!--!-->
-																								<span class="comparison-tooltip" id="comparison-9d729b7c3f544885b0578665832bab8e-7" role="tooltip">
+																								<span class="comparison-tooltip" id="comparison-29cf50ac4117417a93b55242e1c3c4b6-7" role="tooltip">
 																									<strong>North corridor</strong>
 																									<span>
 																										<span>On time</span>
@@ -2786,13 +2826,15 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:31.25%;--comparison-upper:45.8333%;" data-inside="false" data-compact-inside="false">
+																								<div class="comparison-value" style="--comparison-position:31.25%;--comparison-upper:45.8333%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
 																									<!--!-->
 																									<span class="comparison-range" aria-hidden="true"></span>
-																									<span class="comparison-number">30 h<span class="comparison-upper">
-																											/ 44 h</span>
+																									<span class="comparison-label" style="--label-width:4ch;--upper-width:7ch">
+																										<span class="comparison-number">30 h<span class="comparison-upper">
+																												/ 44 h</span>
+																										</span>
 																									</span>
 																								</div>
 																							</td>
@@ -2805,7 +2847,7 @@
 																								<span class="comparison-missing">Not scored</span>
 																							</td>
 																						</tr>
-																						<tr style="--comparison-order:8" data-highlighted="false" data-reference="true" data-dimmed="false" data-selected="false" _bl_424="" data-scroll-reveal-state="visible">
+																						<tr style="--comparison-order:8" data-highlighted="false" data-reference="true" data-dimmed="false" data-selected="false" _bl_424="" data-scroll-reveal-state="hidden">
 																							<td class="comparison-cell" data-mirrored="true" data-marker="false" data-label="On time">
 																								<span class="comparison-grid" aria-hidden="true">
 																									<i style="--tick:0%" data-baseline="true"></i>
@@ -2814,17 +2856,19 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:91.5%;--comparison-upper:91.5%;" data-inside="true" data-compact-inside="true">
+																								<div class="comparison-value" style="--comparison-position:91.5%;--comparison-upper:91.5%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
-																									<span class="comparison-number">91.5%</span>
+																									<span class="comparison-label" style="--label-width:5ch;--upper-width:0ch">
+																										<span class="comparison-number">91.5%</span>
+																									</span>
 																								</div>
 																							</td>
 																							<th scope="row" class="comparison-name">
-																								<button type="button" aria-describedby="comparison-9d729b7c3f544885b0578665832bab8e-8" aria-pressed="false">National standard<small>Economy service</small>
+																								<button type="button" aria-describedby="comparison-29cf50ac4117417a93b55242e1c3c4b6-8" aria-pressed="false">National standard<small>Economy service</small>
 																								</button>
 																								<!--!-->
-																								<span class="comparison-tooltip" id="comparison-9d729b7c3f544885b0578665832bab8e-8" role="tooltip">
+																								<span class="comparison-tooltip" id="comparison-29cf50ac4117417a93b55242e1c3c4b6-8" role="tooltip">
 																									<strong>National standard</strong>
 																									<span>
 																										<span>On time</span>
@@ -2848,13 +2892,15 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:70.8333%;--comparison-upper:93.75%;" data-inside="true" data-compact-inside="true">
+																								<div class="comparison-value" style="--comparison-position:70.8333%;--comparison-upper:93.75%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
 																									<!--!-->
 																									<span class="comparison-range" aria-hidden="true"></span>
-																									<span class="comparison-number">68 h<span class="comparison-upper">
-																											/ 90 h</span>
+																									<span class="comparison-label" style="--label-width:4ch;--upper-width:7ch">
+																										<span class="comparison-number">68 h<span class="comparison-upper">
+																												/ 90 h</span>
+																										</span>
 																									</span>
 																								</div>
 																							</td>
@@ -2864,11 +2910,13 @@
 																									<i style="--tick:50%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:65%;--comparison-upper:65%;" data-inside="false" data-compact-inside="true">
+																								<div class="comparison-value" style="--comparison-position:65%;--comparison-upper:65%;">
 																									<!--!-->
 																									<span class="comparison-stem" aria-hidden="true"></span>
 																									<span class="comparison-marker" aria-hidden="true"></span>
-																									<span class="comparison-number">4.3</span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:0ch">
+																										<span class="comparison-number">4.3</span>
+																									</span>
 																								</div>
 																							</td>
 																						</tr>
@@ -3003,9 +3051,9 @@
 																					<tbody>
 																						<tr style="--comparison-order:0" data-highlighted="true" data-reference="false" data-dimmed="false" data-selected="false" _bl_427="" data-scroll-reveal-state="hidden">
 																							<th scope="row" class="comparison-name">
-																								<button type="button" aria-describedby="comparison-d579c12c83174864953502a110cd386c-0" aria-pressed="false">City express</button>
+																								<button type="button" aria-describedby="comparison-644d0ebd87404ba8b6a04f0b34a2edf0-0" aria-pressed="false">City express</button>
 																								<!--!-->
-																								<span class="comparison-tooltip" id="comparison-d579c12c83174864953502a110cd386c-0" role="tooltip">
+																								<span class="comparison-tooltip" id="comparison-644d0ebd87404ba8b6a04f0b34a2edf0-0" role="tooltip">
 																									<strong>City express</strong>
 																									<span>
 																										<span>Median transit time</span>
@@ -3021,22 +3069,24 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:3.125%;--comparison-upper:5.2083%;" data-inside="false" data-compact-inside="false">
+																								<div class="comparison-value" style="--comparison-position:3.125%;--comparison-upper:5.2083%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
 																									<!--!-->
 																									<span class="comparison-range" aria-hidden="true"></span>
-																									<span class="comparison-number">3 h<span class="comparison-upper">
-																											/ 5 h</span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:6ch">
+																										<span class="comparison-number">3 h<span class="comparison-upper">
+																												/ 5 h</span>
+																										</span>
 																									</span>
 																								</div>
 																							</td>
 																						</tr>
 																						<tr style="--comparison-order:1" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_428="" data-scroll-reveal-state="hidden">
 																							<th scope="row" class="comparison-name">
-																								<button type="button" aria-describedby="comparison-d579c12c83174864953502a110cd386c-1" aria-pressed="false">Airport shuttle</button>
+																								<button type="button" aria-describedby="comparison-644d0ebd87404ba8b6a04f0b34a2edf0-1" aria-pressed="false">Airport shuttle</button>
 																								<!--!-->
-																								<span class="comparison-tooltip" id="comparison-d579c12c83174864953502a110cd386c-1" role="tooltip">
+																								<span class="comparison-tooltip" id="comparison-644d0ebd87404ba8b6a04f0b34a2edf0-1" role="tooltip">
 																									<strong>Airport shuttle</strong>
 																									<span>
 																										<span>Median transit time</span>
@@ -3052,22 +3102,24 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:6.25%;--comparison-upper:9.375%;" data-inside="false" data-compact-inside="false">
+																								<div class="comparison-value" style="--comparison-position:6.25%;--comparison-upper:9.375%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
 																									<!--!-->
 																									<span class="comparison-range" aria-hidden="true"></span>
-																									<span class="comparison-number">6 h<span class="comparison-upper">
-																											/ 9 h</span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:6ch">
+																										<span class="comparison-number">6 h<span class="comparison-upper">
+																												/ 9 h</span>
+																										</span>
 																									</span>
 																								</div>
 																							</td>
 																						</tr>
 																						<tr style="--comparison-order:2" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_429="" data-scroll-reveal-state="hidden">
 																							<th scope="row" class="comparison-name">
-																								<button type="button" aria-describedby="comparison-d579c12c83174864953502a110cd386c-2" aria-pressed="false">Metro loop</button>
+																								<button type="button" aria-describedby="comparison-644d0ebd87404ba8b6a04f0b34a2edf0-2" aria-pressed="false">Metro loop</button>
 																								<!--!-->
-																								<span class="comparison-tooltip" id="comparison-d579c12c83174864953502a110cd386c-2" role="tooltip">
+																								<span class="comparison-tooltip" id="comparison-644d0ebd87404ba8b6a04f0b34a2edf0-2" role="tooltip">
 																									<strong>Metro loop</strong>
 																									<span>
 																										<span>Median transit time</span>
@@ -3083,22 +3135,24 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:8.3333%;--comparison-upper:12.5%;" data-inside="false" data-compact-inside="false">
+																								<div class="comparison-value" style="--comparison-position:8.3333%;--comparison-upper:12.5%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
 																									<!--!-->
 																									<span class="comparison-range" aria-hidden="true"></span>
-																									<span class="comparison-number">8 h<span class="comparison-upper">
-																											/ 12 h</span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:7ch">
+																										<span class="comparison-number">8 h<span class="comparison-upper">
+																												/ 12 h</span>
+																										</span>
 																									</span>
 																								</div>
 																							</td>
 																						</tr>
 																						<tr style="--comparison-order:3" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_430="" data-scroll-reveal-state="hidden">
 																							<th scope="row" class="comparison-name">
-																								<button type="button" aria-describedby="comparison-d579c12c83174864953502a110cd386c-3" aria-pressed="false">Coastal run</button>
+																								<button type="button" aria-describedby="comparison-644d0ebd87404ba8b6a04f0b34a2edf0-3" aria-pressed="false">Coastal run</button>
 																								<!--!-->
-																								<span class="comparison-tooltip" id="comparison-d579c12c83174864953502a110cd386c-3" role="tooltip">
+																								<span class="comparison-tooltip" id="comparison-644d0ebd87404ba8b6a04f0b34a2edf0-3" role="tooltip">
 																									<strong>Coastal run</strong>
 																									<span>
 																										<span>Median transit time</span>
@@ -3114,22 +3168,24 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:18.75%;--comparison-upper:27.0833%;" data-inside="false" data-compact-inside="false">
+																								<div class="comparison-value" style="--comparison-position:18.75%;--comparison-upper:27.0833%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
 																									<!--!-->
 																									<span class="comparison-range" aria-hidden="true"></span>
-																									<span class="comparison-number">18 h<span class="comparison-upper">
-																											/ 26 h</span>
+																									<span class="comparison-label" style="--label-width:4ch;--upper-width:7ch">
+																										<span class="comparison-number">18 h<span class="comparison-upper">
+																												/ 26 h</span>
+																										</span>
 																									</span>
 																								</div>
 																							</td>
 																						</tr>
 																						<tr style="--comparison-order:4" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_431="" data-scroll-reveal-state="hidden">
 																							<th scope="row" class="comparison-name">
-																								<button type="button" aria-describedby="comparison-d579c12c83174864953502a110cd386c-4" aria-pressed="false">Valley link</button>
+																								<button type="button" aria-describedby="comparison-644d0ebd87404ba8b6a04f0b34a2edf0-4" aria-pressed="false">Valley link</button>
 																								<!--!-->
-																								<span class="comparison-tooltip" id="comparison-d579c12c83174864953502a110cd386c-4" role="tooltip">
+																								<span class="comparison-tooltip" id="comparison-644d0ebd87404ba8b6a04f0b34a2edf0-4" role="tooltip">
 																									<strong>Valley link</strong>
 																									<span>
 																										<span>Median transit time</span>
@@ -3145,22 +3201,24 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:22.9167%;--comparison-upper:33.3333%;" data-inside="false" data-compact-inside="false">
+																								<div class="comparison-value" style="--comparison-position:22.9167%;--comparison-upper:33.3333%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
 																									<!--!-->
 																									<span class="comparison-range" aria-hidden="true"></span>
-																									<span class="comparison-number">22 h<span class="comparison-upper">
-																											/ 32 h</span>
+																									<span class="comparison-label" style="--label-width:4ch;--upper-width:7ch">
+																										<span class="comparison-number">22 h<span class="comparison-upper">
+																												/ 32 h</span>
+																										</span>
 																									</span>
 																								</div>
 																							</td>
 																						</tr>
 																						<tr style="--comparison-order:5" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_432="" data-scroll-reveal-state="hidden">
 																							<th scope="row" class="comparison-name">
-																								<button type="button" aria-describedby="comparison-d579c12c83174864953502a110cd386c-5" aria-pressed="false">North corridor</button>
+																								<button type="button" aria-describedby="comparison-644d0ebd87404ba8b6a04f0b34a2edf0-5" aria-pressed="false">North corridor</button>
 																								<!--!-->
-																								<span class="comparison-tooltip" id="comparison-d579c12c83174864953502a110cd386c-5" role="tooltip">
+																								<span class="comparison-tooltip" id="comparison-644d0ebd87404ba8b6a04f0b34a2edf0-5" role="tooltip">
 																									<strong>North corridor</strong>
 																									<span>
 																										<span>Median transit time</span>
@@ -3176,22 +3234,24 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:31.25%;--comparison-upper:45.8333%;" data-inside="false" data-compact-inside="false">
+																								<div class="comparison-value" style="--comparison-position:31.25%;--comparison-upper:45.8333%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
 																									<!--!-->
 																									<span class="comparison-range" aria-hidden="true"></span>
-																									<span class="comparison-number">30 h<span class="comparison-upper">
-																											/ 44 h</span>
+																									<span class="comparison-label" style="--label-width:4ch;--upper-width:7ch">
+																										<span class="comparison-number">30 h<span class="comparison-upper">
+																												/ 44 h</span>
+																										</span>
 																									</span>
 																								</div>
 																							</td>
 																						</tr>
 																						<tr style="--comparison-order:6" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_433="" data-scroll-reveal-state="hidden">
 																							<th scope="row" class="comparison-name">
-																								<button type="button" aria-describedby="comparison-d579c12c83174864953502a110cd386c-6" aria-pressed="false">Mountain pass</button>
+																								<button type="button" aria-describedby="comparison-644d0ebd87404ba8b6a04f0b34a2edf0-6" aria-pressed="false">Mountain pass</button>
 																								<!--!-->
-																								<span class="comparison-tooltip" id="comparison-d579c12c83174864953502a110cd386c-6" role="tooltip">
+																								<span class="comparison-tooltip" id="comparison-644d0ebd87404ba8b6a04f0b34a2edf0-6" role="tooltip">
 																									<strong>Mountain pass</strong>
 																									<span>
 																										<span>Median transit time</span>
@@ -3207,22 +3267,24 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:43.75%;--comparison-upper:66.6667%;" data-inside="false" data-compact-inside="false">
+																								<div class="comparison-value" style="--comparison-position:43.75%;--comparison-upper:66.6667%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
 																									<!--!-->
 																									<span class="comparison-range" aria-hidden="true"></span>
-																									<span class="comparison-number">42 h<span class="comparison-upper">
-																											/ 64 h</span>
+																									<span class="comparison-label" style="--label-width:4ch;--upper-width:7ch">
+																										<span class="comparison-number">42 h<span class="comparison-upper">
+																												/ 64 h</span>
+																										</span>
 																									</span>
 																								</div>
 																							</td>
 																						</tr>
 																						<tr style="--comparison-order:7" data-highlighted="false" data-reference="true" data-dimmed="false" data-selected="false" _bl_434="" data-scroll-reveal-state="hidden">
 																							<th scope="row" class="comparison-name">
-																								<button type="button" aria-describedby="comparison-d579c12c83174864953502a110cd386c-7" aria-pressed="false">National standard</button>
+																								<button type="button" aria-describedby="comparison-644d0ebd87404ba8b6a04f0b34a2edf0-7" aria-pressed="false">National standard</button>
 																								<!--!-->
-																								<span class="comparison-tooltip" id="comparison-d579c12c83174864953502a110cd386c-7" role="tooltip">
+																								<span class="comparison-tooltip" id="comparison-644d0ebd87404ba8b6a04f0b34a2edf0-7" role="tooltip">
 																									<strong>National standard</strong>
 																									<span>
 																										<span>Median transit time</span>
@@ -3238,13 +3300,15 @@
 																									<i style="--tick:75%" data-baseline="false"></i>
 																									<i style="--tick:100%" data-baseline="false"></i>
 																								</span>
-																								<div class="comparison-value" style="--comparison-position:70.8333%;--comparison-upper:93.75%;" data-inside="false" data-compact-inside="false">
+																								<div class="comparison-value" style="--comparison-position:70.8333%;--comparison-upper:93.75%;">
 																									<!--!-->
 																									<span class="comparison-bar" aria-hidden="true"></span>
 																									<!--!-->
 																									<span class="comparison-range" aria-hidden="true"></span>
-																									<span class="comparison-number">68 h<span class="comparison-upper">
-																											/ 90 h</span>
+																									<span class="comparison-label" style="--label-width:4ch;--upper-width:7ch">
+																										<span class="comparison-number">68 h<span class="comparison-upper">
+																												/ 90 h</span>
+																										</span>
 																									</span>
 																								</div>
 																							</td>
@@ -3338,6 +3402,8 @@
 																		<!--!-->
 																		<div aria-label="Browser usage by device" class="quark-chart relative min-w-0 text-foreground w-full" data-slot="chart" aria-busy="false" data-radial-animated="false" data-scroll-enabled="false" data-scroll-paused="false" data-scroll-version="1" data-scroll-duration="200" data-scroll-x-min="0" data-scroll-x-max="5" data-scroll-y-min="0" data-scroll-y-max="400" data-scroll-width="728" data-scroll-height="176" _bl_407="">
 																			<div class="quark-chart-stage relative min-h-40 w-full" style="aspect-ratio:800/230">
+																				<!--!-->
+																				<link rel="stylesheet" href="_content/Soenneker.Quark.Suite/css/chartanimation.css">
 																				<svg viewBox="0 0 800 230" role="group" aria-label="Browser usage by device" preserveAspectRatio="xMidYMid meet" class="h-full w-full overflow-visible">
 																					<!--!-->
 																					<defs>
@@ -3393,18 +3459,18 @@
 																							<rect x="418" y="16" width="121.333" height="176" fill="transparent" class="quark-chart-hit-area"></rect>
 																							<rect x="539.333" y="16" width="121.333" height="176" fill="transparent" class="quark-chart-hit-area"></rect>
 																							<rect x="660.667" y="16" width="121.333" height="176" fill="transparent" class="quark-chart-hit-area"></rect>
-																							<rect x="68.56" y="110.16" width="44.107" height="81.84" rx="4" fill="color-mix(in oklab, var(--foreground) 88%, var(--background))" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Desktop, Jan: 186"></rect>
-																							<rect x="189.893" y="57.8" width="44.107" height="134.2" rx="4" fill="color-mix(in oklab, var(--foreground) 88%, var(--background))" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Desktop, Feb: 305"></rect>
-																							<rect x="311.227" y="87.72" width="44.107" height="104.28" rx="4" fill="color-mix(in oklab, var(--foreground) 88%, var(--background))" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Desktop, Mar: 237"></rect>
-																							<rect x="432.56" y="71.88" width="44.107" height="120.12" rx="4" fill="color-mix(in oklab, var(--foreground) 88%, var(--background))" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Desktop, Apr: 273"></rect>
-																							<rect x="553.893" y="100.04" width="44.107" height="91.96" rx="4" fill="color-mix(in oklab, var(--foreground) 88%, var(--background))" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Desktop, May: 209"></rect>
-																							<rect x="675.227" y="97.84" width="44.107" height="94.16" rx="4" fill="color-mix(in oklab, var(--foreground) 88%, var(--background))" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Desktop, Jun: 214"></rect>
-																							<rect x="116.667" y="156.8" width="44.107" height="35.2" rx="4" fill="color-mix(in oklab, var(--foreground) 36%, var(--background))" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Mobile, Jan: 80"></rect>
-																							<rect x="238" y="104" width="44.107" height="88" rx="4" fill="color-mix(in oklab, var(--foreground) 36%, var(--background))" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Mobile, Feb: 200"></rect>
-																							<rect x="359.333" y="139.2" width="44.107" height="52.8" rx="4" fill="color-mix(in oklab, var(--foreground) 36%, var(--background))" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Mobile, Mar: 120"></rect>
-																							<rect x="480.667" y="108.4" width="44.107" height="83.6" rx="4" fill="color-mix(in oklab, var(--foreground) 36%, var(--background))" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Mobile, Apr: 190"></rect>
-																							<rect x="602" y="134.8" width="44.107" height="57.2" rx="4" fill="color-mix(in oklab, var(--foreground) 36%, var(--background))" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Mobile, May: 130"></rect>
-																							<rect x="723.333" y="130.4" width="44.107" height="61.6" rx="4" fill="color-mix(in oklab, var(--foreground) 36%, var(--background))" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Mobile, Jun: 140"></rect>
+																							<rect x="68.56" y="110.16" width="44.107" height="81.84" rx="4" fill="color-mix(in oklab, var(--foreground) 88%, var(--background))" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 192px" tabindex="0" role="button" aria-label="Desktop, Jan: 186"></rect>
+																							<rect x="189.893" y="57.8" width="44.107" height="134.2" rx="4" fill="color-mix(in oklab, var(--foreground) 88%, var(--background))" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 192px" tabindex="0" role="button" aria-label="Desktop, Feb: 305"></rect>
+																							<rect x="311.227" y="87.72" width="44.107" height="104.28" rx="4" fill="color-mix(in oklab, var(--foreground) 88%, var(--background))" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 192px" tabindex="0" role="button" aria-label="Desktop, Mar: 237"></rect>
+																							<rect x="432.56" y="71.88" width="44.107" height="120.12" rx="4" fill="color-mix(in oklab, var(--foreground) 88%, var(--background))" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 192px" tabindex="0" role="button" aria-label="Desktop, Apr: 273"></rect>
+																							<rect x="553.893" y="100.04" width="44.107" height="91.96" rx="4" fill="color-mix(in oklab, var(--foreground) 88%, var(--background))" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 192px" tabindex="0" role="button" aria-label="Desktop, May: 209"></rect>
+																							<rect x="675.227" y="97.84" width="44.107" height="94.16" rx="4" fill="color-mix(in oklab, var(--foreground) 88%, var(--background))" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 192px" tabindex="0" role="button" aria-label="Desktop, Jun: 214"></rect>
+																							<rect x="116.667" y="156.8" width="44.107" height="35.2" rx="4" fill="color-mix(in oklab, var(--foreground) 36%, var(--background))" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 192px" tabindex="0" role="button" aria-label="Mobile, Jan: 80"></rect>
+																							<rect x="238" y="104" width="44.107" height="88" rx="4" fill="color-mix(in oklab, var(--foreground) 36%, var(--background))" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 192px" tabindex="0" role="button" aria-label="Mobile, Feb: 200"></rect>
+																							<rect x="359.333" y="139.2" width="44.107" height="52.8" rx="4" fill="color-mix(in oklab, var(--foreground) 36%, var(--background))" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 192px" tabindex="0" role="button" aria-label="Mobile, Mar: 120"></rect>
+																							<rect x="480.667" y="108.4" width="44.107" height="83.6" rx="4" fill="color-mix(in oklab, var(--foreground) 36%, var(--background))" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 192px" tabindex="0" role="button" aria-label="Mobile, Apr: 190"></rect>
+																							<rect x="602" y="134.8" width="44.107" height="57.2" rx="4" fill="color-mix(in oklab, var(--foreground) 36%, var(--background))" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 192px" tabindex="0" role="button" aria-label="Mobile, May: 130"></rect>
+																							<rect x="723.333" y="130.4" width="44.107" height="61.6" rx="4" fill="color-mix(in oklab, var(--foreground) 36%, var(--background))" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 192px" tabindex="0" role="button" aria-label="Mobile, Jun: 140"></rect>
 																						</g>
 																					</g>
 																					<!--!-->
@@ -3491,6 +3557,8 @@
 																		<!--!-->
 																		<div aria-label="Returning and new visitors" class="quark-chart relative min-w-0 text-foreground w-full" data-slot="chart" aria-busy="false" data-radial-animated="false" data-scroll-enabled="false" data-scroll-paused="false" data-scroll-version="1" data-scroll-duration="200" data-scroll-x-min="0" data-scroll-x-max="5" data-scroll-y-min="0" data-scroll-y-max="250" data-scroll-width="728" data-scroll-height="176" _bl_408="">
 																			<div class="quark-chart-stage relative min-h-40 w-full" style="aspect-ratio:800/230">
+																				<!--!-->
+																				<link rel="stylesheet" href="_content/Soenneker.Quark.Suite/css/chartanimation.css">
 																				<svg viewBox="0 0 800 230" role="group" aria-label="Returning and new visitors" preserveAspectRatio="xMidYMid meet" class="h-full w-full overflow-visible">
 																					<!--!-->
 																					<defs>
@@ -3550,10 +3618,14 @@
 																							<rect x="418" y="16" width="121.333" height="176" fill="transparent" class="quark-chart-hit-area"></rect>
 																							<rect x="539.333" y="16" width="121.333" height="176" fill="transparent" class="quark-chart-hit-area"></rect>
 																							<rect x="660.667" y="16" width="121.333" height="176" fill="transparent" class="quark-chart-hit-area"></rect>
-																							<path d="M114.667,92.032C155.111,85.931 195.556,73.728 236,73.728C276.444,73.728 316.889,82.88 357.333,82.88C397.778,82.88 438.222,58.592 478.667,50.496C519.111,42.4 559.556,39.819 600,34.304C640.444,28.789 680.889,23.04 721.333,17.408" fill="none" stroke="color-mix(in oklab, var(--foreground) 88%, var(--background))" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-line"></path>
-																							<circle cx="721.333" cy="17.408" r="3" fill="var(--background)" stroke="color-mix(in oklab, var(--foreground) 88%, var(--background))" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Returning, Jun: 248"></circle>
-																							<path d="M114.667,127.232C155.111,121.131 195.556,108.928 236,108.928C276.444,108.928 316.889,115.264 357.333,115.264C397.778,115.264 438.222,95.435 478.667,89.216C519.111,82.997 559.556,82.059 600,77.952C640.444,73.845 680.889,69.035 721.333,64.576" fill="none" stroke="color-mix(in oklab, var(--foreground) 62%, var(--background))" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-line"></path>
-																							<circle cx="721.333" cy="64.576" r="3" fill="var(--background)" stroke="color-mix(in oklab, var(--foreground) 62%, var(--background))" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="New, Jun: 181"></circle>
+																							<g data-chart-motion="trace">
+																								<path d="M114.667,92.032C155.111,85.931 195.556,73.728 236,73.728C276.444,73.728 316.889,82.88 357.333,82.88C397.778,82.88 438.222,58.592 478.667,50.496C519.111,42.4 559.556,39.819 600,34.304C640.444,28.789 680.889,23.04 721.333,17.408" fill="none" stroke="color-mix(in oklab, var(--foreground) 88%, var(--background))" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" class="quark-chart-mark" data-slot="chart-line"></path>
+																								<circle cx="721.333" cy="17.408" r="3" fill="var(--background)" stroke="color-mix(in oklab, var(--foreground) 88%, var(--background))" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Returning, Jun: 248"></circle>
+																							</g>
+																							<g data-chart-motion="trace">
+																								<path d="M114.667,127.232C155.111,121.131 195.556,108.928 236,108.928C276.444,108.928 316.889,115.264 357.333,115.264C397.778,115.264 438.222,95.435 478.667,89.216C519.111,82.997 559.556,82.059 600,77.952C640.444,73.845 680.889,69.035 721.333,64.576" fill="none" stroke="color-mix(in oklab, var(--foreground) 62%, var(--background))" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" class="quark-chart-mark" data-slot="chart-line"></path>
+																								<circle cx="721.333" cy="64.576" r="3" fill="var(--background)" stroke="color-mix(in oklab, var(--foreground) 62%, var(--background))" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="New, Jun: 181"></circle>
+																							</g>
 																						</g>
 																					</g>
 																					<!--!-->
@@ -3641,6 +3713,8 @@
 																		<!--!-->
 																		<div aria-label="Revenue by source" class="quark-chart relative min-w-0 text-foreground w-full" data-slot="chart" aria-busy="false" data-radial-animated="false" data-scroll-enabled="false" data-scroll-paused="false" data-scroll-version="1" data-scroll-duration="200" data-scroll-x-min="0" data-scroll-x-max="5" data-scroll-y-min="0" data-scroll-y-max="80" data-scroll-width="728" data-scroll-height="176" _bl_409="">
 																			<div class="quark-chart-stage relative min-h-40 w-full" style="aspect-ratio:800/230">
+																				<!--!-->
+																				<link rel="stylesheet" href="_content/Soenneker.Quark.Suite/css/chartanimation.css">
 																				<svg viewBox="0 0 800 230" role="group" aria-label="Revenue by source" preserveAspectRatio="xMidYMid meet" class="h-full w-full overflow-visible">
 																					<!--!-->
 																					<defs>
@@ -3706,12 +3780,16 @@
 																							<rect x="418" y="16" width="121.333" height="176" fill="transparent" class="quark-chart-hit-area"></rect>
 																							<rect x="539.333" y="16" width="121.333" height="176" fill="transparent" class="quark-chart-hit-area"></rect>
 																							<rect x="660.667" y="16" width="121.333" height="176" fill="transparent" class="quark-chart-hit-area"></rect>
-																							<path d="M114.667,192L114.667,99.6C155.111,95.2 195.556,86.4 236,86.4C276.444,86.4 316.889,90.8 357.333,90.8C397.778,90.8 438.222,72.833 478.667,66.6C519.111,60.367 559.556,58.533 600,53.4C640.444,48.267 680.889,41.667 721.333,35.8L721.333,192Z" fill="url(#quark-chart-11-gradient-0)" fill-opacity="0.36" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-area"></path>
-																							<path d="M114.667,99.6C155.111,95.2 195.556,86.4 236,86.4C276.444,86.4 316.889,90.8 357.333,90.8C397.778,90.8 438.222,72.833 478.667,66.6C519.111,60.367 559.556,58.533 600,53.4C640.444,48.267 680.889,41.667 721.333,35.8" fill="none" stroke="color-mix(in oklab, var(--foreground) 88%, var(--background))" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-line"></path>
-																							<circle cx="721.333" cy="35.8" r="3" fill="var(--background)" stroke="color-mix(in oklab, var(--foreground) 88%, var(--background))" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Recurring, Jun: 71k"></circle>
-																							<path d="M114.667,192L114.667,139.2C155.111,134.067 195.556,123.8 236,123.8C276.444,123.8 316.889,130.4 357.333,130.4C397.778,130.4 438.222,112.8 478.667,112.8C519.111,112.8 559.556,117.2 600,117.2C640.444,117.2 680.889,106.933 721.333,101.8L721.333,192Z" fill="url(#quark-chart-11-gradient-1)" fill-opacity="0.36" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-area"></path>
-																							<path d="M114.667,139.2C155.111,134.067 195.556,123.8 236,123.8C276.444,123.8 316.889,130.4 357.333,130.4C397.778,130.4 438.222,112.8 478.667,112.8C519.111,112.8 559.556,117.2 600,117.2C640.444,117.2 680.889,106.933 721.333,101.8" fill="none" stroke="color-mix(in oklab, var(--foreground) 62%, var(--background))" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-line"></path>
-																							<circle cx="721.333" cy="101.8" r="3" fill="var(--background)" stroke="color-mix(in oklab, var(--foreground) 62%, var(--background))" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Services, Jun: 41k"></circle>
+																							<g data-chart-motion="trace">
+																								<path d="M114.667,192L114.667,99.6C155.111,95.2 195.556,86.4 236,86.4C276.444,86.4 316.889,90.8 357.333,90.8C397.778,90.8 438.222,72.833 478.667,66.6C519.111,60.367 559.556,58.533 600,53.4C640.444,48.267 680.889,41.667 721.333,35.8L721.333,192Z" fill="url(#quark-chart-11-gradient-0)" fill-opacity="0.36" class="quark-chart-mark" data-slot="chart-area"></path>
+																								<path d="M114.667,99.6C155.111,95.2 195.556,86.4 236,86.4C276.444,86.4 316.889,90.8 357.333,90.8C397.778,90.8 438.222,72.833 478.667,66.6C519.111,60.367 559.556,58.533 600,53.4C640.444,48.267 680.889,41.667 721.333,35.8" fill="none" stroke="color-mix(in oklab, var(--foreground) 88%, var(--background))" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" class="quark-chart-mark" data-slot="chart-line"></path>
+																								<circle cx="721.333" cy="35.8" r="3" fill="var(--background)" stroke="color-mix(in oklab, var(--foreground) 88%, var(--background))" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Recurring, Jun: 71k"></circle>
+																							</g>
+																							<g data-chart-motion="trace">
+																								<path d="M114.667,192L114.667,139.2C155.111,134.067 195.556,123.8 236,123.8C276.444,123.8 316.889,130.4 357.333,130.4C397.778,130.4 438.222,112.8 478.667,112.8C519.111,112.8 559.556,117.2 600,117.2C640.444,117.2 680.889,106.933 721.333,101.8L721.333,192Z" fill="url(#quark-chart-11-gradient-1)" fill-opacity="0.36" class="quark-chart-mark" data-slot="chart-area"></path>
+																								<path d="M114.667,139.2C155.111,134.067 195.556,123.8 236,123.8C276.444,123.8 316.889,130.4 357.333,130.4C397.778,130.4 438.222,112.8 478.667,112.8C519.111,112.8 559.556,117.2 600,117.2C640.444,117.2 680.889,106.933 721.333,101.8" fill="none" stroke="color-mix(in oklab, var(--foreground) 62%, var(--background))" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" class="quark-chart-mark" data-slot="chart-line"></path>
+																								<circle cx="721.333" cy="101.8" r="3" fill="var(--background)" stroke="color-mix(in oklab, var(--foreground) 62%, var(--background))" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Services, Jun: 41k"></circle>
+																							</g>
 																						</g>
 																					</g>
 																					<!--!-->
@@ -3849,6 +3927,8 @@
 																	<!--!-->
 																	<div aria-label="API requests over the last seven days" class="quark-chart relative min-w-0 text-foreground w-full" data-slot="chart" aria-busy="false" data-radial-animated="false" data-scroll-enabled="false" data-scroll-paused="false" data-scroll-version="1" data-scroll-duration="200" data-scroll-x-min="0" data-scroll-x-max="6" data-scroll-y-min="0" data-scroll-y-max="800" data-scroll-width="728" data-scroll-height="246" _bl_390="">
 																		<div class="quark-chart-stage relative min-h-40 w-full" style="aspect-ratio:800/300">
+																			<!--!-->
+																			<link rel="stylesheet" href="_content/Soenneker.Quark.Suite/css/chartanimation.css">
 																			<svg viewBox="0 0 800 300" role="group" aria-label="API requests over the last seven days" preserveAspectRatio="xMidYMid meet" class="h-full w-full overflow-visible">
 																				<!--!-->
 																				<defs>
@@ -3908,22 +3988,26 @@
 																						<rect x="470" y="16" width="104" height="246" fill="transparent" class="quark-chart-hit-area"></rect>
 																						<rect x="574" y="16" width="104" height="246" fill="transparent" class="quark-chart-hit-area"></rect>
 																						<rect x="678" y="16" width="104" height="246" fill="transparent" class="quark-chart-hit-area"></rect>
-																						<path d="M106,163.6C140.667,154.375 175.333,135.925 210,135.925C244.667,135.925 279.333,145.15 314,145.15C348.667,145.15 383.333,92.875 418,80.575C452.667,68.275 487.333,62.125 522,62.125C556.667,62.125 591.333,74.425 626,74.425C660.667,74.425 695.333,39.575 730,22.15" fill="none" stroke="#7c5cff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-line"></path>
-																						<circle cx="106" cy="163.6" r="3" fill="var(--background)" stroke="#7c5cff" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Requests, Mon: 320"></circle>
-																						<circle cx="210" cy="135.925" r="3" fill="var(--background)" stroke="#7c5cff" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Requests, Tue: 410"></circle>
-																						<circle cx="314" cy="145.15" r="3" fill="var(--background)" stroke="#7c5cff" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Requests, Wed: 380"></circle>
-																						<circle cx="418" cy="80.575" r="3" fill="var(--background)" stroke="#7c5cff" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Requests, Thu: 590"></circle>
-																						<circle cx="522" cy="62.125" r="3" fill="var(--background)" stroke="#7c5cff" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Requests, Fri: 650"></circle>
-																						<circle cx="626" cy="74.425" r="3" fill="var(--background)" stroke="#7c5cff" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Requests, Sat: 610"></circle>
-																						<circle cx="730" cy="22.15" r="3" fill="var(--background)" stroke="#7c5cff" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Requests, Sun: 780"></circle>
-																						<path d="M106,197.425C140.667,190.25 175.333,181.025 210,175.9C244.667,170.775 279.333,172.825 314,166.675C348.667,160.525 383.333,143.1 418,132.85C452.667,122.6 487.333,105.175 522,105.175C556.667,105.175 591.333,106.713 626,106.713C660.667,106.713 695.333,81.088 730,68.275" fill="none" stroke="#00bfa6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-line"></path>
-																						<circle cx="106" cy="197.425" r="3" fill="var(--background)" stroke="#00bfa6" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Cached, Mon: 210"></circle>
-																						<circle cx="210" cy="175.9" r="3" fill="var(--background)" stroke="#00bfa6" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Cached, Tue: 280"></circle>
-																						<circle cx="314" cy="166.675" r="3" fill="var(--background)" stroke="#00bfa6" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Cached, Wed: 310"></circle>
-																						<circle cx="418" cy="132.85" r="3" fill="var(--background)" stroke="#00bfa6" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Cached, Thu: 420"></circle>
-																						<circle cx="522" cy="105.175" r="3" fill="var(--background)" stroke="#00bfa6" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Cached, Fri: 510"></circle>
-																						<circle cx="626" cy="106.713" r="3" fill="var(--background)" stroke="#00bfa6" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Cached, Sat: 505"></circle>
-																						<circle cx="730" cy="68.275" r="3" fill="var(--background)" stroke="#00bfa6" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Cached, Sun: 630"></circle>
+																						<g data-chart-motion="trace">
+																							<path d="M106,163.6C140.667,154.375 175.333,135.925 210,135.925C244.667,135.925 279.333,145.15 314,145.15C348.667,145.15 383.333,92.875 418,80.575C452.667,68.275 487.333,62.125 522,62.125C556.667,62.125 591.333,74.425 626,74.425C660.667,74.425 695.333,39.575 730,22.15" fill="none" stroke="#7c5cff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" class="quark-chart-mark" data-slot="chart-line"></path>
+																							<circle cx="106" cy="163.6" r="3" fill="var(--background)" stroke="#7c5cff" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Requests, Mon: 320"></circle>
+																							<circle cx="210" cy="135.925" r="3" fill="var(--background)" stroke="#7c5cff" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Requests, Tue: 410"></circle>
+																							<circle cx="314" cy="145.15" r="3" fill="var(--background)" stroke="#7c5cff" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Requests, Wed: 380"></circle>
+																							<circle cx="418" cy="80.575" r="3" fill="var(--background)" stroke="#7c5cff" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Requests, Thu: 590"></circle>
+																							<circle cx="522" cy="62.125" r="3" fill="var(--background)" stroke="#7c5cff" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Requests, Fri: 650"></circle>
+																							<circle cx="626" cy="74.425" r="3" fill="var(--background)" stroke="#7c5cff" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Requests, Sat: 610"></circle>
+																							<circle cx="730" cy="22.15" r="3" fill="var(--background)" stroke="#7c5cff" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Requests, Sun: 780"></circle>
+																						</g>
+																						<g data-chart-motion="trace">
+																							<path d="M106,197.425C140.667,190.25 175.333,181.025 210,175.9C244.667,170.775 279.333,172.825 314,166.675C348.667,160.525 383.333,143.1 418,132.85C452.667,122.6 487.333,105.175 522,105.175C556.667,105.175 591.333,106.713 626,106.713C660.667,106.713 695.333,81.088 730,68.275" fill="none" stroke="#00bfa6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" class="quark-chart-mark" data-slot="chart-line"></path>
+																							<circle cx="106" cy="197.425" r="3" fill="var(--background)" stroke="#00bfa6" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Cached, Mon: 210"></circle>
+																							<circle cx="210" cy="175.9" r="3" fill="var(--background)" stroke="#00bfa6" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Cached, Tue: 280"></circle>
+																							<circle cx="314" cy="166.675" r="3" fill="var(--background)" stroke="#00bfa6" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Cached, Wed: 310"></circle>
+																							<circle cx="418" cy="132.85" r="3" fill="var(--background)" stroke="#00bfa6" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Cached, Thu: 420"></circle>
+																							<circle cx="522" cy="105.175" r="3" fill="var(--background)" stroke="#00bfa6" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Cached, Fri: 510"></circle>
+																							<circle cx="626" cy="106.713" r="3" fill="var(--background)" stroke="#00bfa6" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Cached, Sat: 505"></circle>
+																							<circle cx="730" cy="68.275" r="3" fill="var(--background)" stroke="#00bfa6" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Cached, Sun: 630"></circle>
+																						</g>
 																					</g>
 																				</g>
 																				<!--!-->
@@ -4053,6 +4137,8 @@
 																	<!--!-->
 																	<div aria-label="Response volume" class="quark-chart relative min-w-0 text-foreground w-full" data-slot="chart" aria-busy="false" data-radial-animated="false" data-scroll-enabled="false" data-scroll-paused="false" data-scroll-version="1" data-scroll-duration="200" data-scroll-x-min="0" data-scroll-x-max="9" data-scroll-y-min="10" data-scroll-y-max="80" data-scroll-width="728" data-scroll-height="226" _bl_392="">
 																		<div class="quark-chart-stage relative min-h-40 w-full" style="aspect-ratio:800/280">
+																			<!--!-->
+																			<link rel="stylesheet" href="_content/Soenneker.Quark.Suite/css/chartanimation.css">
 																			<svg viewBox="0 0 800 280" role="group" aria-label="Response volume" preserveAspectRatio="xMidYMid meet" class="h-full w-full overflow-visible">
 																				<!--!-->
 																				<defs>
@@ -4129,9 +4215,11 @@
 																						<rect x="418" y="16" width="161.778" height="226" fill="transparent" class="quark-chart-hit-area"></rect>
 																						<rect x="579.778" y="16" width="161.778" height="226" fill="transparent" class="quark-chart-hit-area"></rect>
 																						<rect x="741.556" y="16" width="40.444" height="226" fill="transparent" class="quark-chart-hit-area"></rect>
-																						<path d="M54,242L54,216.171C67.481,208.638 107.926,175.814 134.889,170.971C161.852,170.971 175.333,187.114 215.778,187.114C256.222,179.581 337.111,144.067 377.556,125.771C418,107.476 404.519,83.262 458.444,77.343C512.37,77.343 647.185,90.257 701.111,90.257C755.037,83.262 768.519,44.519 782,35.371L782,242Z" fill="url(#quark-chart-5-gradient-0)" fill-opacity="0.324" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-area"></path>
-																						<path d="M54,216.171C67.481,208.638 107.926,175.814 134.889,170.971C161.852,170.971 175.333,187.114 215.778,187.114C256.222,179.581 337.111,144.067 377.556,125.771C418,107.476 404.519,83.262 458.444,77.343C512.37,77.343 647.185,90.257 701.111,90.257C755.037,83.262 768.519,44.519 782,35.371" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-line"></path>
-																						<circle cx="782" cy="35.371" r="3" fill="var(--background)" stroke="#8b5cf6" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Responses, Sun: 74"></circle>
+																						<g data-chart-motion="trace">
+																							<path d="M54,242L54,216.171C67.481,208.638 107.926,175.814 134.889,170.971C161.852,170.971 175.333,187.114 215.778,187.114C256.222,179.581 337.111,144.067 377.556,125.771C418,107.476 404.519,83.262 458.444,77.343C512.37,77.343 647.185,90.257 701.111,90.257C755.037,83.262 768.519,44.519 782,35.371L782,242Z" fill="url(#quark-chart-5-gradient-0)" fill-opacity="0.324" class="quark-chart-mark" data-slot="chart-area"></path>
+																							<path d="M54,216.171C67.481,208.638 107.926,175.814 134.889,170.971C161.852,170.971 175.333,187.114 215.778,187.114C256.222,179.581 337.111,144.067 377.556,125.771C418,107.476 404.519,83.262 458.444,77.343C512.37,77.343 647.185,90.257 701.111,90.257C755.037,83.262 768.519,44.519 782,35.371" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" class="quark-chart-mark" data-slot="chart-line"></path>
+																							<circle cx="782" cy="35.371" r="3" fill="var(--background)" stroke="#8b5cf6" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Responses, Sun: 74"></circle>
+																						</g>
 																					</g>
 																				</g>
 																				<!--!-->
@@ -4244,6 +4332,8 @@
 																		<!--!-->
 																		<div aria-label="Grouped quarterly revenue" class="quark-chart relative min-w-0 text-foreground w-full" data-slot="chart" aria-busy="false" data-radial-animated="false" data-scroll-enabled="false" data-scroll-paused="false" data-scroll-version="1" data-scroll-duration="200" data-scroll-x-min="0" data-scroll-x-max="3" data-scroll-y-min="0" data-scroll-y-max="100" data-scroll-width="728" data-scroll-height="236" _bl_413="">
 																			<div class="quark-chart-stage relative min-h-40 w-full" style="aspect-ratio:800/290">
+																				<!--!-->
+																				<link rel="stylesheet" href="_content/Soenneker.Quark.Suite/css/chartanimation.css">
 																				<svg viewBox="0 0 800 290" role="group" aria-label="Grouped quarterly revenue" preserveAspectRatio="xMidYMid meet" class="h-full w-full overflow-visible">
 																					<!--!-->
 																					<defs>
@@ -4305,14 +4395,14 @@
 																							<rect x="236" y="16" width="182" height="236" fill="transparent" class="quark-chart-hit-area"></rect>
 																							<rect x="418" y="16" width="182" height="236" fill="transparent" class="quark-chart-hit-area"></rect>
 																							<rect x="600" y="16" width="182" height="236" fill="transparent" class="quark-chart-hit-area"></rect>
-																							<rect x="75.84" y="138.72" width="67.16" height="113.28" rx="4" fill="url(#quark-chart-12-gradient-0)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Platform, Q1: 48k"></rect>
-																							<rect x="257.84" y="105.68" width="67.16" height="146.32" rx="4" fill="url(#quark-chart-12-gradient-0)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Platform, Q2: 62k"></rect>
-																							<rect x="439.84" y="84.44" width="67.16" height="167.56" rx="4" fill="url(#quark-chart-12-gradient-0)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Platform, Q3: 71k"></rect>
-																							<rect x="621.84" y="49.04" width="67.16" height="202.96" rx="4" fill="url(#quark-chart-12-gradient-0)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Platform, Q4: 86k"></rect>
-																							<rect x="147" y="178.84" width="67.16" height="73.16" rx="4" fill="url(#quark-chart-12-gradient-1)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Usage, Q1: 31k"></rect>
-																							<rect x="329" y="152.88" width="67.16" height="99.12" rx="4" fill="url(#quark-chart-12-gradient-1)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Usage, Q2: 42k"></rect>
-																							<rect x="511" y="124.56" width="67.16" height="127.44" rx="4" fill="url(#quark-chart-12-gradient-1)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Usage, Q3: 54k"></rect>
-																							<rect x="693" y="108.04" width="67.16" height="143.96" rx="4" fill="url(#quark-chart-12-gradient-1)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Usage, Q4: 61k"></rect>
+																							<rect x="75.84" y="138.72" width="67.16" height="113.28" rx="4" fill="url(#quark-chart-12-gradient-0)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 252px" tabindex="0" role="button" aria-label="Platform, Q1: 48k"></rect>
+																							<rect x="257.84" y="105.68" width="67.16" height="146.32" rx="4" fill="url(#quark-chart-12-gradient-0)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 252px" tabindex="0" role="button" aria-label="Platform, Q2: 62k"></rect>
+																							<rect x="439.84" y="84.44" width="67.16" height="167.56" rx="4" fill="url(#quark-chart-12-gradient-0)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 252px" tabindex="0" role="button" aria-label="Platform, Q3: 71k"></rect>
+																							<rect x="621.84" y="49.04" width="67.16" height="202.96" rx="4" fill="url(#quark-chart-12-gradient-0)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 252px" tabindex="0" role="button" aria-label="Platform, Q4: 86k"></rect>
+																							<rect x="147" y="178.84" width="67.16" height="73.16" rx="4" fill="url(#quark-chart-12-gradient-1)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 252px" tabindex="0" role="button" aria-label="Usage, Q1: 31k"></rect>
+																							<rect x="329" y="152.88" width="67.16" height="99.12" rx="4" fill="url(#quark-chart-12-gradient-1)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 252px" tabindex="0" role="button" aria-label="Usage, Q2: 42k"></rect>
+																							<rect x="511" y="124.56" width="67.16" height="127.44" rx="4" fill="url(#quark-chart-12-gradient-1)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 252px" tabindex="0" role="button" aria-label="Usage, Q3: 54k"></rect>
+																							<rect x="693" y="108.04" width="67.16" height="143.96" rx="4" fill="url(#quark-chart-12-gradient-1)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 252px" tabindex="0" role="button" aria-label="Usage, Q4: 61k"></rect>
 																						</g>
 																					</g>
 																					<!--!-->
@@ -4380,6 +4470,8 @@
 																		<!--!-->
 																		<div aria-label="Stacked quarterly revenue" class="quark-chart relative min-w-0 text-foreground w-full" data-slot="chart" aria-busy="false" data-radial-animated="false" data-scroll-enabled="false" data-scroll-paused="false" data-scroll-version="1" data-scroll-duration="200" data-scroll-x-min="0" data-scroll-x-max="3" data-scroll-y-min="0" data-scroll-y-max="150" data-scroll-width="728" data-scroll-height="236" _bl_415="">
 																			<div class="quark-chart-stage relative min-h-40 w-full" style="aspect-ratio:800/290">
+																				<!--!-->
+																				<link rel="stylesheet" href="_content/Soenneker.Quark.Suite/css/chartanimation.css">
 																				<svg viewBox="0 0 800 290" role="group" aria-label="Stacked quarterly revenue" preserveAspectRatio="xMidYMid meet" class="h-full w-full overflow-visible">
 																					<!--!-->
 																					<defs>
@@ -4433,14 +4525,14 @@
 																							<rect x="236" y="16" width="182" height="236" fill="transparent" class="quark-chart-hit-area"></rect>
 																							<rect x="418" y="16" width="182" height="236" fill="transparent" class="quark-chart-hit-area"></rect>
 																							<rect x="600" y="16" width="182" height="236" fill="transparent" class="quark-chart-hit-area"></rect>
-																							<rect x="75.84" y="176.48" width="138.32" height="75.52" rx="4" fill="url(#quark-chart-13-gradient-0)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Platform, Q1: 48k"></rect>
-																							<rect x="257.84" y="154.453" width="138.32" height="97.547" rx="4" fill="url(#quark-chart-13-gradient-0)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Platform, Q2: 62k"></rect>
-																							<rect x="439.84" y="140.293" width="138.32" height="111.707" rx="4" fill="url(#quark-chart-13-gradient-0)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Platform, Q3: 71k"></rect>
-																							<rect x="621.84" y="116.693" width="138.32" height="135.307" rx="4" fill="url(#quark-chart-13-gradient-0)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Platform, Q4: 86k"></rect>
-																							<rect x="75.84" y="127.707" width="138.32" height="48.773" rx="4" fill="url(#quark-chart-13-gradient-1)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Usage, Q1: 31k"></rect>
-																							<rect x="257.84" y="88.373" width="138.32" height="66.08" rx="4" fill="url(#quark-chart-13-gradient-1)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Usage, Q2: 42k"></rect>
-																							<rect x="439.84" y="55.333" width="138.32" height="84.96" rx="4" fill="url(#quark-chart-13-gradient-1)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Usage, Q3: 54k"></rect>
-																							<rect x="621.84" y="20.72" width="138.32" height="95.973" rx="4" fill="url(#quark-chart-13-gradient-1)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Usage, Q4: 61k"></rect>
+																							<rect x="75.84" y="176.48" width="138.32" height="75.52" rx="4" fill="url(#quark-chart-13-gradient-0)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 252px" tabindex="0" role="button" aria-label="Platform, Q1: 48k"></rect>
+																							<rect x="257.84" y="154.453" width="138.32" height="97.547" rx="4" fill="url(#quark-chart-13-gradient-0)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 252px" tabindex="0" role="button" aria-label="Platform, Q2: 62k"></rect>
+																							<rect x="439.84" y="140.293" width="138.32" height="111.707" rx="4" fill="url(#quark-chart-13-gradient-0)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 252px" tabindex="0" role="button" aria-label="Platform, Q3: 71k"></rect>
+																							<rect x="621.84" y="116.693" width="138.32" height="135.307" rx="4" fill="url(#quark-chart-13-gradient-0)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 252px" tabindex="0" role="button" aria-label="Platform, Q4: 86k"></rect>
+																							<rect x="75.84" y="127.707" width="138.32" height="48.773" rx="4" fill="url(#quark-chart-13-gradient-1)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 252px" tabindex="0" role="button" aria-label="Usage, Q1: 31k"></rect>
+																							<rect x="257.84" y="88.373" width="138.32" height="66.08" rx="4" fill="url(#quark-chart-13-gradient-1)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 252px" tabindex="0" role="button" aria-label="Usage, Q2: 42k"></rect>
+																							<rect x="439.84" y="55.333" width="138.32" height="84.96" rx="4" fill="url(#quark-chart-13-gradient-1)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 252px" tabindex="0" role="button" aria-label="Usage, Q3: 54k"></rect>
+																							<rect x="621.84" y="20.72" width="138.32" height="95.973" rx="4" fill="url(#quark-chart-13-gradient-1)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 252px" tabindex="0" role="button" aria-label="Usage, Q4: 61k"></rect>
 																						</g>
 																					</g>
 																					<!--!-->
@@ -4553,6 +4645,8 @@
 																	<!--!-->
 																	<div aria-label="Traffic by channel" class="quark-chart relative min-w-0 text-foreground w-full" data-slot="chart" aria-busy="false" data-radial-animated="true" data-scroll-enabled="false" data-scroll-paused="false" data-scroll-version="1" data-scroll-duration="200" data-scroll-x-min="0" data-scroll-x-max="4" data-scroll-y-min="0" data-scroll-y-max="10000" data-scroll-width="728" data-scroll-height="286" _bl_395="">
 																		<div class="quark-chart-stage relative min-h-40 w-full" style="aspect-ratio:800/340">
+																			<!--!-->
+																			<link rel="stylesheet" href="_content/Soenneker.Quark.Suite/css/chartanimation.css">
 																			<svg viewBox="0 0 800 340" role="group" aria-label="Traffic by channel" preserveAspectRatio="xMidYMid meet" class="h-full w-full overflow-visible">
 																				<!--!-->
 																				<defs>
@@ -4585,11 +4679,13 @@
 																						<stop offset="100%" stop-color="#db2777" stop-opacity="1"></stop>
 																					</linearGradient>
 																				</defs>
-																				<path d="M400,170L400,18A152,152 0 0 1 507.48,277.48Z" data-radial-geometry="400 170 152 -90 135 0" fill="url(#quark-chart-6-slice-gradient-0)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-slice" tabindex="0" role="button" aria-label="Organic: 9,300"></path>
-																				<path d="M400,170L507.48,277.48A152,152 0 0 1 295.277,280.169Z" data-radial-geometry="400 170 152 45 88.548 0" fill="url(#quark-chart-6-slice-gradient-1)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-slice" tabindex="0" role="button" aria-label="Direct: 6,100"></path>
-																				<path d="M400,170L295.277,280.169A152,152 0 0 1 252.852,131.901Z" data-radial-geometry="400 170 152 133.548 60.968 0" fill="url(#quark-chart-6-slice-gradient-2)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-slice" tabindex="0" role="button" aria-label="Social: 4,200"></path>
-																				<path d="M400,170L252.852,131.901A152,152 0 0 1 322.891,39.011Z" data-radial-geometry="400 170 152 194.516 45 0" fill="url(#quark-chart-6-slice-gradient-3)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-slice" tabindex="0" role="button" aria-label="Referral: 3,100"></path>
-																				<path d="M400,170L322.891,39.011A152,152 0 0 1 400,18Z" data-radial-geometry="400 170 152 239.516 30.484 0" fill="url(#quark-chart-6-slice-gradient-4)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-slice" tabindex="0" role="button" aria-label="Email: 2,100"></path>
+																				<g data-chart-motion="sweep">
+																					<path d="M400,170L400,18A152,152 0 0 1 507.48,277.48Z" data-radial-geometry="400 170 152 -90 135 0" fill="url(#quark-chart-6-slice-gradient-0)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-slice" tabindex="0" role="button" aria-label="Organic: 9,300"></path>
+																					<path d="M400,170L507.48,277.48A152,152 0 0 1 295.277,280.169Z" data-radial-geometry="400 170 152 45 88.548 0" fill="url(#quark-chart-6-slice-gradient-1)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-slice" tabindex="0" role="button" aria-label="Direct: 6,100"></path>
+																					<path d="M400,170L295.277,280.169A152,152 0 0 1 252.852,131.901Z" data-radial-geometry="400 170 152 133.548 60.968 0" fill="url(#quark-chart-6-slice-gradient-2)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-slice" tabindex="0" role="button" aria-label="Social: 4,200"></path>
+																					<path d="M400,170L252.852,131.901A152,152 0 0 1 322.891,39.011Z" data-radial-geometry="400 170 152 194.516 45 0" fill="url(#quark-chart-6-slice-gradient-3)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-slice" tabindex="0" role="button" aria-label="Referral: 3,100"></path>
+																					<path d="M400,170L322.891,39.011A152,152 0 0 1 400,18Z" data-radial-geometry="400 170 152 239.516 30.484 0" fill="url(#quark-chart-6-slice-gradient-4)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-slice" tabindex="0" role="button" aria-label="Email: 2,100"></path>
+																				</g>
 																				<!--!-->
 																				<g>
 																					<!--!-->
@@ -4710,6 +4806,8 @@
 																	<!--!-->
 																	<div aria-label="Traffic by channel" class="quark-chart relative min-w-0 text-foreground w-full" data-slot="chart" aria-busy="false" data-radial-animated="true" data-scroll-enabled="false" data-scroll-paused="false" data-scroll-version="1" data-scroll-duration="200" data-scroll-x-min="0" data-scroll-x-max="4" data-scroll-y-min="0" data-scroll-y-max="10000" data-scroll-width="728" data-scroll-height="286" _bl_396="">
 																		<div class="quark-chart-stage relative min-h-40 w-full" style="aspect-ratio:800/340">
+																			<!--!-->
+																			<link rel="stylesheet" href="_content/Soenneker.Quark.Suite/css/chartanimation.css">
 																			<svg viewBox="0 0 800 340" role="group" aria-label="Traffic by channel" preserveAspectRatio="xMidYMid meet" class="h-full w-full overflow-visible">
 																				<!--!-->
 																				<defs>
@@ -4742,11 +4840,13 @@
 																						<stop offset="100%" stop-color="#db2777" stop-opacity="1"></stop>
 																					</linearGradient>
 																				</defs>
-																				<path d="M400,18A152,152 0 0 1 507.48,277.48L475.236,245.236A106.4,106.4 0 0 0 400,63.6Z" data-radial-geometry="400 170 152 -90 135 106.4" fill="url(#quark-chart-7-slice-gradient-0)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-slice" tabindex="0" role="button" aria-label="Organic: 9,300"></path>
-																				<path d="M507.48,277.48A152,152 0 0 1 295.277,280.169L326.694,247.118A106.4,106.4 0 0 0 475.236,245.236Z" data-radial-geometry="400 170 152 45 88.548 106.4" fill="url(#quark-chart-7-slice-gradient-1)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-slice" tabindex="0" role="button" aria-label="Direct: 6,100"></path>
-																				<path d="M295.277,280.169A152,152 0 0 1 252.852,131.901L296.997,143.331A106.4,106.4 0 0 0 326.694,247.118Z" data-radial-geometry="400 170 152 133.548 60.968 106.4" fill="url(#quark-chart-7-slice-gradient-2)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-slice" tabindex="0" role="button" aria-label="Social: 4,200"></path>
-																				<path d="M252.852,131.901A152,152 0 0 1 322.891,39.011L346.024,78.307A106.4,106.4 0 0 0 296.997,143.331Z" data-radial-geometry="400 170 152 194.516 45 106.4" fill="url(#quark-chart-7-slice-gradient-3)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-slice" tabindex="0" role="button" aria-label="Referral: 3,100"></path>
-																				<path d="M322.891,39.011A152,152 0 0 1 400,18L400,63.6A106.4,106.4 0 0 0 346.024,78.307Z" data-radial-geometry="400 170 152 239.516 30.484 106.4" fill="url(#quark-chart-7-slice-gradient-4)" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-slice" tabindex="0" role="button" aria-label="Email: 2,100"></path>
+																				<g data-chart-motion="sweep">
+																					<path d="M400,18A152,152 0 0 1 507.48,277.48L475.236,245.236A106.4,106.4 0 0 0 400,63.6Z" data-radial-geometry="400 170 152 -90 135 106.4" fill="url(#quark-chart-7-slice-gradient-0)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-slice" tabindex="0" role="button" aria-label="Organic: 9,300"></path>
+																					<path d="M507.48,277.48A152,152 0 0 1 295.277,280.169L326.694,247.118A106.4,106.4 0 0 0 475.236,245.236Z" data-radial-geometry="400 170 152 45 88.548 106.4" fill="url(#quark-chart-7-slice-gradient-1)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-slice" tabindex="0" role="button" aria-label="Direct: 6,100"></path>
+																					<path d="M295.277,280.169A152,152 0 0 1 252.852,131.901L296.997,143.331A106.4,106.4 0 0 0 326.694,247.118Z" data-radial-geometry="400 170 152 133.548 60.968 106.4" fill="url(#quark-chart-7-slice-gradient-2)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-slice" tabindex="0" role="button" aria-label="Social: 4,200"></path>
+																					<path d="M252.852,131.901A152,152 0 0 1 322.891,39.011L346.024,78.307A106.4,106.4 0 0 0 296.997,143.331Z" data-radial-geometry="400 170 152 194.516 45 106.4" fill="url(#quark-chart-7-slice-gradient-3)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-slice" tabindex="0" role="button" aria-label="Referral: 3,100"></path>
+																					<path d="M322.891,39.011A152,152 0 0 1 400,18L400,63.6A106.4,106.4 0 0 0 346.024,78.307Z" data-radial-geometry="400 170 152 239.516 30.484 106.4" fill="url(#quark-chart-7-slice-gradient-4)" fill-opacity="1" class="quark-chart-mark" data-slot="chart-slice" tabindex="0" role="button" aria-label="Email: 2,100"></path>
+																				</g>
 																				<foreignObject x="327.04" y="132" width="145.92" height="76" class="quark-chart-donut-content pointer-events-none overflow-visible">
 																					<div xmlns="http://www.w3.org/1999/xhtml" class="flex h-full w-full items-center justify-center text-center" style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;text-align:center">
 																						<!--!-->
@@ -4879,6 +4979,8 @@
 																	<!--!-->
 																	<div aria-label="Requests and latency" class="quark-chart relative min-w-0 text-foreground w-full" data-slot="chart" aria-busy="false" data-radial-animated="false" data-scroll-enabled="false" data-scroll-paused="false" data-scroll-version="1" data-scroll-duration="200" data-scroll-x-min="0" data-scroll-x-max="6" data-scroll-y-min="0" data-scroll-y-max="800" data-scroll-width="728" data-scroll-height="246" _bl_397="">
 																		<div class="quark-chart-stage relative min-h-40 w-full" style="aspect-ratio:800/300">
+																			<!--!-->
+																			<link rel="stylesheet" href="_content/Soenneker.Quark.Suite/css/chartanimation.css">
 																			<svg viewBox="0 0 800 300" role="group" aria-label="Requests and latency" preserveAspectRatio="xMidYMid meet" class="h-full w-full overflow-visible">
 																				<!--!-->
 																				<defs>
@@ -4938,15 +5040,17 @@
 																						<rect x="470" y="16" width="104" height="246" fill="transparent" class="quark-chart-hit-area"></rect>
 																						<rect x="574" y="16" width="104" height="246" fill="transparent" class="quark-chart-hit-area"></rect>
 																						<rect x="678" y="16" width="104" height="246" fill="transparent" class="quark-chart-hit-area"></rect>
-																						<rect x="66.48" y="163.6" width="79.04" height="98.4" rx="4" fill="#7c5cff" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Requests, Mon: 320"></rect>
-																						<rect x="170.48" y="135.925" width="79.04" height="126.075" rx="4" fill="#7c5cff" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Requests, Tue: 410"></rect>
-																						<rect x="274.48" y="145.15" width="79.04" height="116.85" rx="4" fill="#7c5cff" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Requests, Wed: 380"></rect>
-																						<rect x="378.48" y="80.575" width="79.04" height="181.425" rx="4" fill="#7c5cff" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Requests, Thu: 590"></rect>
-																						<rect x="482.48" y="62.125" width="79.04" height="199.875" rx="4" fill="#7c5cff" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Requests, Fri: 650"></rect>
-																						<rect x="586.48" y="74.425" width="79.04" height="187.575" rx="4" fill="#7c5cff" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Requests, Sat: 610"></rect>
-																						<rect x="690.48" y="22.15" width="79.04" height="239.85" rx="4" fill="#7c5cff" fill-opacity="1" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-bar" tabindex="0" role="button" aria-label="Requests, Sun: 780"></rect>
-																						<path d="M106,206.65C123.333,207.419 175.333,210.853 210,211.263C244.667,211.263 279.333,209.11 314,209.11C348.667,209.981 383.333,214.85 418,216.49C452.667,218.13 487.333,218.95 522,218.95C556.667,218.591 591.333,214.338 626,214.338C660.667,214.748 712.667,220.231 730,221.41" fill="none" stroke="#00bfa6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-line"></path>
-																						<circle cx="730" cy="221.41" r="3" fill="var(--background)" stroke="#00bfa6" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Latency, Sun: 132"></circle>
+																						<rect x="66.48" y="163.6" width="79.04" height="98.4" rx="4" fill="#7c5cff" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 262px" tabindex="0" role="button" aria-label="Requests, Mon: 320"></rect>
+																						<rect x="170.48" y="135.925" width="79.04" height="126.075" rx="4" fill="#7c5cff" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 262px" tabindex="0" role="button" aria-label="Requests, Tue: 410"></rect>
+																						<rect x="274.48" y="145.15" width="79.04" height="116.85" rx="4" fill="#7c5cff" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 262px" tabindex="0" role="button" aria-label="Requests, Wed: 380"></rect>
+																						<rect x="378.48" y="80.575" width="79.04" height="181.425" rx="4" fill="#7c5cff" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 262px" tabindex="0" role="button" aria-label="Requests, Thu: 590"></rect>
+																						<rect x="482.48" y="62.125" width="79.04" height="199.875" rx="4" fill="#7c5cff" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 262px" tabindex="0" role="button" aria-label="Requests, Fri: 650"></rect>
+																						<rect x="586.48" y="74.425" width="79.04" height="187.575" rx="4" fill="#7c5cff" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 262px" tabindex="0" role="button" aria-label="Requests, Sat: 610"></rect>
+																						<rect x="690.48" y="22.15" width="79.04" height="239.85" rx="4" fill="#7c5cff" fill-opacity="1" class="quark-chart-mark" data-slot="chart-bar" data-chart-motion="bar" style="transform-origin:0 262px" tabindex="0" role="button" aria-label="Requests, Sun: 780"></rect>
+																						<g data-chart-motion="trace">
+																							<path d="M106,206.65C123.333,207.419 175.333,210.853 210,211.263C244.667,211.263 279.333,209.11 314,209.11C348.667,209.981 383.333,214.85 418,216.49C452.667,218.13 487.333,218.95 522,218.95C556.667,218.591 591.333,214.338 626,214.338C660.667,214.748 712.667,220.231 730,221.41" fill="none" stroke="#00bfa6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" class="quark-chart-mark" data-slot="chart-line"></path>
+																							<circle cx="730" cy="221.41" r="3" fill="var(--background)" stroke="#00bfa6" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Latency, Sun: 132"></circle>
+																						</g>
 																					</g>
 																				</g>
 																				<!--!-->
@@ -5118,6 +5222,8 @@
 																		</div>
 																	</div>
 																	<div class="quark-chart-stage relative min-h-40 w-full" style="aspect-ratio:800/150">
+																		<!--!-->
+																		<link rel="stylesheet" href="_content/Soenneker.Quark.Suite/css/chartanimation.css">
 																		<svg viewBox="0 0 800 150" role="group" aria-label="Total token usage over seven days" preserveAspectRatio="xMidYMid meet" class="h-full w-full overflow-visible">
 																			<!--!-->
 																			<defs>
@@ -5136,10 +5242,14 @@
 																					<rect x="454" y="12" width="108" height="126" fill="transparent" class="quark-chart-hit-area"></rect>
 																					<rect x="562" y="12" width="108" height="126" fill="transparent" class="quark-chart-hit-area"></rect>
 																					<rect x="670" y="12" width="108" height="126" fill="transparent" class="quark-chart-hit-area"></rect>
-																					<path d="M76,28.8C112,56.8 148,108.6 184,112.8C220,117 256,119.1 292,119.1C328,119.1 364,51.9 400,51.9C436,51.9 472,85.5 508,85.5C544,85.5 580,56.1 616,56.1C652,56.1 688,64.5 724,68.7" fill="none" stroke="#ff6a21" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-line"></path>
-																					<circle cx="724" cy="68.7" r="4" fill="#202020" stroke="#ff6a21" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Input tokens, Aug 26: 330"></circle>
-																					<path d="M76,77.1C112,89 148,109.3 184,112.8C220,116.3 256,118.05 292,118.05C328,118.05 364,93.9 400,93.9C436,93.9 472,104.4 508,104.4C544,104.4 580,102.3 616,102.3C652,102.3 688,111.4 724,115.95" fill="none" stroke="#e91e63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" class="quark-chart-mark animate-in fade-in zoom-in-95 duration-500" data-slot="chart-line"></path>
-																					<circle cx="724" cy="115.95" r="4" fill="#202020" stroke="#e91e63" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Cached tokens, Aug 26: 105"></circle>
+																					<g data-chart-motion="trace">
+																						<path d="M76,28.8C112,56.8 148,108.6 184,112.8C220,117 256,119.1 292,119.1C328,119.1 364,51.9 400,51.9C436,51.9 472,85.5 508,85.5C544,85.5 580,56.1 616,56.1C652,56.1 688,64.5 724,68.7" fill="none" stroke="#ff6a21" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" class="quark-chart-mark" data-slot="chart-line"></path>
+																						<circle cx="724" cy="68.7" r="4" fill="#202020" stroke="#ff6a21" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Input tokens, Aug 26: 330"></circle>
+																					</g>
+																					<g data-chart-motion="trace">
+																						<path d="M76,77.1C112,89 148,109.3 184,112.8C220,116.3 256,118.05 292,118.05C328,118.05 364,93.9 400,93.9C436,93.9 472,104.4 508,104.4C544,104.4 580,102.3 616,102.3C652,102.3 688,111.4 724,115.95" fill="none" stroke="#e91e63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" class="quark-chart-mark" data-slot="chart-line"></path>
+																						<circle cx="724" cy="115.95" r="4" fill="#202020" stroke="#e91e63" stroke-width="2" vector-effect="non-scaling-stroke" class="quark-chart-point cursor-pointer outline-none transition-colors" tabindex="0" role="button" aria-label="Cached tokens, Aug 26: 105"></circle>
+																					</g>
 																				</g>
 																			</g>
 																			<!--!-->
@@ -5245,7 +5355,7 @@
 												<!--!-->
 												<nav aria-label="On This Page" class="flex text-[0.8rem] flex-col gap-2" data-slot="nav">
 													<!--!-->
-													<a data-scrollspy-anchor="neutral-shadcn-charts" data-scrollspy-offset="96" class="block text-muted-foreground leading-6 transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:!text-foreground" href="components/charts#neutral-shadcn-charts" data-slot="anchor" data-active="true" aria-current="location">Neutral shadcn charts</a>
+													<a data-scrollspy-anchor="neutral-shadcn-charts" data-scrollspy-offset="96" class="block text-muted-foreground leading-6 transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:!text-foreground" href="components/charts#neutral-shadcn-charts" data-slot="anchor">Neutral shadcn charts</a>
 													<!--!-->
 													<a data-scrollspy-anchor="line-chart" data-scrollspy-offset="96" class="block text-muted-foreground leading-6 transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:!text-foreground" href="components/charts#line-chart" data-slot="anchor">Line chart</a>
 													<!--!-->
@@ -5259,7 +5369,7 @@
 													<!--!-->
 													<a data-scrollspy-anchor="mixed-series-and-custom-tooltip" data-scrollspy-offset="96" class="block text-muted-foreground leading-6 transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:!text-foreground" href="components/charts#mixed-series-and-custom-tooltip" data-slot="anchor">Mixed series and custom tooltip</a>
 													<!--!-->
-													<a data-scrollspy-anchor="usage-dashboard-chart" data-scrollspy-offset="96" class="block text-muted-foreground leading-6 transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:!text-foreground" href="components/charts#usage-dashboard-chart" data-slot="anchor">Usage dashboard chart</a>
+													<a data-scrollspy-anchor="usage-dashboard-chart" data-scrollspy-offset="96" class="block text-muted-foreground leading-6 transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:!text-foreground" href="components/charts#usage-dashboard-chart" data-slot="anchor" data-active="true" aria-current="location">Usage dashboard chart</a>
 												</nav>
 											</div>
 										</div>
@@ -5289,12 +5399,12 @@
 		</div>
 		<script src="_framework/blazor.webassembly.js"></script>
 		<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;b7bb3279d7e34115b0079ebd3001b2f1&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
-		<script src="https://quark.soenneker.com/_content/Soenneker.Blazor.Cloudflare.AiSearch/js/aisearchinterop.min.js" crossorigin="anonymous" type="module" data-soenneker-loaded="true"></script>
 		<div style="display:contents;" _bl_302="">
 			<!--!-->
 			<div data-bradix-dismissable-layer-branch="" style="display:contents;" _bl_323="">
 				<!--!-->
 			</div>
 		</div>
+		<script src="https://quark.soenneker.com/_content/Soenneker.Blazor.Cloudflare.AiSearch/js/aisearchinterop.min.js" crossorigin="anonymous" type="module" data-soenneker-loaded="true"></script>
 	</body>
 </html>
