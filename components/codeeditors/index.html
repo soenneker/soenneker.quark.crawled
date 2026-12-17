@@ -1285,6 +1285,18 @@
 .mtks { text-decoration: line-through; }
 .mtks.mtku { text-decoration: underline line-through; text-underline-position: under; }
 .monaco-editor, .monaco-diff-editor, .monaco-component { forced-color-adjust: none; }</style>
+		<style type="text/css" media="screen">
+.monaco-editor .ghost-text-decoration,
+.monaco-editor .ghost-text-decoration-preview,
+.monaco-editor .ghost-text {
+	font-family: default;
+}</style>
+		<style type="text/css" media="screen">
+.monaco-editor .ghost-text-decoration,
+.monaco-editor .ghost-text-decoration-preview,
+.monaco-editor .ghost-text {
+	font-family: default;
+}</style>
 	</head>
 	<body class="monaco-enable-motion underline-links">
 		<div id="app">
@@ -3527,7 +3539,7 @@
 																					<path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" xmlns="http://www.w3.org/2000/svg"></path>
 																				</svg>
 																			</button>
-																			<div class="w-full" data-slot="code-editor" style="position: relative; width: 100%; min-width: 0px; min-height: 180px; height: 267px;" _bl_329="" data-keybinding-context="2" data-mode-id="csharp">
+																			<div class="w-full" data-slot="code-editor" style="position: relative; width: 100%; min-width: 0px; min-height: 180px; height: 267px; --vscode-editorCodeLens-lineHeight: 16px; --vscode-editorCodeLens-fontSize: 12px; --vscode-editorCodeLens-fontFeatureSettings: &quot;liga&quot; off, &quot;calt&quot; off;" _bl_329="" data-keybinding-context="2" data-mode-id="csharp">
 																				<div class="monaco-editor no-user-select  showUnused showDeprecated vs-dark" role="code" data-uri="inmemory://model/2" style="width: 606px; height: 267px;">
 																					<div data-mprt="3" class="overflow-guard" style="width: 606px; height: 267px;">
 																						<div class="native-edit-context" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" tabindex="0" role="textbox" aria-required="false" aria-multiline="true" aria-autocomplete="both" aria-roledescription="editor" aria-label="Code editor" style="tab-size: 33.6094px; text-wrap: wrap; font-family: Consolas, &quot;Courier New&quot;, monospace; font-weight: normal; font-size: 14px; font-feature-settings: &quot;liga&quot; 0, &quot;calt&quot; 0; font-variation-settings: normal; line-height: 19px; letter-spacing: 0px; top: 0px; left: 68px; width: 521px; height: 19px;"></div>
@@ -3616,7 +3628,9 @@
 																								<div class="view-lines monaco-mouse-cursor-text" role="presentation" aria-hidden="true" data-mprt="8" style="position: absolute; font-family: Consolas, &quot;Courier New&quot;, monospace; font-weight: normal; font-size: 14px; font-feature-settings: &quot;liga&quot; 0, &quot;calt&quot; 0; font-variation-settings: normal; line-height: 19px; letter-spacing: 0px; width: 538px; height: 495px;">
 																									<div style="top:0px;height:19px;line-height:19px;" class="view-line">
 																										<span>
-																											<span class="mtk1">using&nbsp;System;</span>
+																											<span class="mtk8">using</span>
+																											<span class="mtk1">&nbsp;System</span>
+																											<span class="mtk9">;</span>
 																										</span>
 																									</div>
 																									<div style="top:19px;height:19px;line-height:19px;" class="view-line">
@@ -3626,7 +3640,9 @@
 																									</div>
 																									<div style="top:38px;height:19px;line-height:19px;" class="view-line">
 																										<span>
-																											<span class="mtk1">namespace&nbsp;Demo;</span>
+																											<span class="mtk8">namespace</span>
+																											<span class="mtk1">&nbsp;Demo</span>
+																											<span class="mtk9">;</span>
 																										</span>
 																									</div>
 																									<div style="top:57px;height:19px;line-height:19px;" class="view-line">
@@ -3636,21 +3652,40 @@
 																									</div>
 																									<div style="top:76px;height:19px;line-height:19px;" class="view-line">
 																										<span>
-																											<span class="mtk1">public&nbsp;sealed&nbsp;class&nbsp;Example</span>
+																											<span class="mtk8">public</span>
+																											<span class="mtk1"></span>
+																											<span class="mtk8">sealed</span>
+																											<span class="mtk1"></span>
+																											<span class="mtk8">class</span>
+																											<span class="mtk1">&nbsp;Example</span>
 																										</span>
 																									</div>
 																									<div style="top:95px;height:19px;line-height:19px;" class="view-line">
 																										<span>
-																											<span class="mtk1 bracket-highlighting-0">{</span>
+																											<span class="mtk9 bracket-highlighting-0">{</span>
 																										</span>
 																									</div>
 																									<div style="top:114px;height:19px;line-height:19px;" class="view-line">
 																										<span>
-																											<span class="mtk1">&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;Message</span>
-																											<span class="mtk1 bracket-highlighting-1">{</span>
-																											<span class="mtk1">&nbsp;get;&nbsp;set;</span>
-																											<span class="mtk1 bracket-highlighting-1">}</span>
-																											<span class="mtk1">&nbsp;=&nbsp;"Hello,&nbsp;Monaco!";</span>
+																											<span class="mtk1"></span>
+																											<span class="mtk8">public</span>
+																											<span class="mtk1"></span>
+																											<span class="mtk8">string</span>
+																											<span class="mtk1">&nbsp;Message</span>
+																											<span class="mtk9 bracket-highlighting-1">{</span>
+																											<span class="mtk1"></span>
+																											<span class="mtk8">get</span>
+																											<span class="mtk9">;</span>
+																											<span class="mtk1"></span>
+																											<span class="mtk8">set</span>
+																											<span class="mtk9">;</span>
+																											<span class="mtk1"></span>
+																											<span class="mtk9 bracket-highlighting-1">}</span>
+																											<span class="mtk1"></span>
+																											<span class="mtk9">=</span>
+																											<span class="mtk1"></span>
+																											<span class="mtk5">"Hello,&nbsp;Monaco!"</span>
+																											<span class="mtk9">;</span>
 																										</span>
 																									</div>
 																									<div style="top:133px;height:19px;line-height:19px;" class="view-line">
@@ -3660,35 +3695,41 @@
 																									</div>
 																									<div style="top:152px;height:19px;line-height:19px;" class="view-line">
 																										<span>
-																											<span class="mtk1">&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;void&nbsp;Save</span>
-																											<span class="mtk1 bracket-highlighting-1">(</span>
-																											<span class="mtk1 bracket-highlighting-1">)</span>
+																											<span class="mtk1"></span>
+																											<span class="mtk8">public</span>
+																											<span class="mtk1"></span>
+																											<span class="mtk8">void</span>
+																											<span class="mtk1">&nbsp;Save</span>
+																											<span class="mtk9 bracket-highlighting-1">(</span>
+																											<span class="mtk9 bracket-highlighting-1">)</span>
 																										</span>
 																									</div>
 																									<div style="top:171px;height:19px;line-height:19px;" class="view-line">
 																										<span>
 																											<span class="mtk1"></span>
-																											<span class="mtk1 bracket-highlighting-1">{</span>
+																											<span class="mtk9 bracket-highlighting-1">{</span>
 																										</span>
 																									</div>
 																									<div style="top:190px;height:19px;line-height:19px;" class="view-line">
 																										<span>
-																											<span class="mtk1">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Console.WriteLine</span>
-																											<span class="mtk1 bracket-highlighting-2">(</span>
+																											<span class="mtk1">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Console</span>
+																											<span class="mtk9">.</span>
+																											<span class="mtk1">WriteLine</span>
+																											<span class="mtk9 bracket-highlighting-2">(</span>
 																											<span class="mtk1">Message</span>
-																											<span class="mtk1 bracket-highlighting-2">)</span>
-																											<span class="mtk1">;</span>
+																											<span class="mtk9 bracket-highlighting-2">)</span>
+																											<span class="mtk9">;</span>
 																										</span>
 																									</div>
 																									<div style="top:209px;height:19px;line-height:19px;" class="view-line">
 																										<span>
 																											<span class="mtk1"></span>
-																											<span class="mtk1 bracket-highlighting-1">}</span>
+																											<span class="mtk9 bracket-highlighting-1">}</span>
 																										</span>
 																									</div>
 																									<div style="top:228px;height:19px;line-height:19px;" class="view-line">
 																										<span>
-																											<span class="mtk1 bracket-highlighting-0">}</span>
+																											<span class="mtk9 bracket-highlighting-0">}</span>
 																										</span>
 																									</div>
 																								</div>
@@ -3706,7 +3747,14 @@
 																							</div>
 																						</div>
 																						<div role="presentation" aria-hidden="true" style="width: 606px;"></div>
-																						<div data-mprt="4" class="overlayWidgets" style="width: 606px;"></div>
+																						<div data-mprt="4" class="overlayWidgets" style="width: 606px;">
+																							<div class="sticky-widget" widgetid="editor.contrib.stickyScrollWidget" style="display: none; width: 592px; position: absolute; right: 50%; top: 0px;">
+																								<div class="sticky-widget-line-numbers" role="none" style="width: 68px;"></div>
+																								<div class="sticky-widget-lines-scrollable" style="--vscode-editorStickyScroll-scrollableWidth: 524px;">
+																									<div class="sticky-widget-lines" role="list" style="left: 0px;"></div>
+																								</div>
+																							</div>
+																						</div>
 																						<div data-mprt="9" class="minimap slider-mouseover" role="presentation" aria-hidden="true" style="position: absolute; left: 0px; width: 0px; height: 267px;">
 																							<div class="minimap-shadow-hidden" style="height: 267px;"></div>
 																							<canvas width="0" height="267" style="position: absolute; left: 0px; width: 0px; height: 267px;"></canvas>
@@ -3790,7 +3838,7 @@
 																		<!--!-->                 
 																		<!--!-->
 																		<div class="group/code-editor relative w-full min-w-0" _bl_330="">
-																			<div class="w-full" data-slot="code-editor" style="position: relative; width: 100%; min-width: 0px; min-height: 180px; height: 172px;" _bl_331="" data-keybinding-context="1" data-mode-id="csharp">
+																			<div class="w-full" data-slot="code-editor" style="position: relative; width: 100%; min-width: 0px; min-height: 180px; height: 172px; --vscode-editorCodeLens-lineHeight: 16px; --vscode-editorCodeLens-fontSize: 12px; --vscode-editorCodeLens-fontFeatureSettings: &quot;liga&quot; off, &quot;calt&quot; off;" _bl_331="" data-keybinding-context="1" data-mode-id="csharp">
 																				<div class="monaco-editor no-user-select  showUnused showDeprecated vs-dark" role="code" data-uri="inmemory://model/1" style="width: 606px; height: 180px;">
 																					<div data-mprt="3" class="overflow-guard" style="width: 606px; height: 180px;">
 																						<div class="native-edit-context" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" tabindex="0" role="textbox" aria-required="false" aria-multiline="true" aria-autocomplete="both" aria-roledescription="editor" aria-label="Code editor" style="tab-size: 33.6094px; text-wrap: nowrap; font-family: Consolas, &quot;Courier New&quot;, monospace; font-weight: normal; font-size: 14px; font-feature-settings: &quot;liga&quot; 0, &quot;calt&quot; 0; font-variation-settings: normal; line-height: 19px; letter-spacing: 0px; top: 0px; left: 68px; height: 19px;"></div>
@@ -3822,16 +3870,29 @@
 																								<div class="view-lines monaco-mouse-cursor-text" role="presentation" aria-hidden="true" data-mprt="8" style="position: absolute; font-family: Consolas, &quot;Courier New&quot;, monospace; font-weight: normal; font-size: 14px; font-feature-settings: &quot;liga&quot; 0, &quot;calt&quot; 0; font-variation-settings: normal; line-height: 19px; letter-spacing: 0px; width: 538px; height: 199px;">
 																									<div style="top:0px;height:19px;line-height:19px;" class="view-line">
 																										<span>
-																											<span class="mtk1">//&nbsp;Edit&nbsp;this&nbsp;code&nbsp;to&nbsp;see&nbsp;the&nbsp;autosave&nbsp;indicator.</span>
+																											<span class="mtk7">//&nbsp;Edit&nbsp;this&nbsp;code&nbsp;to&nbsp;see&nbsp;the&nbsp;autosave&nbsp;indicator.</span>
 																										</span>
 																									</div>
 																									<div style="top:19px;height:19px;line-height:19px;" class="view-line">
 																										<span>
-																											<span class="mtk1">public&nbsp;string&nbsp;Message</span>
-																											<span class="mtk1 bracket-highlighting-0">{</span>
-																											<span class="mtk1">&nbsp;get;&nbsp;set;</span>
-																											<span class="mtk1 bracket-highlighting-0">}</span>
-																											<span class="mtk1">&nbsp;=&nbsp;"Hello,&nbsp;autosave!";</span>
+																											<span class="mtk8">public</span>
+																											<span class="mtk1"></span>
+																											<span class="mtk8">string</span>
+																											<span class="mtk1">&nbsp;Message</span>
+																											<span class="mtk9 bracket-highlighting-0">{</span>
+																											<span class="mtk1"></span>
+																											<span class="mtk8">get</span>
+																											<span class="mtk9">;</span>
+																											<span class="mtk1"></span>
+																											<span class="mtk8">set</span>
+																											<span class="mtk9">;</span>
+																											<span class="mtk1"></span>
+																											<span class="mtk9 bracket-highlighting-0">}</span>
+																											<span class="mtk1"></span>
+																											<span class="mtk9">=</span>
+																											<span class="mtk1"></span>
+																											<span class="mtk5">"Hello,&nbsp;autosave!"</span>
+																											<span class="mtk9">;</span>
 																										</span>
 																									</div>
 																								</div>
@@ -3849,7 +3910,14 @@
 																							</div>
 																						</div>
 																						<div role="presentation" aria-hidden="true" style="width: 606px;"></div>
-																						<div data-mprt="4" class="overlayWidgets" style="width: 606px;"></div>
+																						<div data-mprt="4" class="overlayWidgets" style="width: 606px;">
+																							<div class="sticky-widget" widgetid="editor.contrib.stickyScrollWidget" style="display: none; width: 592px; position: absolute; right: 50%; top: 0px;">
+																								<div class="sticky-widget-line-numbers" role="none" style="width: 68px;"></div>
+																								<div class="sticky-widget-lines-scrollable" style="--vscode-editorStickyScroll-scrollableWidth: 524px;">
+																									<div class="sticky-widget-lines" role="list" style="left: 0px;"></div>
+																								</div>
+																							</div>
+																						</div>
 																						<div data-mprt="9" class="minimap slider-mouseover" role="presentation" aria-hidden="true" style="position: absolute; left: 0px; width: 0px; height: 180px;">
 																							<div class="minimap-shadow-hidden" style="height: 180px;"></div>
 																							<canvas width="0" height="180" style="position: absolute; left: 0px; width: 0px; height: 180px;"></canvas>
@@ -3863,6 +3931,7 @@
 																					<div data-mprt="2" class="overflowingContentWidgets"></div>
 																					<div data-mprt="5" class="overflowingOverlayWidgets"></div>
 																				</div>
+																				<div class="context-view" aria-hidden="true" style="display: none;"></div>
 																			</div>
 																			<!--!-->
 																			<span class="pointer-events-none  grid size-4 shrink-0 place-items-center overflow-hidden  absolute top-3.5 right-3.5 z-10" data-slot="autosave-status" data-state="idle" aria-hidden="true">
@@ -4391,13 +4460,13 @@
 		</div>
 		<script src="_framework/blazor.webassembly.js"></script>
 		<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;b7bb3279d7e34115b0079ebd3001b2f1&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
-		<script src="https://quark.soenneker.com/_content/Soenneker.Blazor.Cloudflare.AiSearch/js/aisearchinterop.min.js" crossorigin="anonymous" type="module" data-soenneker-loaded="true"></script>
 		<div style="display:contents;" _bl_265="">
 			<!--!-->
 			<div data-bradix-dismissable-layer-branch="" style="display:contents;" _bl_280="">
 				<!--!-->
 			</div>
 		</div>
+		<script src="https://quark.soenneker.com/_content/Soenneker.Blazor.Cloudflare.AiSearch/js/aisearchinterop.min.js" crossorigin="anonymous" type="module" data-soenneker-loaded="true"></script>
 		<div class="context-view" aria-hidden="true" style="display: none;"></div>
 		<div class="monaco-aria-container">
 			<div class="monaco-alert" role="alert" aria-atomic="true"></div>
