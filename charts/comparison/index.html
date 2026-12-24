@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme: light; --blazor-load-percentage: 100%; --blazor-load-percentage-text: &quot;100%&quot;;">
+	<head>
+		<meta charset="utf-8">
+		<script>
+        if (location.hostname === "quark.soenneker.com") {
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date());
+            gtag('config', 'G-0X51EEE3QC');
+
+            const googleTag = document.createElement("script");
+            googleTag.async = true;
+            googleTag.src = "https://www.googletagmanager.com/gtag/js?id=G-0X51EEE3QC";
+            document.head.appendChild(googleTag);
+
+            const cloudflareBeacon = document.createElement("script");
+            cloudflareBeacon.defer = true;
+            cloudflareBeacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+            cloudflareBeacon.dataset.cfBeacon = JSON.stringify({ token: "5fedbff71c8249899aa9a9d87287306f" });
+            document.head.appendChild(cloudflareBeacon);
+        }
+    
+		</script>
+		<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0X51EEE3QC"></script>
+		<script defer="" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;5fedbff71c8249899aa9a9d87287306f&quot;}"></script>
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<base href="/">
+		<script>
+        (() => {
+            let preference;
+            try { preference = localStorage.getItem("quark-theme"); } catch { }
+            const dark = preference === "dark" || (preference !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+            document.documentElement.classList.toggle("dark", dark);
+            document.documentElement.style.colorScheme = dark ? "dark" : "light";
+        })();
+    
+		</script>
+		<link rel="icon" type="image/png" href="icon.png">
+		<script type="module">
+        import { initialize } from "./_content/Soenneker.Quark.Suite/js/themeinterop.js";
+        initialize();
+    
+		</script>
+		<script>
+        window.quarkDemo = {
+            scrollPageToTop() {
+                window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+            },
+            scrollElementToTop(element) {
+                if (element && typeof element.scrollTo === "function") {
+                    element.scrollTo({ top: 0, left: 0, behavior: "auto" });
+                }
+            }
+        };
+    
+		</script>
+		<link href="css/quark-tailwind.min.css" rel="stylesheet">
+		<link href="css/app.css" rel="stylesheet">
+		<link href="css/chartgallery.css" rel="stylesheet">
+		
+		<!--!-->
+		<!--!-->
+		<!--!-->
+		<title>Blazor Comparison Chart Examples | Quark Suite</title>
+		<!--!-->
+		<!--!-->
+		<!--!-->
+		<meta name="description" content="Compare independently scaled metrics with animated bars, markers, sorting, and selectable entries in Blazor.">
+		<!--!-->
+		<meta name="robots" content="index, follow, max-image-preview:large">
+		<link rel="canonical" href="https://quark.soenneker.com/charts/comparison">
+		<!--!-->
+		<meta property="og:url" content="https://quark.soenneker.com/charts/comparison">
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Quark Suite">
+		<meta property="og:locale" content="en_US">
+		<meta property="og:title" content="Blazor Comparison Chart Examples | Quark Suite">
+		<!--!-->
+		<meta property="og:description" content="Compare independently scaled metrics with animated bars, markers, sorting, and selectable entries in Blazor.">
+		<!--!-->
+		<meta name="twitter:card" content="summary_large_image">
+		<!--!-->
+		<meta name="twitter:title" content="Blazor Comparison Chart Examples | Quark Suite">
+		<!--!-->
+		<meta name="twitter:description" content="Compare independently scaled metrics with animated bars, markers, sorting, and selectable entries in Blazor.">
+		<meta property="og:image" content="https://quark.soenneker.com/social-card.png">
+		<meta property="og:image:alt" content="Quark Suite — Blazor components powered by shadcn/ui">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta name="twitter:image" content="https://quark.soenneker.com/social-card.png">
+		<meta name="twitter:image:alt" content="Quark Suite — Blazor components powered by shadcn/ui">
+		<script type="application/ld+json"><!--!-->{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://quark.soenneker.com/#website","name":"Quark Suite","url":"https://quark.soenneker.com/","inLanguage":"en"},{"@type":"WebPage","@id":"https://quark.soenneker.com/charts/comparison#webpage","url":"https://quark.soenneker.com/charts/comparison","name":"Blazor Comparison Chart Examples | Quark Suite","description":"Compare independently scaled metrics with animated bars, markers, sorting, and selectable entries in Blazor.","inLanguage":"en","isPartOf":{"@id":"https://quark.soenneker.com/#website"},"about":{"@type":"SoftwareSourceCode","name":"Soenneker.Quark.Suite","programmingLanguage":"C#","codeRepository":"https://github.com/soenneker/soenneker.quark.suite"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Quark Suite","item":"https://quark.soenneker.com/"},{"@type":"ListItem","position":2,"name":"Blazor Comparison Chart Examples","item":"https://quark.soenneker.com/charts/comparison"}]}}]}</script>
+		<link rel="stylesheet" href="https://quark.soenneker.com/_content/Soenneker.Quark.Suite/css/comparisonchart.css" crossorigin="anonymous" media="all" type="text/css" data-soenneker-loaded="true">
+		<link rel="stylesheet" href="https://quark.soenneker.com/css/headersearch.css" crossorigin="anonymous" media="all" type="text/css" data-soenneker-loaded="true">
+		<link rel="stylesheet" href="https://quark.soenneker.com/_content/Soenneker.Quark.Suite/css/sonner.css" crossorigin="anonymous" media="all" type="text/css" data-soenneker-loaded="true">
+	</head>
+	<body>
+		<div id="app">
+			<!--!-->
+			<!--!-->
+			<!--!-->
+			<!--!-->
+			<!--!-->
+			<!--!-->
+			<!--!-->
+			<!--!-->
+			<!--!-->
+			<!--!-->
+			<!--!-->
+			<!--!-->
+			<div class="group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex w-full min-h-svh flex flex-col bg-background text-foreground" style="--sidebar-width: calc(var(--spacing) * 72); --sidebar-width-icon: 3rem; --sidebar-width-mobile: 100vw; --header-height: 4.5rem;" data-slot="sidebar-wrapper">
+				<!--!-->
+				<header class="pointer-events-auto sticky top-0 z-50 w-full bg-background" data-slot="header">
+					<!--!-->
+					<div class="px-6" data-slot="div" _bl_3="">
+						<!--!-->
+						<div class="flex h-(--header-height) min-h-12 items-center **:data-[slot=separator]:h-4! group-has-data-[slot=designer]/layout:fixed:max-w-none 3xl:fixed:container" data-slot="div" _bl_4="">
+							<button type="button" data-slot="sidebar-trigger" data-variant="ghost" data-size="default" aria-label="Toggle Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="quark-sidebar-mobile-2" data-state="closed" class="pointer-events-auto shrink-0 cursor-pointer rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 hover:text-accent-foreground px-4 py-2 has-[&gt;svg]:px-3 extend-touch-target h-8 touch-manipulation items-center justify-start gap-2.5 p-0! hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 active:bg-transparent dark:hover:bg-transparent flex lg:hidden">
+								<!--!-->
+								<div class="flex relative w-4 h-8 items-center justify-center" data-slot="div" _bl_6="">
+									<!--!-->
+									<div class="relative size-4" data-slot="div" _bl_9="">
+										<!--!-->
+										<span class="block left-0 absolute w-4 h-0.5 bg-foreground duration-200 transition-all ease-in-out" style="top: 4px; transform: rotate(0deg);" data-slot="span" _bl_14=""></span>
+										<!--!-->                                 
+										<!--!-->
+										<span class="block left-0 absolute w-4 h-0.5 bg-foreground duration-200 transition-all ease-in-out" style="top: 10px; transform: rotate(0deg);" data-slot="span" _bl_15=""></span>
+									</div>
+									<!--!-->                             
+									<!--!-->
+									<span class="sr-only" data-slot="span" _bl_10="">Toggle Menu</span>
+								</div>
+								<!--!-->
+								<span class="flex text-lg font-medium leading-none h-8 items-center" data-slot="span" _bl_7="">Menu</span>
+							</button>
+							<!--!-->
+							<a data-slot="button" data-variant="ghost" data-size="icon" aria-label="Quark Suite" class="hidden lg:flex hover:text-foreground text-sm font-medium whitespace-nowrap size-8 shrink-0 items-center justify-center disabled:opacity-50 disabled:pointer-events-none select-none border border-transparent focus-visible:border-ring hover:bg-muted dark:hover:bg-muted/50 rounded-lg focus-visible:ring-ring/50 outline-none transition-all group/button bg-clip-padding focus-visible:ring-3 active:not-aria-[haspopup]:translate-y-px aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 aria-expanded:bg-muted aria-expanded:text-foreground" href="https://quark.soenneker.com/">
+								<!--!-->
+								<img src="icon.png" aria-hidden="true" class="size-5 shrink-0 pointer-events-none object-contain" alt="" data-slot="image" loading="eager">
+								<!--!-->                         
+								<!--!-->
+								<span class="sr-only" data-slot="span" _bl_11="">Quark Suite</span>
+							</a>
+							<nav class="hidden items-center gap-0 lg:flex">
+								<!--!-->
+								<!--!-->
+								<a data-slot="button" data-variant="ghost" data-size="sm" data-active="false" data-new="false" class="inline-flex shrink-0 items-center justify-center text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 h-8 gap-1.5 rounded-md has-[&gt;svg]:px-2.5 px-2.5 relative items-center" href="/">Home</a>
+								<!--!-->
+								<a data-slot="button" data-variant="ghost" data-size="sm" data-active="false" data-new="false" class="inline-flex shrink-0 items-center justify-center text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 h-8 gap-1.5 rounded-md has-[&gt;svg]:px-2.5 px-2.5 relative items-center" href="installation">Docs</a>
+								<!--!-->
+								<a data-slot="button" data-variant="ghost" data-size="sm" data-active="false" data-new="false" class="inline-flex shrink-0 items-center justify-center text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 h-8 gap-1.5 rounded-md has-[&gt;svg]:px-2.5 px-2.5 relative items-center" href="components">Components</a>
+								<!--!-->
+								<a data-slot="button" data-variant="ghost" data-size="sm" data-active="true" data-new="false" aria-current="page" class="inline-flex shrink-0 items-center justify-center text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 h-8 gap-1.5 rounded-md has-[&gt;svg]:px-2.5 px-2.5 relative items-center bg-accent text-accent-foreground dark:bg-accent/50" href="charts/area">Charts</a>
+							</nav>
+							<!--!-->
+							<div class="ml-auto flex items-center gap-2 md:flex-1 md:justify-end" data-slot="div" _bl_8="">
+								<!--!-->
+								<div class="demo-header-search w-32 sm:w-52 shrink-0 focus-within:z-60 focus-within:w-auto sm:focus-within:z-auto sm:focus-within:w-52 focus-within:fixed sm:focus-within:static focus-within:inset-x-4 focus-within:top-4">
+									<!--!-->
+									<!--!-->
+									<!--!-->
+									<search-bar-snippet class="block w-full" style="--search-snippet-width: 100%; --search-snippet-max-width: 100%; --search-snippet-min-width: 0; --search-snippet-background: var(--popover); --search-snippet-surface: var(--muted); --search-snippet-text-color: var(--popover-foreground); --search-snippet-text-secondary: var(--muted-foreground); --search-snippet-text-description: var(--muted-foreground); --search-snippet-border-color: var(--border); --search-snippet-hover-background: var(--accent); --search-snippet-primary-color: var(--primary); --search-snippet-primary-hover: var(--primary); --search-snippet-primary-foreground: var(--primary-foreground); --search-snippet-focus-ring: color-mix(in oklab, var(--ring) 35%, transparent); --search-snippet-font-family: var(--font-sans); --search-snippet-font-size-base: 14px; --search-snippet-font-size-sm: 12px; --search-snippet-spacing-sm: 8px; --search-snippet-spacing-md: 12px; --search-snippet-border-radius: 8px; --search-snippet-icon-size: 16px; --search-snippet-icon-margin-left: 0; --search-snippet-shadow: none;" data-slot="cloudflare-ai-search" api-url="https://b0949445-2d03-473b-b099-ee5d52d178dd.search.ai.cloudflare.com/" placeholder="Search" max-results="50" max-render-results="10" debounce-ms="250" show-url="true" _bl_27=""></search-bar-snippet>
+								</div>
+								<!--!-->                      
+								<!--!-->
+								<!--!-->
+								<div role="none" data-orientation="vertical" class="data-[auto-stretch=true]:self-stretch data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px hidden lg:block ml-2 shrink-0 bg-border" data-auto-stretch="true" data-slot="separator"></div>
+								<!--!-->                      
+								<!--!-->
+								<a aria-label="Quark source on GitHub" rel="noreferrer" data-slot="button" data-variant="ghost" data-size="sm" class="inline-flex hover:text-accent-foreground text-sm font-medium whitespace-nowrap px-3 h-8 shrink-0 gap-1.5 items-center justify-center disabled:opacity-50 disabled:pointer-events-none focus-visible:border-ring hover:bg-accent dark:hover:bg-accent/50 rounded-md focus-visible:ring-ring/50 outline-none shadow-none transition-all focus-visible:ring-[3px] aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 has-[&gt;svg]:px-2.5" href="https://github.com/soenneker/soenneker.quark.suite" target="_blank">
+									<!--!-->
+									<svg viewBox="0 0 438.549 438.549">
+										<path fill="currentColor" d="M409.132 114.573c-19.608-33.596-46.205-60.194-79.798-79.8-33.598-19.607-70.277-29.408-110.063-29.408-39.781 0-76.472 9.804-110.063 29.408-33.596 19.605-60.192 46.204-79.8 79.8C9.803 148.168 0 184.854 0 224.63c0 47.78 13.94 90.745 41.827 128.906 27.884 38.164 63.906 64.572 108.063 79.227 5.14.954 8.945.283 11.419-1.996 2.475-2.282 3.711-5.14 3.711-8.562 0-.571-.049-5.708-.144-15.417a2549.81 2549.81 0 01-.144-25.406l-6.567 1.136c-4.187.767-9.469 1.092-15.846 1-6.374-.089-12.991-.757-19.842-1.999-6.854-1.231-13.229-4.086-19.13-8.559-5.898-4.473-10.085-10.328-12.56-17.556l-2.855-6.57c-1.903-4.374-4.899-9.233-8.992-14.559-4.093-5.331-8.232-8.945-12.419-10.848l-1.999-1.431c-1.332-.951-2.568-2.098-3.711-3.429-1.142-1.331-1.997-2.663-2.568-3.997-.572-1.335-.098-2.43 1.427-3.289 1.525-.859 4.281-1.276 8.28-1.276l5.708.853c3.807.763 8.516 3.042 14.133 6.851 5.614 3.806 10.229 8.754 13.846 14.842 4.38 7.806 9.657 13.754 15.846 17.847 6.184 4.093 12.419 6.136 18.699 6.136 6.28 0 11.704-.476 16.274-1.423 4.565-.952 8.848-2.383 12.847-4.285 1.713-12.758 6.377-22.559 13.988-29.41-10.848-1.14-20.601-2.857-29.264-5.14-8.658-2.286-17.605-5.996-26.835-11.14-9.235-5.137-16.896-11.516-22.985-19.126-6.09-7.614-11.088-17.61-14.987-29.979-3.901-12.374-5.852-26.648-5.852-42.826 0-23.035 7.52-42.637 22.557-58.817-7.044-17.318-6.379-36.732 1.997-58.24 5.52-1.715 13.706-.428 24.554 3.853 10.85 4.283 18.794 7.952 23.84 10.994 5.046 3.041 9.089 5.618 12.135 7.708 17.705-4.947 35.976-7.421 54.818-7.421s37.117 2.474 54.823 7.421l10.849-6.849c7.419-4.57 16.18-8.758 26.262-12.565 10.088-3.805 17.802-4.853 23.134-3.138 8.562 21.509 9.325 40.922 2.279 58.24 15.036 16.18 22.559 35.787 22.559 58.817 0 16.178-1.958 30.497-5.853 42.966-3.9 12.471-8.941 22.457-15.125 29.979-6.191 7.521-13.901 13.85-23.131 18.986-9.232 5.14-18.182 8.85-26.84 11.136-8.662 2.286-18.415 4.004-29.263 5.146 9.894 8.562 14.842 22.077 14.842 40.539v60.237c0 3.422 1.19 6.279 3.572 8.562 2.379 2.279 6.136 2.95 11.276 1.995 44.163-14.653 80.185-41.062 108.068-79.226 27.88-38.161 41.825-81.126 41.825-128.906-.01-39.771-9.818-76.454-29.414-110.049z"></path>
+									</svg>
+								</a>
+								<!--!-->                      
+								<!--!-->
+								<!--!-->
+								<div role="none" data-orientation="vertical" class="data-[auto-stretch=true]:self-stretch data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px hidden lg:flex shrink-0 bg-border" data-auto-stretch="true" data-slot="separator"></div>
+								<!--!-->                      
+								<!--!-->
+								<button title="Toggle viewport" data-slot="button" aria-pressed="true" class="group/button bg-clip-padding focus-visible:ring-3 active:not-aria-[haspopup]:translate-y-px focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 border-transparent hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-8 rounded-lg inline-flex hover:text-accent-foreground text-sm font-medium whitespace-nowrap size-8 shrink-0 gap-2 items-center justify-center disabled:opacity-50 disabled:pointer-events-none select-none cursor-pointer disabled:cursor-not-allowed border focus-visible:border-ring hover:bg-accent dark:hover:bg-accent/50 rounded-md focus-visible:ring-ring/50 outline-none transition-all focus-visible:ring-[3px] aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4" data-variant="ghost" type="button" _bl_12="">
+									<!--!-->
+									<span class="sr-only" data-slot="span" _bl_16="">Toggle viewport</span>
+									<!--!-->                         
+									<!--!-->
+									<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="inline-block align-middle size-4 shrink-0" focusable="false" data-slot="icon">
+										<!--!-->
+										<path d="M2 3v18" xmlns="http://www.w3.org/2000/svg"></path>
+										<rect width="12" height="18" x="6" y="3" rx="2" xmlns="http://www.w3.org/2000/svg"></rect>
+										<path d="M22 3v18" xmlns="http://www.w3.org/2000/svg"></path>
+									</svg>
+								</button>
+								<!--!-->                      
+								<!--!-->
+								<!--!-->
+								<div role="none" data-orientation="vertical" class="data-[auto-stretch=true]:self-stretch data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px hidden lg:flex shrink-0 bg-border" data-auto-stretch="true" data-slot="separator"></div>
+								<!--!-->                      
+								<!--!-->
+								<!--!-->
+								<!--!-->
+								<!--!-->
+								<!--!-->
+								<!--!-->
+								<!--!-->
+								<!--!-->
+								<!--!-->
+								<!--!-->
+								<button data-theme="system" aria-label="Toggle theme" class="group/button bg-clip-padding focus-visible:ring-3 active:not-aria-[haspopup]:translate-y-px focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 border-transparent hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-8 rounded-lg inline-flex text-sm font-medium whitespace-nowrap relative size-8 overflow-hidden shrink-0 items-center justify-center disabled:opacity-50 disabled:pointer-events-none select-none cursor-pointer disabled:cursor-not-allowed border outline-hidden transition-all group/toggle extend-touch-target" data-slot="button" data-variant="ghost" data-state="closed" type="button" _bl_42="">
+									<!--!-->
+									<!--!-->
+									<!--!-->
+									<span aria-hidden="true" class="grid relative size-4.5 overflow-hidden place-items-center" data-slot="span" _bl_59="">
+										<!--!-->
+										<span class="absolute inset-0 grid place-items-center transition-all duration-300 ease-out -rotate-90 scale-0 opacity-0" data-slot="span" _bl_67="">
+											<!--!-->
+											<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-middle size-4.5 shrink-0" focusable="false" aria-hidden="true" data-slot="icon">
+												<!--!-->
+												<circle cx="12" cy="12" r="4" xmlns="http://www.w3.org/2000/svg"></circle>
+												<path d="M12 2v2" xmlns="http://www.w3.org/2000/svg"></path>
+												<path d="M12 20v2" xmlns="http://www.w3.org/2000/svg"></path>
+												<path d="m4.93 4.93 1.41 1.41" xmlns="http://www.w3.org/2000/svg"></path>
+												<path d="m17.66 17.66 1.41 1.41" xmlns="http://www.w3.org/2000/svg"></path>
+												<path d="M2 12h2" xmlns="http://www.w3.org/2000/svg"></path>
+												<path d="M20 12h2" xmlns="http://www.w3.org/2000/svg"></path>
+												<path d="m6.34 17.66-1.41 1.41" xmlns="http://www.w3.org/2000/svg"></path>
+												<path d="m19.07 4.93-1.41 1.41" xmlns="http://www.w3.org/2000/svg"></path>
+											</svg>
+										</span>
+										<!--!-->                 
+										<!--!-->
+										<span class="absolute inset-0 grid place-items-center transition-all duration-300 ease-out rotate-0 scale-100 opacity-100" data-slot="span" _bl_68="">
+											<!--!-->
+											<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-middle size-4.5 shrink-0" focusable="false" aria-hidden="true" data-slot="icon">
+												<!--!-->
+												<rect width="20" height="14" x="2" y="3" rx="2" xmlns="http://www.w3.org/2000/svg"></rect>
+												<line x1="8" x2="16" y1="21" y2="21" xmlns="http://www.w3.org/2000/svg"></line>
+												<line x1="12" x2="12" y1="17" y2="21" xmlns="http://www.w3.org/2000/svg"></line>
+											</svg>
+										</span>
+										<!--!-->                 
+										<!--!-->
+										<span class="absolute inset-0 grid place-items-center transition-all duration-300 ease-out rotate-90 scale-0 opacity-0" data-slot="span" _bl_69="">
+											<!--!-->
+											<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-middle size-4.5 shrink-0" focusable="false" aria-hidden="true" data-slot="icon">
+												<!--!-->
+												<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" xmlns="http://www.w3.org/2000/svg"></path>
+											</svg>
+										</span>
+									</span>
+									<!--!-->             
+									<!--!-->
+									<span class="sr-only" data-slot="span" _bl_60="">Toggle theme</span>
+								</button>
+								<!--!-->     
+								<!--!-->
+								<!--!-->
+								<!--!-->
+								<!--!-->
+							</div>
+						</div>
+					</div>
+				</header>
+				<!--!-->
+				<div class="px-2 grow" data-slot="div" _bl_2="">
+					<!--!-->
+					<!--!-->                  
+					<!--!-->
+					<main class="mx-auto w-full min-w-0 grow" data-slot="main">
+						<!--!-->
+						<!--!-->
+						<!--!-->
+						<!--!-->
+						<!--!-->
+						<!--!-->
+						<!--!--> 
+						<!--!-->
+						<!--!-->
+						<!--!-->
+						<div class="chart-gallery-scope">
+							<!--!-->
+							<div class="chart-gallery" data-slot="div" _bl_13="">
+								<!--!-->
+								<div role="navigation" aria-label="Chart types" class="chart-gallery-sidebar" data-slot="div" _bl_17="">
+									<!--!-->
+									<div class="chart-gallery-group" data-slot="div" _bl_19="">
+										<!--!-->
+										<strong data-slot="strong">Trends</strong>
+										<!--!-->
+										<a href="charts/area" data-slot="anchor">Area</a>
+										<!--!-->
+										<a href="charts/bar" data-slot="anchor">Bar</a>
+										<!--!-->
+										<a href="charts/line" data-slot="anchor">Line</a>
+										<!--!-->
+										<a href="charts/rangearea" data-slot="anchor">Range area</a>
+										<!--!-->
+										<a href="charts/candlestick" data-slot="anchor">Candlestick</a>
+									</div>
+									<!--!-->
+									<div class="chart-gallery-group" data-slot="div" _bl_20="">
+										<!--!-->
+										<strong data-slot="strong">Distributions</strong>
+										<!--!-->
+										<a href="charts/histogram" data-slot="anchor">Histogram</a>
+										<!--!-->
+										<a href="charts/ecdf" data-slot="anchor">ECDF</a>
+										<!--!-->
+										<a href="charts/boxplot" data-slot="anchor">Box plot</a>
+										<!--!-->
+										<a href="charts/violin" data-slot="anchor">Violin</a>
+									</div>
+									<!--!-->
+									<div class="chart-gallery-group" data-slot="div" _bl_21="">
+										<!--!-->
+										<strong data-slot="strong">Relationships</strong>
+										<!--!-->
+										<a href="charts/scatter" data-slot="anchor">Scatter</a>
+										<!--!-->
+										<a href="charts/bubble" data-slot="anchor">Bubble</a>
+										<!--!-->
+										<a href="charts/heatmap" data-slot="anchor">Heatmap</a>
+										<!--!-->
+										<a href="charts/contour" data-slot="anchor">Contour</a>
+										<!--!-->
+										<a href="charts/parallelcoordinates" data-slot="anchor">Parallel coordinates</a>
+									</div>
+									<!--!-->
+									<div class="chart-gallery-group" data-slot="div" _bl_22="">
+										<!--!-->
+										<strong data-slot="strong">Comparisons</strong>
+										<!--!-->
+										<a aria-current="page" href="charts/comparison" data-slot="anchor">Comparison</a>
+										<!--!-->
+										<a href="charts/radar" data-slot="anchor">Radar</a>
+										<!--!-->
+										<a href="charts/rangebar" data-slot="anchor">Range bar</a>
+										<!--!-->
+										<a href="charts/tornado" data-slot="anchor">Tornado</a>
+										<!--!-->
+										<a href="charts/waterfall" data-slot="anchor">Waterfall</a>
+									</div>
+									<!--!-->
+									<div class="chart-gallery-group" data-slot="div" _bl_23="">
+										<!--!-->
+										<strong data-slot="strong">Composition</strong>
+										<!--!-->
+										<a href="charts/pie" data-slot="anchor">Pie</a>
+										<!--!-->
+										<a href="charts/radial" data-slot="anchor">Radial</a>
+										<!--!-->
+										<a href="charts/treemap" data-slot="anchor">Treemap</a>
+										<!--!-->
+										<a href="charts/sankey" data-slot="anchor">Sankey</a>
+										<!--!-->
+										<a href="charts/funnel" data-slot="anchor">Funnel</a>
+									</div>
+									<!--!-->
+									<div class="chart-gallery-group" data-slot="div" _bl_24="">
+										<!--!-->
+										<strong data-slot="strong">Interaction</strong>
+										<!--!-->
+										<a href="charts/linked" data-slot="anchor">Linked charts</a>
+									</div>
+								</div>
+								<!--!-->     
+								<!--!-->
+								<div class="chart-gallery-main" data-slot="div" _bl_18="">
+									<!--!-->
+									<div class="chart-gallery-picker" data-slot="div" _bl_25="">
+										<!--!-->
+										<!--!-->
+										<div data-size="default" class="relative w-fit group/native-select has-[select:disabled]:opacity-50" data-slot="native-select-wrapper" _bl_28="">
+											<select aria-label="Chart type" class="appearance-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground focus-visible:ring-3 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)] data-[size=sm]:py-0.5 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 text-sm py-1 pr-8 pl-2.5 w-full min-w-0 h-8 disabled:pointer-events-none select-none disabled:cursor-not-allowed border border-input focus-visible:border-ring bg-transparent rounded-lg focus-visible:ring-ring/50 outline-hidden transition-colors scheme-light dark:scheme-dark" data-size="default" data-slot="native-select">
+												<!--!-->
+												<option value="Area" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Area</option>
+												<!--!-->
+												<option value="Bar" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Bar</option>
+												<!--!-->
+												<option value="Line" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Line</option>
+												<!--!-->
+												<option value="RangeArea" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Range area</option>
+												<!--!-->
+												<option value="Candlestick" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Candlestick</option>
+												<!--!-->
+												<option value="Histogram" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Histogram</option>
+												<!--!-->
+												<option value="Ecdf" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">ECDF</option>
+												<!--!-->
+												<option value="BoxPlot" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Box plot</option>
+												<!--!-->
+												<option value="Violin" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Violin</option>
+												<!--!-->
+												<option value="Scatter" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Scatter</option>
+												<!--!-->
+												<option value="Bubble" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Bubble</option>
+												<!--!-->
+												<option value="Heatmap" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Heatmap</option>
+												<!--!-->
+												<option value="Contour" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Contour</option>
+												<!--!-->
+												<option value="ParallelCoordinates" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Parallel coordinates</option>
+												<!--!-->
+												<option value="Comparison" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Comparison</option>
+												<!--!-->
+												<option value="Radar" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Radar</option>
+												<!--!-->
+												<option value="RangeBar" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Range bar</option>
+												<!--!-->
+												<option value="Tornado" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Tornado</option>
+												<!--!-->
+												<option value="Waterfall" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Waterfall</option>
+												<!--!-->
+												<option value="Pie" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Pie</option>
+												<!--!-->
+												<option value="Radial" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Radial</option>
+												<!--!-->
+												<option value="Treemap" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Treemap</option>
+												<!--!-->
+												<option value="Sankey" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Sankey</option>
+												<!--!-->
+												<option value="Funnel" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Funnel</option>
+												<!--!-->
+												<option value="Linked" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Linked charts</option>
+											</select>
+											<!--!-->     
+											<!--!-->
+											<!--!-->     
+											<!--!-->
+											<svg aria-hidden="true" data-slot="native-select-icon" class="text-muted-foreground absolute size-4 pointer-events-none select-none top-1/2 right-2.5 -translate-y-1/2 stroke-2 fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+												<!--!-->
+												<path d="m6 9 6 6 6-6"></path>
+											</svg>
+										</div>
+									</div>
+									<!--!-->         
+									<!--!-->
+									<section class="chart-gallery-hero" data-slot="section">
+										<!--!-->
+										<h1 class="text-4xl font-extrabold tracking-tight scroll-m-20 text-balance" data-slot="h1">Comparison</h1>
+										<!--!-->             
+										<!--!-->
+										<a href="components/charts" data-slot="anchor">
+											<!--!-->Chart documentation ↗</a>
+									</section>
+									<!--!-->         
+									<!--!-->
+									<div data-slot="div" _bl_26="">
+										<!--!-->
+										<section id="chart-examples" aria-labelledby="chart-heading" class="chart-gallery-examples" data-slot="section">
+											<!--!-->
+											<div class="chart-gallery-toolbar" data-slot="div" _bl_29="">
+												<!--!-->
+												<h2 id="chart-heading" class="text-3xl font-semibold tracking-tight scroll-m-20 border-b pb-2 transition-colors first:mt-0" data-slot="h2">
+													<!--!-->
+													<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="inline-block align-middle size-4 shrink-0" focusable="false" data-slot="icon">
+														<!--!-->
+														<path d="M3 3v16a2 2 0 0 0 2 2h16" xmlns="http://www.w3.org/2000/svg"></path>
+														<path d="M7 11.207a.5.5 0 0 1 .146-.353l2-2a.5.5 0 0 1 .708 0l3.292 3.292a.5.5 0 0 0 .708 0l4.292-4.292a.5.5 0 0 1 .854.353V16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z" xmlns="http://www.w3.org/2000/svg"></path>
+													</svg>Comparison Chart</h2>
+												<!--!-->                     
+												<!--!-->
+												<div class="chart-gallery-code-actions" data-slot="div" _bl_31="">
+													<!--!-->
+													<button aria-label="Copy chart code" class="group/button bg-clip-padding focus-visible:ring-3 active:not-aria-[haspopup]:translate-y-px focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 h-8 gap-1.5 rounded-lg px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 inline-flex text-sm font-medium whitespace-nowrap shrink-0 items-center justify-center disabled:opacity-50 disabled:pointer-events-none select-none cursor-pointer disabled:cursor-not-allowed border outline-hidden transition-all" data-variant="outline" type="button" data-slot="button" _bl_33="">
+														<!--!-->
+														<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="inline-block align-middle size-4 shrink-0" focusable="false" data-slot="icon">
+															<!--!-->
+															<rect width="14" height="14" x="8" y="8" rx="2" ry="2" xmlns="http://www.w3.org/2000/svg"></rect>
+															<path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" xmlns="http://www.w3.org/2000/svg"></path>
+														</svg>
+													</button>
+													<!--!-->
+													<button class="group/button bg-clip-padding focus-visible:ring-3 active:not-aria-[haspopup]:translate-y-px focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 h-8 gap-1.5 rounded-lg px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 inline-flex text-sm font-medium whitespace-nowrap shrink-0 items-center justify-center disabled:opacity-50 disabled:pointer-events-none select-none cursor-pointer disabled:cursor-not-allowed border outline-hidden transition-all" data-variant="outline" type="button" data-slot="button" _bl_34="">View Code</button>
+												</div>
+											</div>
+											<!--!-->
+											<!--!-->
+											<div class="w-full space-y-8" data-slot="div" _bl_32="">
+												<!--!-->
+												<div class="w-full" data-slot="div" _bl_35="">
+													<!--!-->
+													<h2 class="text-3xl font-semibold tracking-tight scroll-m-20 border-b pb-2 transition-colors first:mt-0 text-center" data-slot="h2">Backup size by workspace</h2>
+													<!--!-->         
+													<!--!-->
+													<!--!-->
+													<link rel="stylesheet" href="_content/Soenneker.Quark.Suite/css/chartanimation.css">
+													<figure class="m-0" aria-label="Illustrative backup sizes · logarithmic scale (GB)">
+														<figcaption class="font-mono text-xs">Illustrative backup sizes · logarithmic scale (GB)</figcaption>
+														<!--!-->
+														<div class="flex flex-wrap justify-end gap-2">
+															<span class="inline-flex items-center gap-2 border border-current/20 px-2 py-1">
+																<i class="size-3" style="background:currentColor"></i>Full backup</span>
+															<span class="inline-flex items-center gap-2 border border-current/20 px-2 py-1">
+																<i class="size-3" style="background:#3999bd"></i>Incremental backup</span>
+														</div>
+														<!--!-->
+														<div class="overflow-x-auto" tabindex="0" aria-label="Illustrative backup sizes · logarithmic scale (GB)">
+															<div class="pt-16 pb-14 pl-20" style="min-width:41rem">
+																<div class="relative flex h-80 border-b border-current">
+																	<div class="absolute inset-x-0 border-t border-current/15" style="bottom:0%">
+																		<span class="absolute right-full -translate-y-1/2 pr-2 font-mono text-xs">0.1 GB</span>
+																	</div>
+																	<div class="absolute inset-x-0 border-t border-current/15" style="bottom:25%">
+																		<span class="absolute right-full -translate-y-1/2 pr-2 font-mono text-xs">1 GB</span>
+																	</div>
+																	<div class="absolute inset-x-0 border-t border-current/15" style="bottom:50%">
+																		<span class="absolute right-full -translate-y-1/2 pr-2 font-mono text-xs">10 GB</span>
+																	</div>
+																	<div class="absolute inset-x-0 border-t border-current/15" style="bottom:75%">
+																		<span class="absolute right-full -translate-y-1/2 pr-2 font-mono text-xs">100 GB</span>
+																	</div>
+																	<div class="absolute inset-x-0 border-t border-current/15" style="bottom:100%">
+																		<span class="absolute right-full -translate-y-1/2 pr-2 font-mono text-xs">1000 GB</span>
+																	</div>
+																	<div class="relative flex min-w-0 flex-1 justify-center gap-1 px-2">
+																		<strong class="absolute inset-x-0 bottom-[calc(100%+1.4rem)] text-center font-mono text-xs font-bold">95% smaller</strong>
+																		<div class="relative max-w-16 flex-1">
+																			<div class="absolute bottom-0 w-full" data-chart-motion="log-bar" style="height:67.031%;background:currentColor" title="Design studio · Full backup: 48 GB">
+																				<b class="absolute bottom-full left-1/2 -translate-x-1/2 whitespace-nowrap pb-1 font-mono text-xs font-bold">48 GB</b>
+																			</div>
+																		</div>
+																		<div class="relative max-w-16 flex-1">
+																			<div class="absolute bottom-0 w-full" data-chart-motion="log-bar" style="height:34.5053%;background:#3999bd" title="Design studio · Incremental backup: 2.4 GB">
+																				<b class="absolute bottom-full left-1/2 -translate-x-1/2 whitespace-nowrap pb-1 font-mono text-xs font-bold">2.4 GB</b>
+																			</div>
+																		</div>
+																		<div class="absolute inset-x-0 top-full pt-2 text-center">Design studio<small class="block font-mono text-xs">Project files</small>
+																		</div>
+																	</div>
+																	<div class="relative flex min-w-0 flex-1 justify-center gap-1 px-2">
+																		<strong class="absolute inset-x-0 bottom-[calc(100%+1.4rem)] text-center font-mono text-xs font-bold">99% smaller</strong>
+																		<div class="relative max-w-16 flex-1">
+																			<div class="absolute bottom-0 w-full" data-chart-motion="log-bar" style="height:62.6287%;background:currentColor" title="Field office · Full backup: 32 GB">
+																				<b class="absolute bottom-full left-1/2 -translate-x-1/2 whitespace-nowrap pb-1 font-mono text-xs font-bold">32 GB</b>
+																			</div>
+																		</div>
+																		<div class="relative max-w-16 flex-1">
+																			<div class="absolute bottom-0 w-full" data-chart-motion="log-bar" style="height:12.6287%;background:#3999bd" title="Field office · Incremental backup: 0.32 GB">
+																				<b class="absolute bottom-full left-1/2 -translate-x-1/2 whitespace-nowrap pb-1 font-mono text-xs font-bold">0.32 GB</b>
+																			</div>
+																		</div>
+																		<div class="absolute inset-x-0 top-full pt-2 text-center">Field office<small class="block font-mono text-xs">Survey records</small>
+																		</div>
+																	</div>
+																	<div class="relative flex min-w-0 flex-1 justify-center gap-1 px-2">
+																		<strong class="absolute inset-x-0 bottom-[calc(100%+1.4rem)] text-center font-mono text-xs font-bold">90% smaller</strong>
+																		<div class="relative max-w-16 flex-1">
+																			<div class="absolute bottom-0 w-full" data-chart-motion="log-bar" style="height:95.1545%;background:currentColor" title="Media archive · Full backup: 640 GB">
+																				<b class="absolute bottom-full left-1/2 -translate-x-1/2 whitespace-nowrap pb-1 font-mono text-xs font-bold">640 GB</b>
+																			</div>
+																		</div>
+																		<div class="relative max-w-16 flex-1">
+																			<div class="absolute bottom-0 w-full" data-chart-motion="log-bar" style="height:70.1545%;background:#3999bd" title="Media archive · Incremental backup: 64 GB">
+																				<b class="absolute bottom-full left-1/2 -translate-x-1/2 whitespace-nowrap pb-1 font-mono text-xs font-bold">64 GB</b>
+																			</div>
+																		</div>
+																		<div class="absolute inset-x-0 top-full pt-2 text-center">Media archive<small class="block font-mono text-xs">Video footage</small>
+																		</div>
+																	</div>
+																</div>
+															</div>
+														</div>
+													</figure>
+												</div>
+												<!--!-->     
+												<!--!-->
+												<!--!-->
+												<div class="w-full space-y-4" data-slot="div" _bl_36="">
+													<!--!-->
+													<div class="space-y-2" data-slot="div" _bl_38=""></div>
+													<!--!-->      
+													<!--!-->
+													<div class="flex mt-4 mb-12 relative overflow-hidden flex-col border-0 rounded-xl group [&amp;_[data-slot=header]]:relative [&amp;_[data-slot=header]]:top-auto" data-slot="component-preview" _bl_39="">
+														<!--!-->
+														<div dir="ltr" data-slot="preview" _bl_44="">
+															<!--!-->
+															<div data-align="center" data-chromeless="true" class="preview relative flex min-h-72 w-full justify-center p-2 data-[align=center]:items-center data-[align=end]:items-end data-[align=start]:items-start data-[chromeless=true]:min-h-0 data-[chromeless=true]:p-0" data-slot="div" _bl_49="">
+																<!--!-->
+																<div class="demo-section-preview-inner mx-auto flex w-full max-w-full flex-col items-center justify-center [&amp;_img]:mx-auto [&amp;_img]:block [&amp;_img]:max-h-72 [&amp;_img]:max-w-full" data-slot="div" _bl_53="">
+																	<!--!-->
+																	<div class="py-6 w-full min-w-0" data-slot="div" _bl_61="">
+																		<!--!-->
+																		<h2 class="scroll-m-20 border-b pb-2 transition-colors first:mt-0 text-center text-3xl font-normal tracking-tight mb-8" style="border-bottom:0" data-slot="h2">Delivery performance, route by route</h2>
+																		<!--!-->             
+																		<!--!-->
+																		<div aria-label="On-time delivery, transit time, and satisfaction by route">
+																			<div class="comparison" data-mirrored="true" data-single="false" data-animated="true" style="--comparison-columns:minmax(0, 1fr) minmax(130px, .65fr) minmax(0, 1fr) minmax(100px, .42fr)">
+																				<!--!-->
+																				<div class="flex mb-5 flex-wrap gap-[16px_24px] items-center justify-between" data-slot="div" _bl_89="">
+																					<!--!-->
+																					<div role="group" aria-label="Emphasize entries" class="flex flex-wrap gap-[6px_16px] comparison-legend" data-slot="div" _bl_96="">
+																						<button type="button" aria-pressed="false">
+																							<span class="comparison-swatch" data-group="highlight" aria-hidden="true"></span>City express</button>
+																						<button type="button" aria-pressed="false">
+																							<span class="comparison-swatch" data-group="reference" aria-hidden="true"></span>National standard (reference)</button>
+																						<button type="button" aria-pressed="false">
+																							<span class="comparison-swatch" data-group="other" aria-hidden="true"></span>Other entries</button>
+																					</div>
+																					<!--!-->
+																					<div role="group" aria-label="Sort rows" class="flex flex-wrap gap-1 items-center comparison-sort" data-slot="div" _bl_97="">
+																						<!--!-->
+																						<span>Sort by</span>
+																						<button type="button" aria-pressed="false">On time</button>
+																						<button type="button" aria-pressed="false">Transit time</button>
+																						<button type="button" aria-pressed="false">Satisfaction</button>
+																					</div>
+																				</div>
+																				<!--!-->
+																				<table class="comparison-chart" aria-label="On-time delivery, transit time, and satisfaction by route">
+																					<thead>
+																						<tr>
+																							<th scope="col" aria-sort="none" class="comparison-heading" data-mirrored="true" data-marker="false">On time
+																								<!--!-->
+																								<small>Delivered within promised window</small>
+																							</th>
+																							<th scope="col" class="comparison-name">Route</th>
+																							<th scope="col" aria-sort="none" class="comparison-heading" data-mirrored="false" data-marker="false">Transit time
+																								<!--!-->
+																								<small>Lower is better · median hours</small>
+																							</th>
+																							<th scope="col" aria-sort="none" class="comparison-heading" data-mirrored="false" data-marker="true">Satisfaction
+																								<!--!-->
+																								<small>Customer score out of 5</small>
+																							</th>
+																						</tr>
+																					</thead>
+																					<!--!-->
+																					<tbody>
+																						<tr style="--comparison-order:0" data-highlighted="true" data-reference="false" data-dimmed="false" data-selected="false" _bl_70="" data-scroll-reveal-state="visible">
+																							<td class="comparison-cell" data-mirrored="true" data-marker="false" data-label="On time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:98.4%;--comparison-upper:98.4%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:5ch;--upper-width:0ch">
+																										<span class="comparison-number">98.4%</span>
+																									</span>
+																								</div>
+																							</td>
+																							<th scope="row" class="comparison-name">
+																								<button type="button" aria-describedby="comparison-c967335d050247a1947ced7aa6ac7694-0" aria-pressed="false">City express<small>Same-day service</small>
+																								</button>
+																								<!--!-->
+																								<span class="comparison-tooltip" id="comparison-c967335d050247a1947ced7aa6ac7694-0" role="tooltip">
+																									<strong>City express</strong>
+																									<span>
+																										<span>On time</span>
+																										<b>98.4%</b>
+																									</span>
+																									<span>
+																										<span>Transit time</span>
+																										<b>3 h</b>
+																									</span>
+																									<span>
+																										<span>Satisfaction</span>
+																										<b>4.9</b>
+																									</span>
+																								</span>
+																							</th>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="false" data-label="Transit time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:3.125%;--comparison-upper:5.2083%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<!--!-->
+																									<span class="comparison-range" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:6ch">
+																										<span class="comparison-number">3 h<span class="comparison-upper">
+																												/ 5 h</span>
+																										</span>
+																									</span>
+																								</div>
+																							</td>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="true" data-label="Satisfaction">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:95%;--comparison-upper:95%;">
+																									<!--!-->
+																									<span class="comparison-stem" aria-hidden="true"></span>
+																									<span class="comparison-marker" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:0ch">
+																										<span class="comparison-number">4.9</span>
+																									</span>
+																								</div>
+																							</td>
+																						</tr>
+																						<tr style="--comparison-order:1" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_71="" data-scroll-reveal-state="hidden">
+																							<td class="comparison-cell" data-mirrored="true" data-marker="false" data-label="On time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:96.2%;--comparison-upper:96.2%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:5ch;--upper-width:0ch">
+																										<span class="comparison-number">96.2%</span>
+																									</span>
+																								</div>
+																							</td>
+																							<th scope="row" class="comparison-name">
+																								<button type="button" aria-describedby="comparison-c967335d050247a1947ced7aa6ac7694-1" aria-pressed="false">Metro loop<small>Urban neighborhoods</small>
+																								</button>
+																								<!--!-->
+																								<span class="comparison-tooltip" id="comparison-c967335d050247a1947ced7aa6ac7694-1" role="tooltip">
+																									<strong>Metro loop</strong>
+																									<span>
+																										<span>On time</span>
+																										<b>96.2%</b>
+																									</span>
+																									<span>
+																										<span>Transit time</span>
+																										<b>8 h</b>
+																									</span>
+																									<span>
+																										<span>Satisfaction</span>
+																										<b>4.7</b>
+																									</span>
+																								</span>
+																							</th>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="false" data-label="Transit time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:8.3333%;--comparison-upper:12.5%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<!--!-->
+																									<span class="comparison-range" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:7ch">
+																										<span class="comparison-number">8 h<span class="comparison-upper">
+																												/ 12 h</span>
+																										</span>
+																									</span>
+																								</div>
+																							</td>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="true" data-label="Satisfaction">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:85%;--comparison-upper:85%;">
+																									<!--!-->
+																									<span class="comparison-stem" aria-hidden="true"></span>
+																									<span class="comparison-marker" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:0ch">
+																										<span class="comparison-number">4.7</span>
+																									</span>
+																								</div>
+																							</td>
+																						</tr>
+																						<tr style="--comparison-order:2" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_72="" data-scroll-reveal-state="hidden">
+																							<td class="comparison-cell" data-mirrored="true" data-marker="false" data-label="On time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:94.8%;--comparison-upper:94.8%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:5ch;--upper-width:0ch">
+																										<span class="comparison-number">94.8%</span>
+																									</span>
+																								</div>
+																							</td>
+																							<th scope="row" class="comparison-name">
+																								<button type="button" aria-describedby="comparison-c967335d050247a1947ced7aa6ac7694-2" aria-pressed="false">Coastal run<small>Seaside communities</small>
+																								</button>
+																								<!--!-->
+																								<span class="comparison-tooltip" id="comparison-c967335d050247a1947ced7aa6ac7694-2" role="tooltip">
+																									<strong>Coastal run</strong>
+																									<span>
+																										<span>On time</span>
+																										<b>94.8%</b>
+																									</span>
+																									<span>
+																										<span>Transit time</span>
+																										<b>18 h</b>
+																									</span>
+																									<span>
+																										<span>Satisfaction</span>
+																										<b>4.6</b>
+																									</span>
+																								</span>
+																							</th>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="false" data-label="Transit time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:18.75%;--comparison-upper:27.0833%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<!--!-->
+																									<span class="comparison-range" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:4ch;--upper-width:7ch">
+																										<span class="comparison-number">18 h<span class="comparison-upper">
+																												/ 26 h</span>
+																										</span>
+																									</span>
+																								</div>
+																							</td>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="true" data-label="Satisfaction">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:80%;--comparison-upper:80%;">
+																									<!--!-->
+																									<span class="comparison-stem" aria-hidden="true"></span>
+																									<span class="comparison-marker" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:0ch">
+																										<span class="comparison-number">4.6</span>
+																									</span>
+																								</div>
+																							</td>
+																						</tr>
+																						<tr style="--comparison-order:3" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_73="" data-scroll-reveal-state="hidden">
+																							<td class="comparison-cell" data-mirrored="true" data-marker="false" data-label="On time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:93.1%;--comparison-upper:93.1%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:5ch;--upper-width:0ch">
+																										<span class="comparison-number">93.1%</span>
+																									</span>
+																								</div>
+																							</td>
+																							<th scope="row" class="comparison-name">
+																								<button type="button" aria-describedby="comparison-c967335d050247a1947ced7aa6ac7694-3" aria-pressed="false">Valley link<small>Regional next-day</small>
+																								</button>
+																								<!--!-->
+																								<span class="comparison-tooltip" id="comparison-c967335d050247a1947ced7aa6ac7694-3" role="tooltip">
+																									<strong>Valley link</strong>
+																									<span>
+																										<span>On time</span>
+																										<b>93.1%</b>
+																									</span>
+																									<span>
+																										<span>Transit time</span>
+																										<b>22 h</b>
+																									</span>
+																									<span>
+																										<span>Satisfaction</span>
+																										<b>4.5</b>
+																									</span>
+																								</span>
+																							</th>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="false" data-label="Transit time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:22.9167%;--comparison-upper:33.3333%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<!--!-->
+																									<span class="comparison-range" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:4ch;--upper-width:7ch">
+																										<span class="comparison-number">22 h<span class="comparison-upper">
+																												/ 32 h</span>
+																										</span>
+																									</span>
+																								</div>
+																							</td>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="true" data-label="Satisfaction">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:75%;--comparison-upper:75%;">
+																									<!--!-->
+																									<span class="comparison-stem" aria-hidden="true"></span>
+																									<span class="comparison-marker" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:0ch">
+																										<span class="comparison-number">4.5</span>
+																									</span>
+																								</div>
+																							</td>
+																						</tr>
+																						<tr style="--comparison-order:4" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_74="" data-scroll-reveal-state="hidden">
+																							<td class="comparison-cell" data-mirrored="true" data-marker="false" data-label="On time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:87.6%;--comparison-upper:87.6%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:5ch;--upper-width:0ch">
+																										<span class="comparison-number">87.6%</span>
+																									</span>
+																								</div>
+																							</td>
+																							<th scope="row" class="comparison-name">
+																								<button type="button" aria-describedby="comparison-c967335d050247a1947ced7aa6ac7694-4" aria-pressed="false">Mountain pass<small>Remote destinations</small>
+																								</button>
+																								<!--!-->
+																								<span class="comparison-tooltip" id="comparison-c967335d050247a1947ced7aa6ac7694-4" role="tooltip">
+																									<strong>Mountain pass</strong>
+																									<span>
+																										<span>On time</span>
+																										<b>87.6%</b>
+																									</span>
+																									<span>
+																										<span>Transit time</span>
+																										<b>42 h</b>
+																									</span>
+																									<span>
+																										<span>Satisfaction</span>
+																										<b>4.1</b>
+																									</span>
+																								</span>
+																							</th>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="false" data-label="Transit time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:43.75%;--comparison-upper:66.6667%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<!--!-->
+																									<span class="comparison-range" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:4ch;--upper-width:7ch">
+																										<span class="comparison-number">42 h<span class="comparison-upper">
+																												/ 64 h</span>
+																										</span>
+																									</span>
+																								</div>
+																							</td>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="true" data-label="Satisfaction">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:55%;--comparison-upper:55%;">
+																									<!--!-->
+																									<span class="comparison-stem" aria-hidden="true"></span>
+																									<span class="comparison-marker" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:0ch">
+																										<span class="comparison-number">4.1</span>
+																									</span>
+																								</div>
+																							</td>
+																						</tr>
+																						<tr style="--comparison-order:5" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_75="" data-scroll-reveal-state="hidden">
+																							<td class="comparison-cell" data-mirrored="true" data-marker="false" data-label="On time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:97.3%;--comparison-upper:97.3%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:5ch;--upper-width:0ch">
+																										<span class="comparison-number">97.3%</span>
+																									</span>
+																								</div>
+																							</td>
+																							<th scope="row" class="comparison-name">
+																								<button type="button" aria-describedby="comparison-c967335d050247a1947ced7aa6ac7694-5" aria-pressed="false">Airport shuttle<small>Priority transfers</small>
+																								</button>
+																								<!--!-->
+																								<span class="comparison-tooltip" id="comparison-c967335d050247a1947ced7aa6ac7694-5" role="tooltip">
+																									<strong>Airport shuttle</strong>
+																									<span>
+																										<span>On time</span>
+																										<b>97.3%</b>
+																									</span>
+																									<span>
+																										<span>Transit time</span>
+																										<b>6 h</b>
+																									</span>
+																									<span>
+																										<span>Satisfaction</span>
+																										<b>4.8</b>
+																									</span>
+																								</span>
+																							</th>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="false" data-label="Transit time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:6.25%;--comparison-upper:9.375%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<!--!-->
+																									<span class="comparison-range" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:6ch">
+																										<span class="comparison-number">6 h<span class="comparison-upper">
+																												/ 9 h</span>
+																										</span>
+																									</span>
+																								</div>
+																							</td>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="true" data-label="Satisfaction">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:90%;--comparison-upper:90%;">
+																									<!--!-->
+																									<span class="comparison-stem" aria-hidden="true"></span>
+																									<span class="comparison-marker" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:0ch">
+																										<span class="comparison-number">4.8</span>
+																									</span>
+																								</div>
+																							</td>
+																						</tr>
+																						<tr style="--comparison-order:6" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_76="" data-scroll-reveal-state="hidden">
+																							<td class="comparison-cell" data-mirrored="true" data-marker="false" data-label="On time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:89.2%;--comparison-upper:89.2%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:5ch;--upper-width:0ch">
+																										<span class="comparison-number">89.2%</span>
+																									</span>
+																								</div>
+																							</td>
+																							<th scope="row" class="comparison-name">
+																								<button type="button" aria-describedby="comparison-c967335d050247a1947ced7aa6ac7694-6" aria-pressed="false">Island connector<small>Pilot · limited reporting</small>
+																								</button>
+																								<!--!-->
+																								<span class="comparison-tooltip" id="comparison-c967335d050247a1947ced7aa6ac7694-6" role="tooltip">
+																									<strong>Island connector</strong>
+																									<span>
+																										<span>On time</span>
+																										<b>89.2%</b>
+																									</span>
+																									<span>
+																										<span>Transit time</span>
+																										<b>Not measured</b>
+																									</span>
+																									<span>
+																										<span>Satisfaction</span>
+																										<b>Not scored</b>
+																									</span>
+																								</span>
+																							</th>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="false" data-label="Transit time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<span class="comparison-missing">Not measured</span>
+																							</td>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="true" data-label="Satisfaction">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<span class="comparison-missing">Not scored</span>
+																							</td>
+																						</tr>
+																						<tr style="--comparison-order:7" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_77="" data-scroll-reveal-state="hidden">
+																							<td class="comparison-cell" data-mirrored="true" data-marker="false" data-label="On time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<span class="comparison-missing">Not measured</span>
+																							</td>
+																							<th scope="row" class="comparison-name">
+																								<button type="button" aria-describedby="comparison-c967335d050247a1947ced7aa6ac7694-7" aria-pressed="false">North corridor<small>New route</small>
+																								</button>
+																								<!--!-->
+																								<span class="comparison-tooltip" id="comparison-c967335d050247a1947ced7aa6ac7694-7" role="tooltip">
+																									<strong>North corridor</strong>
+																									<span>
+																										<span>On time</span>
+																										<b>Not measured</b>
+																									</span>
+																									<span>
+																										<span>Transit time</span>
+																										<b>30 h</b>
+																									</span>
+																									<span>
+																										<span>Satisfaction</span>
+																										<b>Not scored</b>
+																									</span>
+																								</span>
+																							</th>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="false" data-label="Transit time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:31.25%;--comparison-upper:45.8333%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<!--!-->
+																									<span class="comparison-range" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:4ch;--upper-width:7ch">
+																										<span class="comparison-number">30 h<span class="comparison-upper">
+																												/ 44 h</span>
+																										</span>
+																									</span>
+																								</div>
+																							</td>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="true" data-label="Satisfaction">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<span class="comparison-missing">Not scored</span>
+																							</td>
+																						</tr>
+																						<tr style="--comparison-order:8" data-highlighted="false" data-reference="true" data-dimmed="false" data-selected="false" _bl_78="" data-scroll-reveal-state="hidden">
+																							<td class="comparison-cell" data-mirrored="true" data-marker="false" data-label="On time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:91.5%;--comparison-upper:91.5%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:5ch;--upper-width:0ch">
+																										<span class="comparison-number">91.5%</span>
+																									</span>
+																								</div>
+																							</td>
+																							<th scope="row" class="comparison-name">
+																								<button type="button" aria-describedby="comparison-c967335d050247a1947ced7aa6ac7694-8" aria-pressed="false">National standard<small>Economy service</small>
+																								</button>
+																								<!--!-->
+																								<span class="comparison-tooltip" id="comparison-c967335d050247a1947ced7aa6ac7694-8" role="tooltip">
+																									<strong>National standard</strong>
+																									<span>
+																										<span>On time</span>
+																										<b>91.5%</b>
+																									</span>
+																									<span>
+																										<span>Transit time</span>
+																										<b>68 h</b>
+																									</span>
+																									<span>
+																										<span>Satisfaction</span>
+																										<b>4.3</b>
+																									</span>
+																								</span>
+																							</th>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="false" data-label="Transit time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:70.8333%;--comparison-upper:93.75%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<!--!-->
+																									<span class="comparison-range" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:4ch;--upper-width:7ch">
+																										<span class="comparison-number">68 h<span class="comparison-upper">
+																												/ 90 h</span>
+																										</span>
+																									</span>
+																								</div>
+																							</td>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="true" data-label="Satisfaction">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:65%;--comparison-upper:65%;">
+																									<!--!-->
+																									<span class="comparison-stem" aria-hidden="true"></span>
+																									<span class="comparison-marker" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:0ch">
+																										<span class="comparison-number">4.3</span>
+																									</span>
+																								</div>
+																							</td>
+																						</tr>
+																					</tbody>
+																					<!--!-->
+																					<tfoot aria-hidden="true">
+																						<tr>
+																							<td class="comparison-axis-cell" data-marker="false">
+																								<div class="comparison-axis" data-mirrored="true">
+																									<span style="--tick:0%" data-edge="start">0%</span>
+																									<span style="--tick:25%">25%</span>
+																									<span style="--tick:50%">50%</span>
+																									<span style="--tick:75%">75%</span>
+																									<span style="--tick:100%" data-edge="end">100%</span>
+																								</div>
+																							</td>
+																							<td class="comparison-name" data-marker="false"></td>
+																							<td class="comparison-axis-cell" data-marker="false">
+																								<div class="comparison-axis" data-mirrored="false">
+																									<span style="--tick:0%" data-edge="start">0 h</span>
+																									<span style="--tick:25%">24 h</span>
+																									<span style="--tick:50%">48 h</span>
+																									<span style="--tick:75%">72 h</span>
+																									<span style="--tick:100%" data-edge="end">96 h</span>
+																								</div>
+																							</td>
+																							<td class="comparison-axis-cell" data-marker="true">
+																								<div class="comparison-axis" data-mirrored="false">
+																									<span style="--tick:0%" data-edge="start">3</span>
+																									<span style="--tick:50%">4</span>
+																									<span style="--tick:100%" data-edge="end">5</span>
+																								</div>
+																							</td>
+																						</tr>
+																					</tfoot>
+																				</table>
+																				<!--!-->             
+																				<!--!-->
+																				<div aria-live="polite" aria-atomic="true" class="hidden text-xs pt-[14px] flex-wrap gap-[6px_20px] comparison-detail" data-slot="div" _bl_90=""></div>
+																			</div>
+																		</div>
+																		<!--!-->             
+																		<!--!-->
+																		<p class="[&amp;:not(:first-child)]:mt-6 text-muted-foreground text-xs leading-7 mt-4" data-slot="paragraph">Select a metric to sort. Hover, focus, or tap a route for details. Illustrative data for a fictional delivery network.</p>
+																		<!--!-->             
+																		<!--!-->
+																		<div class="flex mt-4 gap-4 justify-between" data-slot="div" _bl_79="">
+																			<!--!-->
+																			<p class="[&amp;:not(:first-child)]:mt-6 text-muted-foreground text-xs leading-7" data-slot="paragraph">Sample reporting period: September</p>
+																			<!--!-->                 
+																			<!--!-->
+																			<button class="group/button bg-clip-padding focus-visible:ring-3 active:not-aria-[haspopup]:translate-y-px focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 h-8 gap-1.5 rounded-lg px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 inline-flex text-sm font-medium whitespace-nowrap shrink-0 items-center justify-center disabled:opacity-50 disabled:pointer-events-none select-none cursor-pointer disabled:cursor-not-allowed border rounded-none outline-hidden transition-all" data-variant="outline" type="button" data-slot="button" _bl_91="">Replay animation</button>
+																		</div>
+																	</div>
+																</div>
+															</div>
+														</div>
+														<!--!-->
+														<div data-mobile-code-visible="false" class="relative overflow-hidden border-t border-border **:data-[slot=copy-button]:right-4 **:data-[slot=copy-button]:hidden data-[mobile-code-visible=true]:**:data-[slot=copy-button]:flex [&amp;_pre]:max-h-72 pointer-events-none block min-h-[104px]" data-slot="code" _bl_45="">
+															<!--!-->
+															<div class="relative" data-slot="div" _bl_50="">
+																<!--!-->
+																<div class="bg-muted/25" data-slot="div" _bl_54="">
+																	<pre aria-hidden="true" class="m-0 h-[104px] overflow-hidden px-4 py-3 font-mono text-sm leading-6">
+																		<code>&lt;ComparisonChart Rows="rows" Metrics="metrics" EntryLabel="Route" /&gt;  @code {     ComparisonChartMetric[] metrics =
+																		</code>
+																	</pre>
+																</div>
+																<!--!-->
+																<div class="flex pb-4 inset-0 absolute items-center justify-center pointer-events-none" data-slot="div" _bl_55="">
+																	<!--!-->
+																	<div class="inset-0 absolute backdrop-blur-[1px] bg-linear-to-t from-background via-background/90 via-35% to-background/10" data-slot="div" _bl_62=""></div>
+																	<!--!-->                             
+																	<!--!-->
+																	<button class="group/button bg-clip-padding focus-visible:ring-3 active:not-aria-[haspopup]:translate-y-px focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 border-border hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] leading-normal in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&amp;_svg:not([class*='size-'])]:size-3.5 [&amp;_svg[data-slot=icon]]:size-3.5 inline-flex text-foreground text-sm font-medium whitespace-nowrap relative shrink-0 items-center justify-center disabled:opacity-50 z-10 pointer-events-auto select-none cursor-pointer disabled:cursor-not-allowed border border-input bg-background hover:bg-muted rounded-lg outline-hidden shadow-none transition-all" data-variant="outline" type="button" data-slot="button" _bl_63="">
+																		<!--!-->                                 View Code
+																	</button>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+												<!--!-->     
+												<!--!-->
+												<!--!-->
+												<div class="w-full space-y-4" data-slot="div" _bl_37="">
+													<!--!-->
+													<div class="space-y-2" data-slot="div" _bl_40=""></div>
+													<!--!-->      
+													<!--!-->
+													<div class="flex mt-4 mb-12 relative overflow-hidden flex-col border-0 rounded-xl group [&amp;_[data-slot=header]]:relative [&amp;_[data-slot=header]]:top-auto" data-slot="component-preview" _bl_41="">
+														<!--!-->
+														<div dir="ltr" data-slot="preview" _bl_46="">
+															<!--!-->
+															<div data-align="center" data-chromeless="true" class="preview relative flex min-h-72 w-full justify-center p-2 data-[align=center]:items-center data-[align=end]:items-end data-[align=start]:items-start data-[chromeless=true]:min-h-0 data-[chromeless=true]:p-0" data-slot="div" _bl_51="">
+																<!--!-->
+																<div class="demo-section-preview-inner mx-auto flex w-full max-w-full flex-col items-center justify-center [&amp;_img]:mx-auto [&amp;_img]:block [&amp;_img]:max-h-72 [&amp;_img]:max-w-full" data-slot="div" _bl_56="">
+																	<!--!-->
+																	<div class="py-6 w-full min-w-0" data-slot="div" _bl_64="">
+																		<!--!-->
+																		<h2 class="scroll-m-20 border-b pb-2 transition-colors first:mt-0 text-center text-3xl font-normal tracking-tight mb-2" style="border-bottom:0" data-slot="h2">Transit time</h2>
+																		<!--!-->             
+																		<!--!-->
+																		<p class="[&amp;:not(:first-child)]:mt-6 text-center text-muted-foreground leading-7 mb-8" data-slot="paragraph">From dispatch to doorstep. Lower is better.</p>
+																		<!--!-->             
+																		<!--!-->
+																		<div role="group" aria-label="Transit time scale" class="flex mb-4 gap-1 justify-end" data-slot="div" _bl_80="">
+																			<!--!-->
+																			<button aria-pressed="" class="group/button bg-clip-padding focus-visible:ring-3 active:not-aria-[haspopup]:translate-y-px focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 border-transparent bg-primary text-primary-foreground [a]:hover:bg-primary/80 h-8 gap-1.5 rounded-lg px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 inline-flex text-sm font-medium whitespace-nowrap shrink-0 items-center justify-center disabled:opacity-50 disabled:pointer-events-none select-none cursor-pointer disabled:cursor-not-allowed border rounded-none outline-hidden transition-all" data-variant="default" type="button" data-slot="button" _bl_92="">Linear</button>
+																			<!--!-->                 
+																			<!--!-->
+																			<button class="group/button bg-clip-padding focus-visible:ring-3 active:not-aria-[haspopup]:translate-y-px focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 h-8 gap-1.5 rounded-lg px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 inline-flex text-sm font-medium whitespace-nowrap shrink-0 items-center justify-center disabled:opacity-50 disabled:pointer-events-none select-none cursor-pointer disabled:cursor-not-allowed border rounded-none outline-hidden transition-all" data-variant="outline" type="button" data-slot="button" _bl_93="">Log</button>
+																		</div>
+																		<!--!-->             
+																		<!--!-->
+																		<div aria-label="Median delivery transit time by route">
+																			<div class="comparison" data-mirrored="false" data-single="true" data-animated="true" style="--comparison-columns:minmax(105px, 220px) minmax(0, 1fr)">
+																				<!--!-->
+																				<div class="flex mb-5 flex-wrap gap-[16px_24px] items-center justify-between" data-slot="div" _bl_94=""></div>
+																				<!--!-->
+																				<table class="comparison-chart" aria-label="Median delivery transit time by route">
+																					<thead>
+																						<tr>
+																							<th scope="col" class="comparison-name">Route</th>
+																							<th scope="col" aria-sort="none" class="comparison-heading" data-mirrored="false" data-marker="false">Median transit time
+																								<!--!-->
+																								<small>Lower is better</small>
+																							</th>
+																						</tr>
+																					</thead>
+																					<!--!-->
+																					<tbody>
+																						<tr style="--comparison-order:0" data-highlighted="true" data-reference="false" data-dimmed="false" data-selected="false" _bl_81="" data-scroll-reveal-state="hidden">
+																							<th scope="row" class="comparison-name">
+																								<button type="button" aria-describedby="comparison-b13d1e96c213453aa855a2675e4006e7-0" aria-pressed="false">City express</button>
+																								<!--!-->
+																								<span class="comparison-tooltip" id="comparison-b13d1e96c213453aa855a2675e4006e7-0" role="tooltip">
+																									<strong>City express</strong>
+																									<span>
+																										<span>Median transit time</span>
+																										<b>3 h</b>
+																									</span>
+																								</span>
+																							</th>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="false" data-label="Median transit time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:3.125%;--comparison-upper:5.2083%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<!--!-->
+																									<span class="comparison-range" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:6ch">
+																										<span class="comparison-number">3 h<span class="comparison-upper">
+																												/ 5 h</span>
+																										</span>
+																									</span>
+																								</div>
+																							</td>
+																						</tr>
+																						<tr style="--comparison-order:1" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_82="" data-scroll-reveal-state="hidden">
+																							<th scope="row" class="comparison-name">
+																								<button type="button" aria-describedby="comparison-b13d1e96c213453aa855a2675e4006e7-1" aria-pressed="false">Airport shuttle</button>
+																								<!--!-->
+																								<span class="comparison-tooltip" id="comparison-b13d1e96c213453aa855a2675e4006e7-1" role="tooltip">
+																									<strong>Airport shuttle</strong>
+																									<span>
+																										<span>Median transit time</span>
+																										<b>6 h</b>
+																									</span>
+																								</span>
+																							</th>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="false" data-label="Median transit time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:6.25%;--comparison-upper:9.375%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<!--!-->
+																									<span class="comparison-range" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:6ch">
+																										<span class="comparison-number">6 h<span class="comparison-upper">
+																												/ 9 h</span>
+																										</span>
+																									</span>
+																								</div>
+																							</td>
+																						</tr>
+																						<tr style="--comparison-order:2" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_83="" data-scroll-reveal-state="hidden">
+																							<th scope="row" class="comparison-name">
+																								<button type="button" aria-describedby="comparison-b13d1e96c213453aa855a2675e4006e7-2" aria-pressed="false">Metro loop</button>
+																								<!--!-->
+																								<span class="comparison-tooltip" id="comparison-b13d1e96c213453aa855a2675e4006e7-2" role="tooltip">
+																									<strong>Metro loop</strong>
+																									<span>
+																										<span>Median transit time</span>
+																										<b>8 h</b>
+																									</span>
+																								</span>
+																							</th>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="false" data-label="Median transit time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:8.3333%;--comparison-upper:12.5%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<!--!-->
+																									<span class="comparison-range" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:3ch;--upper-width:7ch">
+																										<span class="comparison-number">8 h<span class="comparison-upper">
+																												/ 12 h</span>
+																										</span>
+																									</span>
+																								</div>
+																							</td>
+																						</tr>
+																						<tr style="--comparison-order:3" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_84="" data-scroll-reveal-state="hidden">
+																							<th scope="row" class="comparison-name">
+																								<button type="button" aria-describedby="comparison-b13d1e96c213453aa855a2675e4006e7-3" aria-pressed="false">Coastal run</button>
+																								<!--!-->
+																								<span class="comparison-tooltip" id="comparison-b13d1e96c213453aa855a2675e4006e7-3" role="tooltip">
+																									<strong>Coastal run</strong>
+																									<span>
+																										<span>Median transit time</span>
+																										<b>18 h</b>
+																									</span>
+																								</span>
+																							</th>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="false" data-label="Median transit time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:18.75%;--comparison-upper:27.0833%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<!--!-->
+																									<span class="comparison-range" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:4ch;--upper-width:7ch">
+																										<span class="comparison-number">18 h<span class="comparison-upper">
+																												/ 26 h</span>
+																										</span>
+																									</span>
+																								</div>
+																							</td>
+																						</tr>
+																						<tr style="--comparison-order:4" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_85="" data-scroll-reveal-state="hidden">
+																							<th scope="row" class="comparison-name">
+																								<button type="button" aria-describedby="comparison-b13d1e96c213453aa855a2675e4006e7-4" aria-pressed="false">Valley link</button>
+																								<!--!-->
+																								<span class="comparison-tooltip" id="comparison-b13d1e96c213453aa855a2675e4006e7-4" role="tooltip">
+																									<strong>Valley link</strong>
+																									<span>
+																										<span>Median transit time</span>
+																										<b>22 h</b>
+																									</span>
+																								</span>
+																							</th>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="false" data-label="Median transit time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:22.9167%;--comparison-upper:33.3333%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<!--!-->
+																									<span class="comparison-range" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:4ch;--upper-width:7ch">
+																										<span class="comparison-number">22 h<span class="comparison-upper">
+																												/ 32 h</span>
+																										</span>
+																									</span>
+																								</div>
+																							</td>
+																						</tr>
+																						<tr style="--comparison-order:5" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_86="" data-scroll-reveal-state="hidden">
+																							<th scope="row" class="comparison-name">
+																								<button type="button" aria-describedby="comparison-b13d1e96c213453aa855a2675e4006e7-5" aria-pressed="false">North corridor</button>
+																								<!--!-->
+																								<span class="comparison-tooltip" id="comparison-b13d1e96c213453aa855a2675e4006e7-5" role="tooltip">
+																									<strong>North corridor</strong>
+																									<span>
+																										<span>Median transit time</span>
+																										<b>30 h</b>
+																									</span>
+																								</span>
+																							</th>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="false" data-label="Median transit time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:31.25%;--comparison-upper:45.8333%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<!--!-->
+																									<span class="comparison-range" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:4ch;--upper-width:7ch">
+																										<span class="comparison-number">30 h<span class="comparison-upper">
+																												/ 44 h</span>
+																										</span>
+																									</span>
+																								</div>
+																							</td>
+																						</tr>
+																						<tr style="--comparison-order:6" data-highlighted="false" data-reference="false" data-dimmed="false" data-selected="false" _bl_87="" data-scroll-reveal-state="hidden">
+																							<th scope="row" class="comparison-name">
+																								<button type="button" aria-describedby="comparison-b13d1e96c213453aa855a2675e4006e7-6" aria-pressed="false">Mountain pass</button>
+																								<!--!-->
+																								<span class="comparison-tooltip" id="comparison-b13d1e96c213453aa855a2675e4006e7-6" role="tooltip">
+																									<strong>Mountain pass</strong>
+																									<span>
+																										<span>Median transit time</span>
+																										<b>42 h</b>
+																									</span>
+																								</span>
+																							</th>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="false" data-label="Median transit time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:43.75%;--comparison-upper:66.6667%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<!--!-->
+																									<span class="comparison-range" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:4ch;--upper-width:7ch">
+																										<span class="comparison-number">42 h<span class="comparison-upper">
+																												/ 64 h</span>
+																										</span>
+																									</span>
+																								</div>
+																							</td>
+																						</tr>
+																						<tr style="--comparison-order:7" data-highlighted="false" data-reference="true" data-dimmed="false" data-selected="false" _bl_88="" data-scroll-reveal-state="hidden">
+																							<th scope="row" class="comparison-name">
+																								<button type="button" aria-describedby="comparison-b13d1e96c213453aa855a2675e4006e7-7" aria-pressed="false">National standard</button>
+																								<!--!-->
+																								<span class="comparison-tooltip" id="comparison-b13d1e96c213453aa855a2675e4006e7-7" role="tooltip">
+																									<strong>National standard</strong>
+																									<span>
+																										<span>Median transit time</span>
+																										<b>68 h</b>
+																									</span>
+																								</span>
+																							</th>
+																							<td class="comparison-cell" data-mirrored="false" data-marker="false" data-label="Median transit time">
+																								<span class="comparison-grid" aria-hidden="true">
+																									<i style="--tick:0%" data-baseline="true"></i>
+																									<i style="--tick:25%" data-baseline="false"></i>
+																									<i style="--tick:50%" data-baseline="false"></i>
+																									<i style="--tick:75%" data-baseline="false"></i>
+																									<i style="--tick:100%" data-baseline="false"></i>
+																								</span>
+																								<div class="comparison-value" style="--comparison-position:70.8333%;--comparison-upper:93.75%;">
+																									<!--!-->
+																									<span class="comparison-bar" aria-hidden="true"></span>
+																									<!--!-->
+																									<span class="comparison-range" aria-hidden="true"></span>
+																									<span class="comparison-label" style="--label-width:4ch;--upper-width:7ch">
+																										<span class="comparison-number">68 h<span class="comparison-upper">
+																												/ 90 h</span>
+																										</span>
+																									</span>
+																								</div>
+																							</td>
+																						</tr>
+																					</tbody>
+																					<!--!-->
+																					<tfoot aria-hidden="true">
+																						<tr>
+																							<td class="comparison-name" data-marker="false"></td>
+																							<td class="comparison-axis-cell" data-marker="false">
+																								<div class="comparison-axis" data-mirrored="false">
+																									<span style="--tick:0%" data-edge="start">0 h</span>
+																									<span style="--tick:25%">24 h</span>
+																									<span style="--tick:50%">48 h</span>
+																									<span style="--tick:75%">72 h</span>
+																									<span style="--tick:100%" data-edge="end">96 h</span>
+																								</div>
+																							</td>
+																						</tr>
+																					</tfoot>
+																				</table>
+																				<!--!-->             
+																				<!--!-->
+																				<div aria-live="polite" aria-atomic="true" class="hidden text-xs pt-[14px] flex-wrap gap-[6px_20px] comparison-detail" data-slot="div" _bl_95=""></div>
+																			</div>
+																		</div>
+																		<!--!-->             
+																		<!--!-->
+																		<p class="[&amp;:not(:first-child)]:mt-6 text-muted-foreground text-xs leading-7 mt-4" data-slot="paragraph">Solid bars show median transit time. Striped extensions show the 95th percentile. Switch scales to compare local and long-distance routes. Illustrative data.</p>
+																	</div>
+																</div>
+															</div>
+														</div>
+														<!--!-->
+														<div data-mobile-code-visible="false" class="relative overflow-hidden border-t border-border **:data-[slot=copy-button]:right-4 **:data-[slot=copy-button]:hidden data-[mobile-code-visible=true]:**:data-[slot=copy-button]:flex [&amp;_pre]:max-h-72 pointer-events-none block min-h-[104px]" data-slot="code" _bl_47="">
+															<!--!-->
+															<div class="relative" data-slot="div" _bl_52="">
+																<!--!-->
+																<div class="bg-muted/25" data-slot="div" _bl_57="">
+																	<pre aria-hidden="true" class="m-0 h-[104px] overflow-hidden px-4 py-3 font-mono text-sm leading-6">
+																		<code>&lt;Button OnClick="() =&gt; logarithmic = false"&gt;Linear&lt;/Button&gt; &lt;Button OnClick="() =&gt; logarithmic = true"&gt;Log&lt;/Button&gt; &lt;ComparisonChart Rows="rows" Metrics="@(logarithmic ? log : linear)" MirrorFirstMetric="false" Sortable="false" ShowLegend="false" EntryLabel="Route" /&gt;
+																		</code>
+																	</pre>
+																</div>
+																<!--!-->
+																<div class="flex pb-4 inset-0 absolute items-center justify-center pointer-events-none" data-slot="div" _bl_58="">
+																	<!--!-->
+																	<div class="inset-0 absolute backdrop-blur-[1px] bg-linear-to-t from-background via-background/90 via-35% to-background/10" data-slot="div" _bl_65=""></div>
+																	<!--!-->                             
+																	<!--!-->
+																	<button class="group/button bg-clip-padding focus-visible:ring-3 active:not-aria-[haspopup]:translate-y-px focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 border-border hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] leading-normal in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&amp;_svg:not([class*='size-'])]:size-3.5 [&amp;_svg[data-slot=icon]]:size-3.5 inline-flex text-foreground text-sm font-medium whitespace-nowrap relative shrink-0 items-center justify-center disabled:opacity-50 z-10 pointer-events-auto select-none cursor-pointer disabled:cursor-not-allowed border border-input bg-background hover:bg-muted rounded-lg outline-hidden shadow-none transition-all" data-variant="outline" type="button" data-slot="button" _bl_66="">
+																		<!--!-->                                 View Code
+																	</button>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<!--!-->
+											<div class="chart-gallery-grid" data-slot="div" _bl_30=""></div>
+										</section>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!--!-->                     
+						<!--!-->
+						<div id="component-overlays" class="contents" data-slot="div" _bl_5=""></div>
+					</main>
+				</div>
+			</div>
+			<!--!-->      
+			<!--!-->
+		</div>
+		<div id="blazor-error-ui">
+			An unhandled error has occurred.
+			<a href="" class="reload">Reload</a>
+			<a class="dismiss">🗙</a>
+		</div>
+		<script src="_framework/blazor.webassembly.js"></script>
+		<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;b7bb3279d7e34115b0079ebd3001b2f1&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+		<div style="display:contents;" _bl_43="">
+			<!--!-->
+			<div data-bradix-dismissable-layer-branch="" style="display:contents;" _bl_48="">
+				<!--!-->
+			</div>
+		</div>
+		<script src="https://quark.soenneker.com/_content/Soenneker.Blazor.Cloudflare.AiSearch/js/aisearchinterop.min.js" crossorigin="anonymous" type="module" data-soenneker-loaded="true"></script>
+	</body>
+</html>

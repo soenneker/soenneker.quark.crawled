@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme: light; --blazor-load-percentage: 100%; --blazor-load-percentage-text: &quot;100%&quot;;">
+	<head>
+		<meta charset="utf-8">
+		<script>
+        if (location.hostname === "quark.soenneker.com") {
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date());
+            gtag('config', 'G-0X51EEE3QC');
+
+            const googleTag = document.createElement("script");
+            googleTag.async = true;
+            googleTag.src = "https://www.googletagmanager.com/gtag/js?id=G-0X51EEE3QC";
+            document.head.appendChild(googleTag);
+
+            const cloudflareBeacon = document.createElement("script");
+            cloudflareBeacon.defer = true;
+            cloudflareBeacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+            cloudflareBeacon.dataset.cfBeacon = JSON.stringify({ token: "5fedbff71c8249899aa9a9d87287306f" });
+            document.head.appendChild(cloudflareBeacon);
+        }
+    
+		</script>
+		<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0X51EEE3QC"></script>
+		<script defer="" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;5fedbff71c8249899aa9a9d87287306f&quot;}"></script>
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<base href="/">
+		<script>
+        (() => {
+            let preference;
+            try { preference = localStorage.getItem("quark-theme"); } catch { }
+            const dark = preference === "dark" || (preference !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+            document.documentElement.classList.toggle("dark", dark);
+            document.documentElement.style.colorScheme = dark ? "dark" : "light";
+        })();
+    
+		</script>
+		<link rel="icon" type="image/png" href="icon.png">
+		<script type="module">
+        import { initialize } from "./_content/Soenneker.Quark.Suite/js/themeinterop.js";
+        initialize();
+    
+		</script>
+		<script>
+        window.quarkDemo = {
+            scrollPageToTop() {
+                window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+            },
+            scrollElementToTop(element) {
+                if (element && typeof element.scrollTo === "function") {
+                    element.scrollTo({ top: 0, left: 0, behavior: "auto" });
+                }
+            }
+        };
+    
+		</script>
+		<link href="css/quark-tailwind.min.css" rel="stylesheet">
+		<link href="css/app.css" rel="stylesheet">
+		<link href="css/chartgallery.css" rel="stylesheet">
+		
+		<!--!-->
+		<!--!-->
+		<!--!-->
+		<title>Blazor Violin Chart Examples | Quark Suite</title>
+		<!--!-->
+		<!--!-->
+		<!--!-->
+		<meta name="description" content="Explore a Blazor Violin chart with sample data and copyable Razor code.">
+		<!--!-->
+		<meta name="robots" content="index, follow, max-image-preview:large">
+		<link rel="canonical" href="https://quark.soenneker.com/charts/violin">
+		<!--!-->
+		<meta property="og:url" content="https://quark.soenneker.com/charts/violin">
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Quark Suite">
+		<meta property="og:locale" content="en_US">
+		<meta property="og:title" content="Blazor Violin Chart Examples | Quark Suite">
+		<!--!-->
+		<meta property="og:description" content="Explore a Blazor Violin chart with sample data and copyable Razor code.">
+		<!--!-->
+		<meta name="twitter:card" content="summary_large_image">
+		<!--!-->
+		<meta name="twitter:title" content="Blazor Violin Chart Examples | Quark Suite">
+		<!--!-->
+		<meta name="twitter:description" content="Explore a Blazor Violin chart with sample data and copyable Razor code.">
+		<meta property="og:image" content="https://quark.soenneker.com/social-card.png">
+		<meta property="og:image:alt" content="Quark Suite — Blazor components powered by shadcn/ui">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta name="twitter:image" content="https://quark.soenneker.com/social-card.png">
+		<meta name="twitter:image:alt" content="Quark Suite — Blazor components powered by shadcn/ui">
+		<script type="application/ld+json"><!--!-->{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://quark.soenneker.com/#website","name":"Quark Suite","url":"https://quark.soenneker.com/","inLanguage":"en"},{"@type":"WebPage","@id":"https://quark.soenneker.com/charts/violin#webpage","url":"https://quark.soenneker.com/charts/violin","name":"Blazor Violin Chart Examples | Quark Suite","description":"Explore a Blazor Violin chart with sample data and copyable Razor code.","inLanguage":"en","isPartOf":{"@id":"https://quark.soenneker.com/#website"},"about":{"@type":"SoftwareSourceCode","name":"Soenneker.Quark.Suite","programmingLanguage":"C#","codeRepository":"https://github.com/soenneker/soenneker.quark.suite"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Quark Suite","item":"https://quark.soenneker.com/"},{"@type":"ListItem","position":2,"name":"Blazor Violin Chart Examples","item":"https://quark.soenneker.com/charts/violin"}]}}]}</script>
+		<link rel="stylesheet" href="https://quark.soenneker.com/css/headersearch.css" crossorigin="anonymous" media="all" type="text/css" data-soenneker-loaded="true">
+		<link rel="stylesheet" href="https://quark.soenneker.com/_content/Soenneker.Quark.Suite/css/sonner.css" crossorigin="anonymous" media="all" type="text/css" data-soenneker-loaded="true">
+	</head>
+	<body>
+		<div id="app">
+			<!--!-->
+			<!--!-->
+			<!--!-->
+			<!--!-->
+			<!--!-->
+			<!--!-->
+			<!--!-->
+			<!--!-->
+			<!--!-->
+			<!--!-->
+			<!--!-->
+			<!--!-->
+			<div class="group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex w-full min-h-svh flex flex-col bg-background text-foreground" style="--sidebar-width: calc(var(--spacing) * 72); --sidebar-width-icon: 3rem; --sidebar-width-mobile: 100vw; --header-height: 4.5rem;" data-slot="sidebar-wrapper">
+				<!--!-->
+				<header class="pointer-events-auto sticky top-0 z-50 w-full bg-background" data-slot="header">
+					<!--!-->
+					<div class="px-6" data-slot="div" _bl_3="">
+						<!--!-->
+						<div class="flex h-(--header-height) min-h-12 items-center **:data-[slot=separator]:h-4! group-has-data-[slot=designer]/layout:fixed:max-w-none 3xl:fixed:container" data-slot="div" _bl_4="">
+							<button type="button" data-slot="sidebar-trigger" data-variant="ghost" data-size="default" aria-label="Toggle Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="quark-sidebar-mobile-2" data-state="closed" class="pointer-events-auto shrink-0 cursor-pointer rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 hover:text-accent-foreground px-4 py-2 has-[&gt;svg]:px-3 extend-touch-target h-8 touch-manipulation items-center justify-start gap-2.5 p-0! hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 active:bg-transparent dark:hover:bg-transparent flex lg:hidden">
+								<!--!-->
+								<div class="flex relative w-4 h-8 items-center justify-center" data-slot="div" _bl_6="">
+									<!--!-->
+									<div class="relative size-4" data-slot="div" _bl_9="">
+										<!--!-->
+										<span class="block left-0 absolute w-4 h-0.5 bg-foreground duration-200 transition-all ease-in-out" style="top: 4px; transform: rotate(0deg);" data-slot="span" _bl_14=""></span>
+										<!--!-->                                 
+										<!--!-->
+										<span class="block left-0 absolute w-4 h-0.5 bg-foreground duration-200 transition-all ease-in-out" style="top: 10px; transform: rotate(0deg);" data-slot="span" _bl_15=""></span>
+									</div>
+									<!--!-->                             
+									<!--!-->
+									<span class="sr-only" data-slot="span" _bl_10="">Toggle Menu</span>
+								</div>
+								<!--!-->
+								<span class="flex text-lg font-medium leading-none h-8 items-center" data-slot="span" _bl_7="">Menu</span>
+							</button>
+							<!--!-->
+							<a data-slot="button" data-variant="ghost" data-size="icon" aria-label="Quark Suite" class="hidden lg:flex hover:text-foreground text-sm font-medium whitespace-nowrap size-8 shrink-0 items-center justify-center disabled:opacity-50 disabled:pointer-events-none select-none border border-transparent focus-visible:border-ring hover:bg-muted dark:hover:bg-muted/50 rounded-lg focus-visible:ring-ring/50 outline-none transition-all group/button bg-clip-padding focus-visible:ring-3 active:not-aria-[haspopup]:translate-y-px aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 aria-expanded:bg-muted aria-expanded:text-foreground" href="https://quark.soenneker.com/">
+								<!--!-->
+								<img src="icon.png" aria-hidden="true" class="size-5 shrink-0 pointer-events-none object-contain" alt="" data-slot="image" loading="eager">
+								<!--!-->                         
+								<!--!-->
+								<span class="sr-only" data-slot="span" _bl_11="">Quark Suite</span>
+							</a>
+							<nav class="hidden items-center gap-0 lg:flex">
+								<!--!-->
+								<!--!-->
+								<a data-slot="button" data-variant="ghost" data-size="sm" data-active="false" data-new="false" class="inline-flex shrink-0 items-center justify-center text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 h-8 gap-1.5 rounded-md has-[&gt;svg]:px-2.5 px-2.5 relative items-center" href="/">Home</a>
+								<!--!-->
+								<a data-slot="button" data-variant="ghost" data-size="sm" data-active="false" data-new="false" class="inline-flex shrink-0 items-center justify-center text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 h-8 gap-1.5 rounded-md has-[&gt;svg]:px-2.5 px-2.5 relative items-center" href="installation">Docs</a>
+								<!--!-->
+								<a data-slot="button" data-variant="ghost" data-size="sm" data-active="false" data-new="false" class="inline-flex shrink-0 items-center justify-center text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 h-8 gap-1.5 rounded-md has-[&gt;svg]:px-2.5 px-2.5 relative items-center" href="components">Components</a>
+								<!--!-->
+								<a data-slot="button" data-variant="ghost" data-size="sm" data-active="true" data-new="false" aria-current="page" class="inline-flex shrink-0 items-center justify-center text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 h-8 gap-1.5 rounded-md has-[&gt;svg]:px-2.5 px-2.5 relative items-center bg-accent text-accent-foreground dark:bg-accent/50" href="charts/area">Charts</a>
+							</nav>
+							<!--!-->
+							<div class="ml-auto flex items-center gap-2 md:flex-1 md:justify-end" data-slot="div" _bl_8="">
+								<!--!-->
+								<div class="demo-header-search w-32 sm:w-52 shrink-0 focus-within:z-60 focus-within:w-auto sm:focus-within:z-auto sm:focus-within:w-52 focus-within:fixed sm:focus-within:static focus-within:inset-x-4 focus-within:top-4">
+									<!--!-->
+									<!--!-->
+									<!--!-->
+									<search-bar-snippet class="block w-full" style="--search-snippet-width: 100%; --search-snippet-max-width: 100%; --search-snippet-min-width: 0; --search-snippet-background: var(--popover); --search-snippet-surface: var(--muted); --search-snippet-text-color: var(--popover-foreground); --search-snippet-text-secondary: var(--muted-foreground); --search-snippet-text-description: var(--muted-foreground); --search-snippet-border-color: var(--border); --search-snippet-hover-background: var(--accent); --search-snippet-primary-color: var(--primary); --search-snippet-primary-hover: var(--primary); --search-snippet-primary-foreground: var(--primary-foreground); --search-snippet-focus-ring: color-mix(in oklab, var(--ring) 35%, transparent); --search-snippet-font-family: var(--font-sans); --search-snippet-font-size-base: 14px; --search-snippet-font-size-sm: 12px; --search-snippet-spacing-sm: 8px; --search-snippet-spacing-md: 12px; --search-snippet-border-radius: 8px; --search-snippet-icon-size: 16px; --search-snippet-icon-margin-left: 0; --search-snippet-shadow: none;" data-slot="cloudflare-ai-search" api-url="https://b0949445-2d03-473b-b099-ee5d52d178dd.search.ai.cloudflare.com/" placeholder="Search" max-results="50" max-render-results="10" debounce-ms="250" show-url="true" _bl_27=""></search-bar-snippet>
+								</div>
+								<!--!-->                      
+								<!--!-->
+								<!--!-->
+								<div role="none" data-orientation="vertical" class="data-[auto-stretch=true]:self-stretch data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px hidden lg:block ml-2 shrink-0 bg-border" data-auto-stretch="true" data-slot="separator"></div>
+								<!--!-->                      
+								<!--!-->
+								<a aria-label="Quark source on GitHub" rel="noreferrer" data-slot="button" data-variant="ghost" data-size="sm" class="inline-flex hover:text-accent-foreground text-sm font-medium whitespace-nowrap px-3 h-8 shrink-0 gap-1.5 items-center justify-center disabled:opacity-50 disabled:pointer-events-none focus-visible:border-ring hover:bg-accent dark:hover:bg-accent/50 rounded-md focus-visible:ring-ring/50 outline-none shadow-none transition-all focus-visible:ring-[3px] aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 has-[&gt;svg]:px-2.5" href="https://github.com/soenneker/soenneker.quark.suite" target="_blank">
+									<!--!-->
+									<svg viewBox="0 0 438.549 438.549">
+										<path fill="currentColor" d="M409.132 114.573c-19.608-33.596-46.205-60.194-79.798-79.8-33.598-19.607-70.277-29.408-110.063-29.408-39.781 0-76.472 9.804-110.063 29.408-33.596 19.605-60.192 46.204-79.8 79.8C9.803 148.168 0 184.854 0 224.63c0 47.78 13.94 90.745 41.827 128.906 27.884 38.164 63.906 64.572 108.063 79.227 5.14.954 8.945.283 11.419-1.996 2.475-2.282 3.711-5.14 3.711-8.562 0-.571-.049-5.708-.144-15.417a2549.81 2549.81 0 01-.144-25.406l-6.567 1.136c-4.187.767-9.469 1.092-15.846 1-6.374-.089-12.991-.757-19.842-1.999-6.854-1.231-13.229-4.086-19.13-8.559-5.898-4.473-10.085-10.328-12.56-17.556l-2.855-6.57c-1.903-4.374-4.899-9.233-8.992-14.559-4.093-5.331-8.232-8.945-12.419-10.848l-1.999-1.431c-1.332-.951-2.568-2.098-3.711-3.429-1.142-1.331-1.997-2.663-2.568-3.997-.572-1.335-.098-2.43 1.427-3.289 1.525-.859 4.281-1.276 8.28-1.276l5.708.853c3.807.763 8.516 3.042 14.133 6.851 5.614 3.806 10.229 8.754 13.846 14.842 4.38 7.806 9.657 13.754 15.846 17.847 6.184 4.093 12.419 6.136 18.699 6.136 6.28 0 11.704-.476 16.274-1.423 4.565-.952 8.848-2.383 12.847-4.285 1.713-12.758 6.377-22.559 13.988-29.41-10.848-1.14-20.601-2.857-29.264-5.14-8.658-2.286-17.605-5.996-26.835-11.14-9.235-5.137-16.896-11.516-22.985-19.126-6.09-7.614-11.088-17.61-14.987-29.979-3.901-12.374-5.852-26.648-5.852-42.826 0-23.035 7.52-42.637 22.557-58.817-7.044-17.318-6.379-36.732 1.997-58.24 5.52-1.715 13.706-.428 24.554 3.853 10.85 4.283 18.794 7.952 23.84 10.994 5.046 3.041 9.089 5.618 12.135 7.708 17.705-4.947 35.976-7.421 54.818-7.421s37.117 2.474 54.823 7.421l10.849-6.849c7.419-4.57 16.18-8.758 26.262-12.565 10.088-3.805 17.802-4.853 23.134-3.138 8.562 21.509 9.325 40.922 2.279 58.24 15.036 16.18 22.559 35.787 22.559 58.817 0 16.178-1.958 30.497-5.853 42.966-3.9 12.471-8.941 22.457-15.125 29.979-6.191 7.521-13.901 13.85-23.131 18.986-9.232 5.14-18.182 8.85-26.84 11.136-8.662 2.286-18.415 4.004-29.263 5.146 9.894 8.562 14.842 22.077 14.842 40.539v60.237c0 3.422 1.19 6.279 3.572 8.562 2.379 2.279 6.136 2.95 11.276 1.995 44.163-14.653 80.185-41.062 108.068-79.226 27.88-38.161 41.825-81.126 41.825-128.906-.01-39.771-9.818-76.454-29.414-110.049z"></path>
+									</svg>
+								</a>
+								<!--!-->                      
+								<!--!-->
+								<!--!-->
+								<div role="none" data-orientation="vertical" class="data-[auto-stretch=true]:self-stretch data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px hidden lg:flex shrink-0 bg-border" data-auto-stretch="true" data-slot="separator"></div>
+								<!--!-->                      
+								<!--!-->
+								<button title="Toggle viewport" data-slot="button" aria-pressed="true" class="group/button bg-clip-padding focus-visible:ring-3 active:not-aria-[haspopup]:translate-y-px focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 border-transparent hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-8 rounded-lg inline-flex hover:text-accent-foreground text-sm font-medium whitespace-nowrap size-8 shrink-0 gap-2 items-center justify-center disabled:opacity-50 disabled:pointer-events-none select-none cursor-pointer disabled:cursor-not-allowed border focus-visible:border-ring hover:bg-accent dark:hover:bg-accent/50 rounded-md focus-visible:ring-ring/50 outline-none transition-all focus-visible:ring-[3px] aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4" data-variant="ghost" type="button" _bl_12="">
+									<!--!-->
+									<span class="sr-only" data-slot="span" _bl_16="">Toggle viewport</span>
+									<!--!-->                         
+									<!--!-->
+									<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="inline-block align-middle size-4 shrink-0" focusable="false" data-slot="icon">
+										<!--!-->
+										<path d="M2 3v18" xmlns="http://www.w3.org/2000/svg"></path>
+										<rect width="12" height="18" x="6" y="3" rx="2" xmlns="http://www.w3.org/2000/svg"></rect>
+										<path d="M22 3v18" xmlns="http://www.w3.org/2000/svg"></path>
+									</svg>
+								</button>
+								<!--!-->                      
+								<!--!-->
+								<!--!-->
+								<div role="none" data-orientation="vertical" class="data-[auto-stretch=true]:self-stretch data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px hidden lg:flex shrink-0 bg-border" data-auto-stretch="true" data-slot="separator"></div>
+								<!--!-->                      
+								<!--!-->
+								<!--!-->
+								<!--!-->
+								<!--!-->
+								<!--!-->
+								<!--!-->
+								<!--!-->
+								<!--!-->
+								<!--!-->
+								<!--!-->
+								<button data-theme="system" aria-label="Toggle theme" class="group/button bg-clip-padding focus-visible:ring-3 active:not-aria-[haspopup]:translate-y-px focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 border-transparent hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-8 rounded-lg inline-flex text-sm font-medium whitespace-nowrap relative size-8 overflow-hidden shrink-0 items-center justify-center disabled:opacity-50 disabled:pointer-events-none select-none cursor-pointer disabled:cursor-not-allowed border outline-hidden transition-all group/toggle extend-touch-target" data-slot="button" data-variant="ghost" data-state="closed" type="button" _bl_36="">
+									<!--!-->
+									<!--!-->
+									<!--!-->
+									<span aria-hidden="true" class="grid relative size-4.5 overflow-hidden place-items-center" data-slot="span" _bl_39="">
+										<!--!-->
+										<span class="absolute inset-0 grid place-items-center transition-all duration-300 ease-out -rotate-90 scale-0 opacity-0" data-slot="span" _bl_41="">
+											<!--!-->
+											<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-middle size-4.5 shrink-0" focusable="false" aria-hidden="true" data-slot="icon">
+												<!--!-->
+												<circle cx="12" cy="12" r="4" xmlns="http://www.w3.org/2000/svg"></circle>
+												<path d="M12 2v2" xmlns="http://www.w3.org/2000/svg"></path>
+												<path d="M12 20v2" xmlns="http://www.w3.org/2000/svg"></path>
+												<path d="m4.93 4.93 1.41 1.41" xmlns="http://www.w3.org/2000/svg"></path>
+												<path d="m17.66 17.66 1.41 1.41" xmlns="http://www.w3.org/2000/svg"></path>
+												<path d="M2 12h2" xmlns="http://www.w3.org/2000/svg"></path>
+												<path d="M20 12h2" xmlns="http://www.w3.org/2000/svg"></path>
+												<path d="m6.34 17.66-1.41 1.41" xmlns="http://www.w3.org/2000/svg"></path>
+												<path d="m19.07 4.93-1.41 1.41" xmlns="http://www.w3.org/2000/svg"></path>
+											</svg>
+										</span>
+										<!--!-->                 
+										<!--!-->
+										<span class="absolute inset-0 grid place-items-center transition-all duration-300 ease-out rotate-0 scale-100 opacity-100" data-slot="span" _bl_42="">
+											<!--!-->
+											<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-middle size-4.5 shrink-0" focusable="false" aria-hidden="true" data-slot="icon">
+												<!--!-->
+												<rect width="20" height="14" x="2" y="3" rx="2" xmlns="http://www.w3.org/2000/svg"></rect>
+												<line x1="8" x2="16" y1="21" y2="21" xmlns="http://www.w3.org/2000/svg"></line>
+												<line x1="12" x2="12" y1="17" y2="21" xmlns="http://www.w3.org/2000/svg"></line>
+											</svg>
+										</span>
+										<!--!-->                 
+										<!--!-->
+										<span class="absolute inset-0 grid place-items-center transition-all duration-300 ease-out rotate-90 scale-0 opacity-0" data-slot="span" _bl_43="">
+											<!--!-->
+											<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block align-middle size-4.5 shrink-0" focusable="false" aria-hidden="true" data-slot="icon">
+												<!--!-->
+												<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" xmlns="http://www.w3.org/2000/svg"></path>
+											</svg>
+										</span>
+									</span>
+									<!--!-->             
+									<!--!-->
+									<span class="sr-only" data-slot="span" _bl_40="">Toggle theme</span>
+								</button>
+								<!--!-->     
+								<!--!-->
+								<!--!-->
+								<!--!-->
+								<!--!-->
+							</div>
+						</div>
+					</div>
+				</header>
+				<!--!-->
+				<div class="px-2 grow" data-slot="div" _bl_2="">
+					<!--!-->
+					<!--!-->                  
+					<!--!-->
+					<main class="mx-auto w-full min-w-0 grow" data-slot="main">
+						<!--!-->
+						<!--!-->
+						<!--!-->
+						<!--!-->
+						<!--!-->
+						<!--!-->
+						<!--!--> 
+						<!--!-->
+						<!--!-->
+						<!--!-->
+						<div class="chart-gallery-scope">
+							<!--!-->
+							<div class="chart-gallery" data-slot="div" _bl_13="">
+								<!--!-->
+								<div role="navigation" aria-label="Chart types" class="chart-gallery-sidebar" data-slot="div" _bl_17="">
+									<!--!-->
+									<div class="chart-gallery-group" data-slot="div" _bl_19="">
+										<!--!-->
+										<strong data-slot="strong">Trends</strong>
+										<!--!-->
+										<a href="charts/area" data-slot="anchor">Area</a>
+										<!--!-->
+										<a href="charts/bar" data-slot="anchor">Bar</a>
+										<!--!-->
+										<a href="charts/line" data-slot="anchor">Line</a>
+										<!--!-->
+										<a href="charts/rangearea" data-slot="anchor">Range area</a>
+										<!--!-->
+										<a href="charts/candlestick" data-slot="anchor">Candlestick</a>
+									</div>
+									<!--!-->
+									<div class="chart-gallery-group" data-slot="div" _bl_20="">
+										<!--!-->
+										<strong data-slot="strong">Distributions</strong>
+										<!--!-->
+										<a href="charts/histogram" data-slot="anchor">Histogram</a>
+										<!--!-->
+										<a href="charts/ecdf" data-slot="anchor">ECDF</a>
+										<!--!-->
+										<a href="charts/boxplot" data-slot="anchor">Box plot</a>
+										<!--!-->
+										<a aria-current="page" href="charts/violin" data-slot="anchor">Violin</a>
+									</div>
+									<!--!-->
+									<div class="chart-gallery-group" data-slot="div" _bl_21="">
+										<!--!-->
+										<strong data-slot="strong">Relationships</strong>
+										<!--!-->
+										<a href="charts/scatter" data-slot="anchor">Scatter</a>
+										<!--!-->
+										<a href="charts/bubble" data-slot="anchor">Bubble</a>
+										<!--!-->
+										<a href="charts/heatmap" data-slot="anchor">Heatmap</a>
+										<!--!-->
+										<a href="charts/contour" data-slot="anchor">Contour</a>
+										<!--!-->
+										<a href="charts/parallelcoordinates" data-slot="anchor">Parallel coordinates</a>
+									</div>
+									<!--!-->
+									<div class="chart-gallery-group" data-slot="div" _bl_22="">
+										<!--!-->
+										<strong data-slot="strong">Comparisons</strong>
+										<!--!-->
+										<a href="charts/comparison" data-slot="anchor">Comparison</a>
+										<!--!-->
+										<a href="charts/radar" data-slot="anchor">Radar</a>
+										<!--!-->
+										<a href="charts/rangebar" data-slot="anchor">Range bar</a>
+										<!--!-->
+										<a href="charts/tornado" data-slot="anchor">Tornado</a>
+										<!--!-->
+										<a href="charts/waterfall" data-slot="anchor">Waterfall</a>
+									</div>
+									<!--!-->
+									<div class="chart-gallery-group" data-slot="div" _bl_23="">
+										<!--!-->
+										<strong data-slot="strong">Composition</strong>
+										<!--!-->
+										<a href="charts/pie" data-slot="anchor">Pie</a>
+										<!--!-->
+										<a href="charts/radial" data-slot="anchor">Radial</a>
+										<!--!-->
+										<a href="charts/treemap" data-slot="anchor">Treemap</a>
+										<!--!-->
+										<a href="charts/sankey" data-slot="anchor">Sankey</a>
+										<!--!-->
+										<a href="charts/funnel" data-slot="anchor">Funnel</a>
+									</div>
+									<!--!-->
+									<div class="chart-gallery-group" data-slot="div" _bl_24="">
+										<!--!-->
+										<strong data-slot="strong">Interaction</strong>
+										<!--!-->
+										<a href="charts/linked" data-slot="anchor">Linked charts</a>
+									</div>
+								</div>
+								<!--!-->     
+								<!--!-->
+								<div class="chart-gallery-main" data-slot="div" _bl_18="">
+									<!--!-->
+									<div class="chart-gallery-picker" data-slot="div" _bl_25="">
+										<!--!-->
+										<!--!-->
+										<div data-size="default" class="relative w-fit group/native-select has-[select:disabled]:opacity-50" data-slot="native-select-wrapper" _bl_28="">
+											<select aria-label="Chart type" class="appearance-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground focus-visible:ring-3 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)] data-[size=sm]:py-0.5 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 text-sm py-1 pr-8 pl-2.5 w-full min-w-0 h-8 disabled:pointer-events-none select-none disabled:cursor-not-allowed border border-input focus-visible:border-ring bg-transparent rounded-lg focus-visible:ring-ring/50 outline-hidden transition-colors scheme-light dark:scheme-dark" data-size="default" data-slot="native-select">
+												<!--!-->
+												<option value="Area" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Area</option>
+												<!--!-->
+												<option value="Bar" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Bar</option>
+												<!--!-->
+												<option value="Line" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Line</option>
+												<!--!-->
+												<option value="RangeArea" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Range area</option>
+												<!--!-->
+												<option value="Candlestick" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Candlestick</option>
+												<!--!-->
+												<option value="Histogram" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Histogram</option>
+												<!--!-->
+												<option value="Ecdf" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">ECDF</option>
+												<!--!-->
+												<option value="BoxPlot" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Box plot</option>
+												<!--!-->
+												<option value="Violin" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Violin</option>
+												<!--!-->
+												<option value="Scatter" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Scatter</option>
+												<!--!-->
+												<option value="Bubble" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Bubble</option>
+												<!--!-->
+												<option value="Heatmap" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Heatmap</option>
+												<!--!-->
+												<option value="Contour" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Contour</option>
+												<!--!-->
+												<option value="ParallelCoordinates" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Parallel coordinates</option>
+												<!--!-->
+												<option value="Comparison" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Comparison</option>
+												<!--!-->
+												<option value="Radar" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Radar</option>
+												<!--!-->
+												<option value="RangeBar" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Range bar</option>
+												<!--!-->
+												<option value="Tornado" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Tornado</option>
+												<!--!-->
+												<option value="Waterfall" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Waterfall</option>
+												<!--!-->
+												<option value="Pie" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Pie</option>
+												<!--!-->
+												<option value="Radial" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Radial</option>
+												<!--!-->
+												<option value="Treemap" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Treemap</option>
+												<!--!-->
+												<option value="Sankey" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Sankey</option>
+												<!--!-->
+												<option value="Funnel" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Funnel</option>
+												<!--!-->
+												<option value="Linked" class="text-[CanvasText] bg-[Canvas]" data-slot="native-select-option">Linked charts</option>
+											</select>
+											<!--!-->     
+											<!--!-->
+											<!--!-->     
+											<!--!-->
+											<svg aria-hidden="true" data-slot="native-select-icon" class="text-muted-foreground absolute size-4 pointer-events-none select-none top-1/2 right-2.5 -translate-y-1/2 stroke-2 fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+												<!--!-->
+												<path d="m6 9 6 6 6-6"></path>
+											</svg>
+										</div>
+									</div>
+									<!--!-->         
+									<!--!-->
+									<section class="chart-gallery-hero" data-slot="section">
+										<!--!-->
+										<h1 class="text-4xl font-extrabold tracking-tight scroll-m-20 text-balance" data-slot="h1">Violin</h1>
+										<!--!-->             
+										<!--!-->
+										<a href="components/charts" data-slot="anchor">
+											<!--!-->Chart documentation ↗</a>
+									</section>
+									<!--!-->         
+									<!--!-->
+									<div data-slot="div" _bl_26="">
+										<!--!-->
+										<section id="chart-examples" aria-labelledby="chart-heading" class="chart-gallery-examples" data-slot="section">
+											<!--!-->
+											<div class="chart-gallery-toolbar" data-slot="div" _bl_29="">
+												<!--!-->
+												<h2 id="chart-heading" class="text-3xl font-semibold tracking-tight scroll-m-20 border-b pb-2 transition-colors first:mt-0" data-slot="h2">
+													<!--!-->
+													<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="inline-block align-middle size-4 shrink-0" focusable="false" data-slot="icon">
+														<!--!-->
+														<path d="M3 3v16a2 2 0 0 0 2 2h16" xmlns="http://www.w3.org/2000/svg"></path>
+														<path d="M7 11.207a.5.5 0 0 1 .146-.353l2-2a.5.5 0 0 1 .708 0l3.292 3.292a.5.5 0 0 0 .708 0l4.292-4.292a.5.5 0 0 1 .854.353V16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z" xmlns="http://www.w3.org/2000/svg"></path>
+													</svg>Violin Chart</h2>
+												<!--!-->                     
+												<!--!-->
+												<div class="chart-gallery-code-actions" data-slot="div" _bl_31="">
+													<!--!-->
+													<button aria-label="Copy chart code" class="group/button bg-clip-padding focus-visible:ring-3 active:not-aria-[haspopup]:translate-y-px focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 h-8 gap-1.5 rounded-lg px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 inline-flex text-sm font-medium whitespace-nowrap shrink-0 items-center justify-center disabled:opacity-50 disabled:pointer-events-none select-none cursor-pointer disabled:cursor-not-allowed border outline-hidden transition-all" data-variant="outline" type="button" data-slot="button" _bl_32="">
+														<!--!-->
+														<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="inline-block align-middle size-4 shrink-0" focusable="false" data-slot="icon">
+															<!--!-->
+															<rect width="14" height="14" x="8" y="8" rx="2" ry="2" xmlns="http://www.w3.org/2000/svg"></rect>
+															<path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" xmlns="http://www.w3.org/2000/svg"></path>
+														</svg>
+													</button>
+													<!--!-->
+													<button class="group/button bg-clip-padding focus-visible:ring-3 active:not-aria-[haspopup]:translate-y-px focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 h-8 gap-1.5 rounded-lg px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 inline-flex text-sm font-medium whitespace-nowrap shrink-0 items-center justify-center disabled:opacity-50 disabled:pointer-events-none select-none cursor-pointer disabled:cursor-not-allowed border outline-hidden transition-all" data-variant="outline" type="button" data-slot="button" _bl_33="">View Code</button>
+												</div>
+											</div>
+											<!--!-->
+											<!--!-->
+											<!--!-->
+											<div class="group/card overflow-hidden py-4 ring-1 ring-foreground/10 has-data-[slot=card-footer]:pb-0 has-[&gt;img:first-child]:pt-0 data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl flex text-card-foreground text-sm p-4 flex-col gap-4 bg-card rounded-xl chart-gallery-card" data-size="default" data-slot="card">
+												<!--!-->
+												<h3 class="text-2xl font-semibold tracking-tight scroll-m-20" data-slot="h3">Response time by strategy</h3>
+												<!--!-->     
+												<!--!-->
+												<p class="[&amp;:not(:first-child)]:mt-6 leading-7" data-slot="paragraph">Wider regions indicate more observations. A short line marks each median.</p>
+												<!--!-->     
+												<!--!-->
+												<div class="chart-gallery-analysis" data-slot="div" _bl_34="">
+													<!--!-->
+													<div aria-label="Response time by strategy" class="quark-chart relative min-w-0 text-foreground w-full" data-slot="chart" aria-busy="false" data-radial-animated="false" data-scroll-enabled="false" data-scroll-paused="false" data-scroll-version="1" data-scroll-duration="200" data-scroll-x-min="0" data-scroll-x-max="1" data-scroll-y-min="0" data-scroll-y-max="1" data-scroll-width="718" data-scroll-height="266" _bl_35="">
+														<!--!-->
+														<!--!-->
+														<svg viewBox="0 0 800 320" class="w-full overflow-visible" role="group" aria-label="Response time by strategy" data-slot="chart-analytical">
+															<path d="M64 282H758" stroke="currentColor" opacity=".16" fill="none"></path>
+															<path d="M64 218H758" stroke="currentColor" opacity=".16" fill="none"></path>
+															<path d="M64 154H758" stroke="currentColor" opacity=".16" fill="none"></path>
+															<path d="M64 90H758" stroke="currentColor" opacity=".16" fill="none"></path>
+															<path d="M64 26H758" stroke="currentColor" opacity=".16" fill="none"></path>
+															<path d="M179.645 282 179.637 279.44 179.625 276.88 179.61 274.32 179.589 271.76 179.562 269.2 179.526 266.64 179.478 264.08 179.417 261.52 179.338 258.96 179.238 256.4 179.11 253.84 178.949 251.28 178.748 248.72 178.498 246.16 178.192 243.6 177.817 241.04 177.362 238.48 176.816 235.92 176.163 233.36 175.389 230.8 174.478 228.24 173.415 225.68 172.183 223.12 170.767 220.56 169.15 218 167.319 215.44 165.263 212.88 162.97 210.32 160.434 207.76 157.653 205.2 154.627 202.64 151.362 200.08 147.87 197.52 144.167 194.96 140.278 192.4 136.23 189.84 132.058 187.28 127.802 184.72 123.508 182.16 119.224 179.6 115.003 177.04 110.901 174.48 106.971 171.92 103.269 169.36 99.848 166.8 96.757 164.24 94.04 161.68 91.736 159.12 89.875 156.56 88.48 154 87.565 151.44 87.133 148.88 87.181 146.32 87.693 143.76 88.648 141.2 90.014 138.64 91.754 136.08 93.826 133.52 96.183 130.96 98.775 128.4 101.552 125.84 104.464 123.28 107.46 120.72 110.494 118.16 113.524 115.6 116.509 113.04 119.417 110.48 122.216 107.92 124.883 105.36 127.399 102.8 129.748 100.24 131.922 97.68 133.914 95.12 135.722 92.56 137.347 90 138.795 87.44 140.071 84.88 141.184 82.32 142.147 79.76 142.97 77.2 143.669 74.64 144.258 72.08 144.754 69.52 145.173 66.96 145.533 64.4 145.852 61.84 146.148 59.28 146.439 56.72 146.741 54.16 147.072 51.6 147.446 49.04 147.877 46.48 148.376 43.92 148.954 41.36 149.618 38.8 150.372 36.24 151.218 33.68 152.156 31.12 153.182 28.56 154.291 26 205.042 26 206.151 28.56 207.178 31.12 208.116 33.68 208.962 36.24 209.715 38.8 210.379 41.36 210.957 43.92 211.456 46.48 211.887 49.04 212.261 51.6 212.592 54.16 212.894 56.72 213.185 59.28 213.481 61.84 213.8 64.4 214.161 66.96 214.58 69.52 215.075 72.08 215.664 74.64 216.363 77.2 217.187 79.76 218.149 82.32 219.263 84.88 220.539 87.44 221.986 90 223.612 92.56 225.42 95.12 227.412 97.68 229.585 100.24 231.935 102.8 234.45 105.36 237.117 107.92 239.917 110.48 242.824 113.04 245.809 115.6 248.839 118.16 251.874 120.72 254.87 123.28 257.781 125.84 260.558 128.4 263.15 130.96 265.507 133.52 267.579 136.08 269.32 138.64 270.686 141.2 271.64 143.76 272.152 146.32 272.2 148.88 271.769 151.44 270.853 154 269.459 156.56 267.598 159.12 265.294 161.68 262.577 164.24 259.486 166.8 256.064 169.36 252.363 171.92 248.433 174.48 244.33 177.04 240.109 179.6 235.826 182.16 231.531 184.72 227.276 187.28 223.104 189.84 219.056 192.4 215.166 194.96 211.464 197.52 207.972 200.08 204.707 202.64 201.681 205.2 198.899 207.76 196.364 210.32 194.071 212.88 192.014 215.44 190.183 218 188.567 220.56 187.15 223.12 185.918 225.68 184.855 228.24 183.945 230.8 183.171 233.36 182.518 235.92 181.971 238.48 181.517 241.04 181.142 243.6 180.835 246.16 180.586 248.72 180.385 251.28 180.224 253.84 180.096 256.4 179.995 258.96 179.916 261.52 179.855 264.08 179.808 266.64 179.772 269.2 179.744 271.76 179.723 274.32 179.708 276.88 179.697 279.44 179.688 282 Z" stroke="var(--series-1)" stroke-width="2" fill="var(--series-1)" fill-opacity=".52" stroke-linejoin="round" tabindex="0" role="img" aria-label="Serial, median 26.5 ms" data-slot="chart-analysis-mark">
+																<title>Serial, median 26.5 ms</title>
+															</path>
+															<path d="M170.667 142.706h18" stroke="currentColor" stroke-width="2" fill="none" fill-opacity=".52" stroke-linejoin="round" tabindex="0" role="img" aria-label="26.5 ms" data-slot="chart-analysis-mark">
+																<title>26.5 ms</title>
+															</path>
+															<path d="M401.493 282 399.219 279.44 396.573 276.88 393.531 274.32 390.078 271.76 386.208 269.2 381.924 266.64 377.244 264.08 372.2 261.52 366.844 258.96 361.245 256.4 355.493 253.84 349.701 251.28 343.995 248.72 338.518 246.16 333.422 243.6 328.859 241.04 324.976 238.48 321.905 235.92 319.752 233.36 318.593 230.8 318.467 228.24 319.373 225.68 321.269 223.12 324.076 220.56 327.678 218 331.936 215.44 336.691 212.88 341.774 210.32 347.017 207.76 352.257 205.2 357.347 202.64 362.161 200.08 366.595 197.52 370.569 194.96 374.035 192.4 376.967 189.84 379.368 187.28 381.262 184.72 382.695 182.16 383.731 179.6 384.446 177.04 384.925 174.48 385.256 171.92 385.526 169.36 385.815 166.8 386.194 164.24 386.718 161.68 387.426 159.12 388.339 156.56 389.462 154 390.779 151.44 392.265 148.88 393.88 146.32 395.58 143.76 397.315 141.2 399.039 138.64 400.706 136.08 402.279 133.52 403.73 130.96 405.036 128.4 406.187 125.84 407.18 123.28 408.019 120.72 408.712 118.16 409.273 115.6 409.719 113.04 410.066 110.48 410.331 107.92 410.529 105.36 410.674 102.8 410.778 100.24 410.852 97.68 410.903 95.12 410.937 92.56 410.96 90 410.975 87.44 410.985 84.88 410.991 82.32 410.995 79.76 410.997 77.2 410.998 74.64 410.999 72.08 410.999 69.52 411 66.96 411 64.4 411 61.84 411 59.28 411 56.72 411 54.16 411 51.6 411 49.04 411 46.48 411 43.92 411 41.36 411 38.8 411 36.24 411 33.68 411 31.12 411 28.56 411 26 411 26 411 28.56 411 31.12 411 33.68 411 36.24 411 38.8 411 41.36 411 43.92 411 46.48 411 49.04 411 51.6 411 54.16 411 56.72 411 59.28 411 61.84 411 64.4 411 66.96 411.001 69.52 411.001 72.08 411.002 74.64 411.003 77.2 411.005 79.76 411.009 82.32 411.015 84.88 411.025 87.44 411.04 90 411.063 92.56 411.097 95.12 411.148 97.68 411.222 100.24 411.326 102.8 411.471 105.36 411.669 107.92 411.934 110.48 412.281 113.04 412.727 115.6 413.288 118.16 413.981 120.72 414.82 123.28 415.813 125.84 416.964 128.4 418.27 130.96 419.721 133.52 421.294 136.08 422.961 138.64 424.685 141.2 426.42 143.76 428.12 146.32 429.735 148.88 431.221 151.44 432.538 154 433.661 156.56 434.574 159.12 435.282 161.68 435.806 164.24 436.185 166.8 436.474 169.36 436.744 171.92 437.075 174.48 437.554 177.04 438.269 179.6 439.305 182.16 440.738 184.72 442.632 187.28 445.033 189.84 447.965 192.4 451.431 194.96 455.405 197.52 459.839 200.08 464.653 202.64 469.743 205.2 474.983 207.76 480.226 210.32 485.309 212.88 490.064 215.44 494.322 218 497.924 220.56 500.731 223.12 502.627 225.68 503.533 228.24 503.407 230.8 502.248 233.36 500.095 235.92 497.024 238.48 493.141 241.04 488.578 243.6 483.482 246.16 478.005 248.72 472.299 251.28 466.507 253.84 460.755 256.4 455.156 258.96 449.8 261.52 444.756 264.08 440.076 266.64 435.792 269.2 431.922 271.76 428.469 274.32 425.427 276.88 422.781 279.44 420.507 282 Z" stroke="var(--series-2)" stroke-width="2" fill="var(--series-2)" fill-opacity=".52" stroke-linejoin="round" tabindex="0" role="img" aria-label="Parallel, median 15.5 ms" data-slot="chart-analysis-mark">
+																<title>Parallel, median 15.5 ms</title>
+															</path>
+															<path d="M402 225.529h18" stroke="currentColor" stroke-width="2" fill="none" fill-opacity=".52" stroke-linejoin="round" tabindex="0" role="img" aria-label="15.5 ms" data-slot="chart-analysis-mark">
+																<title>15.5 ms</title>
+															</path>
+															<path d="M574.742 282 571.168 279.44 568.018 276.88 565.343 274.32 563.182 271.76 561.559 269.2 560.476 266.64 559.921 264.08 559.863 261.52 560.252 258.96 561.028 256.4 562.113 253.84 563.423 251.28 564.866 248.72 566.346 246.16 567.769 243.6 569.046 241.04 570.092 238.48 570.838 235.92 571.225 233.36 571.214 230.8 570.783 228.24 569.929 225.68 568.672 223.12 567.052 220.56 565.127 218 562.974 215.44 560.685 212.88 558.362 210.32 556.116 207.76 554.059 205.2 552.302 202.64 550.947 200.08 550.088 197.52 549.8 194.96 550.14 192.4 551.145 189.84 552.826 187.28 555.175 184.72 558.16 182.16 561.728 179.6 565.809 177.04 570.321 174.48 575.168 171.92 580.253 169.36 585.475 166.8 590.734 164.24 595.94 161.68 601.008 159.12 605.866 156.56 610.456 154 614.731 151.44 618.66 148.88 622.222 146.32 625.413 143.76 628.233 141.2 630.697 138.64 632.823 136.08 634.637 133.52 636.165 130.96 637.438 128.4 638.486 125.84 639.34 123.28 640.027 120.72 640.574 118.16 641.005 115.6 641.34 113.04 641.598 110.48 641.795 107.92 641.943 105.36 642.053 102.8 642.134 100.24 642.193 97.68 642.236 95.12 642.266 92.56 642.287 90 642.302 87.44 642.313 84.88 642.32 82.32 642.324 79.76 642.328 77.2 642.33 74.64 642.331 72.08 642.332 69.52 642.332 66.96 642.333 64.4 642.333 61.84 642.333 59.28 642.333 56.72 642.333 54.16 642.333 51.6 642.333 49.04 642.333 46.48 642.333 43.92 642.333 41.36 642.333 38.8 642.333 36.24 642.333 33.68 642.333 31.12 642.333 28.56 642.333 26 642.333 26 642.333 28.56 642.333 31.12 642.333 33.68 642.333 36.24 642.333 38.8 642.333 41.36 642.333 43.92 642.333 46.48 642.333 49.04 642.333 51.6 642.333 54.16 642.333 56.72 642.334 59.28 642.334 61.84 642.334 64.4 642.334 66.96 642.335 69.52 642.336 72.08 642.337 74.64 642.339 77.2 642.342 79.76 642.347 82.32 642.354 84.88 642.364 87.44 642.379 90 642.401 92.56 642.431 95.12 642.474 97.68 642.533 100.24 642.614 102.8 642.724 105.36 642.872 107.92 643.069 110.48 643.327 113.04 643.662 115.6 644.092 118.16 644.639 120.72 645.327 123.28 646.18 125.84 647.229 128.4 648.502 130.96 650.03 133.52 651.843 136.08 653.969 138.64 656.433 141.2 659.254 143.76 662.444 146.32 666.007 148.88 669.936 151.44 674.211 154 678.801 156.56 683.659 159.12 688.727 161.68 693.932 164.24 699.192 166.8 704.413 169.36 709.498 171.92 714.346 174.48 718.857 177.04 722.939 179.6 726.507 182.16 729.491 184.72 731.84 187.28 733.522 189.84 734.526 192.4 734.867 194.96 734.579 197.52 733.719 200.08 732.365 202.64 730.608 205.2 728.551 207.76 726.305 210.32 723.982 212.88 721.693 215.44 719.54 218 717.615 220.56 715.994 223.12 714.738 225.68 713.884 228.24 713.452 230.8 713.441 233.36 713.829 235.92 714.575 238.48 715.621 241.04 716.897 243.6 718.321 246.16 719.801 248.72 721.243 251.28 722.553 253.84 723.639 256.4 724.414 258.96 724.804 261.52 724.746 264.08 724.191 266.64 723.108 269.2 721.484 271.76 719.324 274.32 716.649 276.88 713.499 279.44 709.925 282 Z" stroke="var(--series-3)" stroke-width="2" fill="var(--series-3)" fill-opacity=".52" stroke-linejoin="round" tabindex="0" role="img" aria-label="Adaptive, median 16 ms" data-slot="chart-analysis-mark">
+																<title>Adaptive, median 16 ms</title>
+															</path>
+															<path d="M633.333 221.765h18" stroke="currentColor" stroke-width="2" fill="none" fill-opacity=".52" stroke-linejoin="round" tabindex="0" role="img" aria-label="16 ms" data-slot="chart-analysis-mark">
+																<title>16 ms</title>
+															</path>
+															<!--!-->
+															<text x="56" y="282" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-size="12">8 ms</text>
+															<!--!-->
+															<text x="56" y="218" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-size="12">16.5 ms</text>
+															<!--!-->
+															<text x="56" y="154" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-size="12">25 ms</text>
+															<!--!-->
+															<text x="56" y="90" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-size="12">33.5 ms</text>
+															<!--!-->
+															<text x="56" y="26" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-size="12">42 ms</text>
+															<!--!-->
+															<text x="179.667" y="302" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-size="12">Serial</text>
+															<!--!-->
+															<text x="411" y="302" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-size="12">Parallel</text>
+															<!--!-->
+															<text x="642.333" y="302" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-size="12">Adaptive</text>
+														</svg>
+														<div class="flex flex-wrap items-center justify-center gap-4 text-sm"></div>
+													</div>
+												</div>
+											</div>
+											<!--!-->
+											<div class="chart-gallery-grid" data-slot="div" _bl_30=""></div>
+										</section>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!--!-->                     
+						<!--!-->
+						<div id="component-overlays" class="contents" data-slot="div" _bl_5=""></div>
+					</main>
+				</div>
+			</div>
+			<!--!-->      
+			<!--!-->
+		</div>
+		<div id="blazor-error-ui">
+			An unhandled error has occurred.
+			<a href="" class="reload">Reload</a>
+			<a class="dismiss">🗙</a>
+		</div>
+		<script src="_framework/blazor.webassembly.js"></script>
+		<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;b7bb3279d7e34115b0079ebd3001b2f1&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+		<div style="display:contents;" _bl_37="">
+			<!--!-->
+			<div data-bradix-dismissable-layer-branch="" style="display:contents;" _bl_38="">
+				<!--!-->
+			</div>
+		</div>
+		<script src="https://quark.soenneker.com/_content/Soenneker.Blazor.Cloudflare.AiSearch/js/aisearchinterop.min.js" crossorigin="anonymous" type="module" data-soenneker-loaded="true"></script>
+	</body>
+</html>
